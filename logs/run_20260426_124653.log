@@ -1,0 +1,60 @@
+[2026-04-26 12:46:53] Log: D:\TRADING\MT5_Autotester\logs\run_20260426_124653.log
+[2026-04-26 12:46:53] Ultimo log: D:\TRADING\MT5_Autotester\logs\last_run.log
+[2026-04-26 12:46:53] Modo: REAL
+[2026-04-26 12:46:53] Proyecto: D:\TRADING\MT5_Autotester
+[2026-04-26 12:46:53] MT5: C:\Program Files\RoboForex MT5 Terminal\terminal64.exe
+[2026-04-26 12:46:53] INI general: D:\TRADING\MT5_Autotester\tester_template.ini
+[2026-04-26 12:46:53] Expert Advisors: 2
+
+[2026-04-26 12:46:53] Config: D:\TRADING\MT5_Autotester\configs\001_Strategy_2.7.12.ini
+[2026-04-26 12:46:53] Reporte esperado: D:\TRADING\MT5_Autotester\reports\001_Strategy_2.7.12.*
+[2026-04-26 12:46:53] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\configs\001_Strategy_2.7.12.ini
+[2026-04-26 12:46:53] Contenido del .ini generado:
+[2026-04-26 12:46:53]   [Tester]
+[2026-04-26 12:46:53]   Expert=Strategy 2.7.12
+[2026-04-26 12:46:53]   Symbol=XAUUSD
+[2026-04-26 12:46:53]   Period=H1
+[2026-04-26 12:46:53]   Model=2
+[2026-04-26 12:46:53]   FromDate=2025.01.01
+[2026-04-26 12:46:53]   ToDate=2025.12.31
+[2026-04-26 12:46:53]   Deposit=1000
+[2026-04-26 12:46:53]   Currency=EUR
+[2026-04-26 12:46:53]   Leverage=1:500
+[2026-04-26 12:46:53]   Optimization=0
+[2026-04-26 12:46:53]   Visual=0
+[2026-04-26 12:46:53]   Report=D:\TRADING\MT5_Autotester\reports\001_Strategy_2.7.12
+[2026-04-26 12:46:53]   ReplaceReport=1
+[2026-04-26 12:46:53]   ShutdownTerminal=1
+[2026-04-26 12:46:53]   
+[2026-04-26 12:46:54] MT5 termino con codigo: 0
+[2026-04-26 12:46:54] Duracion: 0.8 segundos
+[2026-04-26 12:46:59] ERROR: No se encontro ningun reporte generado para este backtest.
+[2026-04-26 12:46:59] Revisa que el EA exista dentro de la carpeta MQL5 del terminal RoboForex y que el simbolo/fechas tengan datos.
+
+[2026-04-26 12:46:59] Config: D:\TRADING\MT5_Autotester\configs\002_Strategy_3.3.19.ini
+[2026-04-26 12:46:59] Reporte esperado: D:\TRADING\MT5_Autotester\reports\002_Strategy_3.3.19.*
+[2026-04-26 12:46:59] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\configs\002_Strategy_3.3.19.ini
+[2026-04-26 12:46:59] Contenido del .ini generado:
+[2026-04-26 12:46:59]   [Tester]
+[2026-04-26 12:46:59]   Expert=Strategy 3.3.19
+[2026-04-26 12:46:59]   Symbol=XAUUSD
+[2026-04-26 12:46:59]   Period=H1
+[2026-04-26 12:46:59]   Model=2
+[2026-04-26 12:46:59]   FromDate=2025.01.01
+[2026-04-26 12:46:59]   ToDate=2025.12.31
+[2026-04-26 12:46:59]   Deposit=1000
+[2026-04-26 12:46:59]   Currency=EUR
+[2026-04-26 12:46:59]   Leverage=1:500
+[2026-04-26 12:46:59]   Optimization=0
+[2026-04-26 12:46:59]   Visual=0
+[2026-04-26 12:46:59]   Report=D:\TRADING\MT5_Autotester\reports\002_Strategy_3.3.19
+[2026-04-26 12:46:59]   ReplaceReport=1
+[2026-04-26 12:46:59]   ShutdownTerminal=1
+[2026-04-26 12:46:59]   
+[2026-04-26 12:46:59] MT5 termino con codigo: 0
+[2026-04-26 12:46:59] Duracion: 0.6 segundos
+[2026-04-26 12:47:04] ERROR: No se encontro ningun reporte generado para este backtest.
+[2026-04-26 12:47:04] Revisa que el EA exista dentro de la carpeta MQL5 del terminal RoboForex y que el simbolo/fechas tengan datos.
+
+[2026-04-26 12:47:04] Terminado con 2 test(s) fallido(s).
+[2026-04-26 12:47:04] Log guardado en: D:\TRADING\MT5_Autotester\logs\run_20260426_124653.log

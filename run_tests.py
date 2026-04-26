@@ -1,0 +1,413 @@
+import argparse
+import configparser
+import shutil
+import subprocess
+import sys
+import time
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+
+
+BASE_DIR = Path(__file__).resolve().parent
+CONFIG_DIR = BASE_DIR / "configs"
+REPORT_DIR = BASE_DIR / "reports"
+LOG_DIR = BASE_DIR / "logs"
+EXPERTS_FILE = BASE_DIR / "experts_list.txt"
+EXPERTS_ROOT_FILE = BASE_DIR / "experts_root.txt"
+TEMPLATE_FILE = BASE_DIR / "tester_template.ini"
+
+DEFAULT_MT5_PATHS = (
+    Path(r"C:\Program Files\RoboForex MT5 Terminal\terminal64.exe"),
+    Path(r"C:\Program Files\MetaTrader 5\terminal64.exe"),
+    Path(r"C:\Program Files (x86)\MetaTrader 5\terminal64.exe"),
+)
+
+
+@dataclass(frozen=True)
+class TesterSettings:
+    mt5_path: Path
+    delay_seconds: int
+
+
+class RunLogger:
+    def __init__(self, log_path: Path) -> None:
+        self.log_path = log_path
+        self.last_log_path = LOG_DIR / "last_run.log"
+        self.last_log_path.write_text("", encoding="utf-8")
+
+    def write(self, message: str = "") -> None:
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        line = f"[{timestamp}] {message}" if message else ""
+        print(message)
+        with self.log_path.open("a", encoding="utf-8") as file:
+            file.write(f"{line}\n")
+        with self.last_log_path.open("a", encoding="utf-8") as file:
+            file.write(f"{line}\n")
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Ejecuta backtests de MT5 en serie para los EA listados en experts_list.txt."
+    )
+    parser.add_argument("--mt5-path", help="Ruta completa a terminal64.exe.")
+    parser.add_argument("--template", default=str(TEMPLATE_FILE), help="Archivo .ini general.")
+    parser.add_argument(
+        "--experts-dir",
+        help="Carpeta donde buscar todos los .ex5 de la raiz. Si se usa, no lee experts_list.txt.",
+    )
+    parser.add_argument("--delay", type=int, default=5, help="Pausa en segundos entre tests.")
+    parser.add_argument(
+        "--skip-running-check",
+        action="store_true",
+        help="No comprobar si MT5 ya esta abierto antes de lanzar los backtests.",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Genera los .ini y muestra los comandos, pero no abre MT5.",
+    )
+    return parser.parse_args()
+
+
+def find_mt5_path(cli_value: str | None) -> Path:
+    if cli_value:
+        return Path(cli_value).expanduser()
+
+    for candidate in DEFAULT_MT5_PATHS:
+        if candidate.exists():
+            return candidate
+
+    from_path = shutil.which("terminal64.exe")
+    if from_path:
+        return Path(from_path)
+
+    return DEFAULT_MT5_PATHS[0]
+
+
+def get_running_terminal_processes() -> list[dict[str, str]]:
+    command = [
+        "powershell",
+        "-NoProfile",
+        "-Command",
+        (
+            "Get-CimInstance Win32_Process -Filter \"name='terminal64.exe'\" | "
+            "Select-Object ProcessId,ExecutablePath,CommandLine | ConvertTo-Json -Compress"
+        ),
+    ]
+    result = subprocess.run(command, capture_output=True, text=True, check=False)
+    if result.returncode != 0 or not result.stdout.strip():
+        return []
+
+    import json
+
+    data = json.loads(result.stdout)
+    if isinstance(data, dict):
+        data = [data]
+    return [
+        {
+            "pid": str(item.get("ProcessId", "")),
+            "path": str(item.get("ExecutablePath", "")),
+            "command": str(item.get("CommandLine", "")),
+        }
+        for item in data
+    ]
+
+
+def find_matching_running_terminals(mt5_path: Path) -> list[dict[str, str]]:
+    target = str(mt5_path).lower()
+    matches = []
+    for process in get_running_terminal_processes():
+        process_path = process["path"].lower()
+        process_command = process["command"].lower()
+        if process_path == target or target in process_command:
+            matches.append(process)
+    return matches
+
+
+def discover_terminal_data_dirs(expert_names: list[str]) -> list[Path]:
+    terminal_root = Path.home() / "AppData" / "Roaming" / "MetaQuotes" / "Terminal"
+    if not terminal_root.exists():
+        return []
+
+    data_dirs: list[Path] = []
+    for directory in terminal_root.iterdir():
+        experts_dir = directory / "MQL5" / "Experts"
+        if not experts_dir.exists():
+            continue
+        for expert in expert_names:
+            expert_file = experts_dir / Path(expert.replace("/", "\\")).name
+            if expert_file.exists():
+                data_dirs.append(directory)
+                break
+    return sorted(set(data_dirs))
+
+
+def terminal_data_dir_from_experts_dir(experts_dir: Path) -> Path | None:
+    parts = [part.lower() for part in experts_dir.parts]
+    if len(parts) >= 2 and parts[-2:] == ["mql5", "experts"]:
+        return experts_dir.parent.parent
+    return None
+
+
+def load_experts() -> list[str]:
+    if not EXPERTS_FILE.exists():
+        raise FileNotFoundError(f"No existe {EXPERTS_FILE}")
+
+    experts: list[str] = []
+    for line in EXPERTS_FILE.read_text(encoding="utf-8-sig").splitlines():
+        item = line.strip()
+        if not item or item.startswith("#"):
+            continue
+        experts.append(item)
+    return experts
+
+
+def load_experts_from_dir(experts_dir: Path) -> list[str]:
+    if not experts_dir.exists():
+        raise FileNotFoundError(f"No existe la carpeta de Expert Advisors: {experts_dir}")
+    if not experts_dir.is_dir():
+        raise NotADirectoryError(f"No es una carpeta: {experts_dir}")
+
+    experts = []
+    for file_path in sorted(experts_dir.glob("*.ex5")):
+        experts.append(file_path.name)
+    return experts
+
+
+def load_experts_root() -> Path | None:
+    if not EXPERTS_ROOT_FILE.exists():
+        return None
+
+    for line in EXPERTS_ROOT_FILE.read_text(encoding="utf-8-sig").splitlines():
+        item = line.strip()
+        if not item or item.startswith("#"):
+            continue
+        return Path(item).expanduser()
+    return None
+
+
+def safe_name(expert_path: str) -> str:
+    name = Path(expert_path).stem
+    return "".join(char if char.isalnum() or char in "._-" else "_" for char in name)
+
+
+def normalize_expert_for_tester(expert_path: str) -> str:
+    expert = expert_path.strip().replace("/", "\\")
+    prefix = "Experts\\"
+    if expert.lower().startswith(prefix.lower()):
+        expert = expert[len(prefix):]
+    if expert.lower().endswith(".ex5"):
+        expert = expert[:-4]
+    return expert
+
+
+def load_template(template_path: Path) -> configparser.ConfigParser:
+    if not template_path.exists():
+        raise FileNotFoundError(f"No existe el .ini general: {template_path}")
+
+    parser = configparser.ConfigParser(interpolation=None)
+    parser.optionxform = str
+    parser.read(template_path, encoding="utf-8-sig")
+
+    if "Tester" not in parser:
+        raise ValueError(f"El .ini general debe tener una seccion [Tester]: {template_path}")
+
+    return parser
+
+
+def create_ini(
+    expert_path: str,
+    index: int,
+    template: configparser.ConfigParser,
+) -> tuple[Path, Path]:
+    ea_name = safe_name(expert_path)
+    report_name = f"{index:03d}_{ea_name}"
+    report_path = REPORT_DIR / report_name
+    ini_path = CONFIG_DIR / f"{index:03d}_{ea_name}.ini"
+
+    config = configparser.ConfigParser(interpolation=None)
+    config.optionxform = str
+    config.read_dict({section: dict(template[section]) for section in template.sections()})
+    config["Tester"]["Expert"] = normalize_expert_for_tester(expert_path)
+    config["Tester"]["Report"] = report_name
+
+    with ini_path.open("w", encoding="utf-8", newline="\n") as file:
+        config.write(file, space_around_delimiters=False)
+    return ini_path, report_path
+
+
+def quote_command(command: list[str]) -> str:
+    return " ".join(f'"{part}"' if " " in part else part for part in command)
+
+
+def find_report_files(report_path: Path, terminal_data_dirs: list[Path]) -> list[Path]:
+    report_files = list(REPORT_DIR.glob(f"{report_path.name}*"))
+    report_files.extend(BASE_DIR.glob(f"{report_path.name}*"))
+    for directory in terminal_data_dirs:
+        report_files.extend(directory.glob(f"{report_path.name}*"))
+    report_files.extend(install_dir_reports(report_path.name))
+    return sorted(set(report_files))
+
+
+def install_dir_reports(report_name: str) -> list[Path]:
+    candidates = []
+    for base in (
+        Path(r"C:\Program Files\RoboForex MT5 Terminal"),
+        Path(r"C:\Program Files\RoboForex MT5 Terminal\Reports"),
+    ):
+        if base.exists():
+            candidates.extend(base.glob(f"{report_name}*"))
+    return candidates
+
+
+def copy_reports_to_project(report_files: list[Path], logger: RunLogger) -> list[Path]:
+    copied: list[Path] = []
+    for source in report_files:
+        destination = REPORT_DIR / source.name
+        if source.resolve() == destination.resolve():
+            copied.append(destination)
+            continue
+        shutil.copy2(source, destination)
+        copied.append(destination)
+        logger.write(f"  Copiado a reports: {destination}")
+    return copied
+
+
+def log_ini_content(ini_path: Path, logger: RunLogger) -> None:
+    logger.write("Contenido del .ini generado:")
+    for line in ini_path.read_text(encoding="utf-8-sig").splitlines():
+        logger.write(f"  {line}")
+
+
+def run_test(
+    ini_path: Path,
+    report_path: Path,
+    settings: TesterSettings,
+    dry_run: bool,
+    logger: RunLogger,
+    terminal_data_dirs: list[Path],
+) -> int:
+    command = [str(settings.mt5_path), f"/config:{ini_path}"]
+    logger.write("")
+    logger.write(f"Config: {ini_path}")
+    logger.write(f"Reporte esperado: {report_path}.*")
+    logger.write(f"Comando: {quote_command(command)}")
+    log_ini_content(ini_path, logger)
+
+    if dry_run:
+        return 0
+
+    before = time.time()
+    process = subprocess.Popen(command)
+    exit_code = process.wait()
+    elapsed = time.time() - before
+    logger.write(f"MT5 termino con codigo: {exit_code}")
+    logger.write(f"Duracion: {elapsed:.1f} segundos")
+
+    time.sleep(settings.delay_seconds)
+
+    report_files = find_report_files(report_path, terminal_data_dirs)
+    if report_files:
+        logger.write("Reportes encontrados:")
+        for path in report_files:
+            logger.write(f"  {path} ({path.stat().st_size} bytes)")
+        copy_reports_to_project(report_files, logger)
+    else:
+        logger.write("ERROR: No se encontro ningun reporte generado para este backtest.")
+        logger.write("Revisa que el EA exista dentro de la carpeta MQL5 del terminal RoboForex y que el simbolo/fechas tengan datos.")
+        return 1
+
+    return exit_code
+
+
+def ensure_directories() -> None:
+    CONFIG_DIR.mkdir(exist_ok=True)
+    REPORT_DIR.mkdir(exist_ok=True)
+    LOG_DIR.mkdir(exist_ok=True)
+
+
+def create_logger() -> RunLogger:
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    log_path = LOG_DIR / f"run_{stamp}.log"
+    return RunLogger(log_path)
+
+
+def main() -> int:
+    args = parse_args()
+    template_path = Path(args.template).expanduser()
+    settings = TesterSettings(
+        mt5_path=find_mt5_path(args.mt5_path),
+        delay_seconds=args.delay,
+    )
+
+    ensure_directories()
+    logger = create_logger()
+    experts_dir = Path(args.experts_dir).expanduser() if args.experts_dir else load_experts_root()
+    experts = load_experts_from_dir(experts_dir) if experts_dir else load_experts()
+    if not experts:
+        source = experts_dir if experts_dir else EXPERTS_FILE
+        logger.write(f"No hay Expert Advisors en {source}")
+        return 1
+
+    if not settings.mt5_path.exists() and not args.dry_run:
+        logger.write(f"No encuentro MT5 en: {settings.mt5_path}")
+        logger.write("Indica la ruta con --mt5-path \"C:\\ruta\\terminal64.exe\"")
+        return 1
+
+    if not args.dry_run and not args.skip_running_check:
+        running = find_matching_running_terminals(settings.mt5_path)
+        if running:
+            logger.write("ERROR: RoboForex MT5 ya esta abierto.")
+            for process in running:
+                logger.write(f"  PID {process['pid']}: {process['path']}")
+            logger.write("Cierra MT5 completamente y vuelve a ejecutar el script.")
+            logger.write("MT5 puede ignorar /config si ya existe una instancia abierta con la misma carpeta de datos.")
+            return 1
+
+    template = load_template(template_path)
+    terminal_data_dirs = discover_terminal_data_dirs(experts)
+    if experts_dir:
+        data_dir = terminal_data_dir_from_experts_dir(experts_dir)
+        if data_dir:
+            terminal_data_dirs = sorted(set([data_dir] + terminal_data_dirs))
+
+    logger.write(f"Log: {logger.log_path}")
+    logger.write(f"Ultimo log: {logger.last_log_path}")
+    logger.write(f"Modo: {'DRY-RUN' if args.dry_run else 'REAL'}")
+    logger.write(f"Proyecto: {BASE_DIR}")
+    logger.write(f"MT5: {settings.mt5_path}")
+    logger.write(f"INI general: {template_path}")
+    logger.write(f"Origen EAs: {experts_dir if experts_dir else EXPERTS_FILE}")
+    logger.write(f"Expert Advisors: {len(experts)}")
+    if terminal_data_dirs:
+        logger.write("Carpetas de datos MT5 detectadas:")
+        for directory in terminal_data_dirs:
+            logger.write(f"  {directory}")
+    else:
+        logger.write("Aviso: no se detecto automaticamente la carpeta de datos MT5 con esos EAs.")
+
+    failures = 0
+    for index, expert in enumerate(experts, start=1):
+        ini_path, report_path = create_ini(expert, index, template)
+        exit_code = run_test(ini_path, report_path, settings, args.dry_run, logger, terminal_data_dirs)
+        if exit_code != 0:
+            failures += 1
+
+    if args.dry_run:
+        logger.write("")
+        logger.write("Dry-run terminado. Se generaron los .ini, no se abrio MT5.")
+    elif failures:
+        logger.write("")
+        logger.write(f"Terminado con {failures} test(s) fallido(s).")
+    else:
+        logger.write("")
+        logger.write("Todos los backtests han terminado.")
+
+    logger.write(f"Log guardado en: {logger.log_path}")
+
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

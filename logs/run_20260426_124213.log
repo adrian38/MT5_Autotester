@@ -1,0 +1,50 @@
+[2026-04-26 12:42:13] Log: D:\TRADING\MT5_Autotester\logs\run_20260426_124213.log
+[2026-04-26 12:42:13] Proyecto: D:\TRADING\MT5_Autotester
+[2026-04-26 12:42:13] MT5: C:\Program Files\RoboForex MT5 Terminal\terminal64.exe
+[2026-04-26 12:42:13] INI general: D:\TRADING\MT5_Autotester\tester_template.ini
+[2026-04-26 12:42:13] Expert Advisors: 2
+
+[2026-04-26 12:42:13] Config: D:\TRADING\MT5_Autotester\configs\001_Strategy_2.7.12.ini
+[2026-04-26 12:42:13] Reporte esperado: D:\TRADING\MT5_Autotester\reports\001_Strategy_2.7.12.*
+[2026-04-26 12:42:13] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\configs\001_Strategy_2.7.12.ini
+[2026-04-26 12:42:13] Contenido del .ini generado:
+[2026-04-26 12:42:13]   [Tester]
+[2026-04-26 12:42:13]   Expert=Experts\Strategy 2.7.12.ex5
+[2026-04-26 12:42:13]   Symbol=XAUUSD
+[2026-04-26 12:42:13]   Period=H1
+[2026-04-26 12:42:13]   GenerationMode=1
+[2026-04-26 12:42:13]   FromDate=2025.01.01
+[2026-04-26 12:42:13]   ToDate=2025.12.31
+[2026-04-26 12:42:13]   Deposit=1000
+[2026-04-26 12:42:13]   Currency=EUR
+[2026-04-26 12:42:13]   Leverage=500
+[2026-04-26 12:42:13]   Optimization=0
+[2026-04-26 12:42:13]   Visual=0
+[2026-04-26 12:42:13]   Report=D:\TRADING\MT5_Autotester\reports\001_Strategy_2.7.12
+[2026-04-26 12:42:13]   ReplaceReport=1
+[2026-04-26 12:42:13]   ShutdownTerminal=1
+[2026-04-26 12:42:13]   
+
+[2026-04-26 12:42:13] Config: D:\TRADING\MT5_Autotester\configs\002_Strategy_3.3.19.ini
+[2026-04-26 12:42:13] Reporte esperado: D:\TRADING\MT5_Autotester\reports\002_Strategy_3.3.19.*
+[2026-04-26 12:42:13] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\configs\002_Strategy_3.3.19.ini
+[2026-04-26 12:42:13] Contenido del .ini generado:
+[2026-04-26 12:42:13]   [Tester]
+[2026-04-26 12:42:13]   Expert=Experts\Strategy 3.3.19.ex5
+[2026-04-26 12:42:13]   Symbol=XAUUSD
+[2026-04-26 12:42:13]   Period=H1
+[2026-04-26 12:42:13]   GenerationMode=1
+[2026-04-26 12:42:13]   FromDate=2025.01.01
+[2026-04-26 12:42:13]   ToDate=2025.12.31
+[2026-04-26 12:42:13]   Deposit=1000
+[2026-04-26 12:42:13]   Currency=EUR
+[2026-04-26 12:42:13]   Leverage=500
+[2026-04-26 12:42:13]   Optimization=0
+[2026-04-26 12:42:13]   Visual=0
+[2026-04-26 12:42:13]   Report=D:\TRADING\MT5_Autotester\reports\002_Strategy_3.3.19
+[2026-04-26 12:42:13]   ReplaceReport=1
+[2026-04-26 12:42:13]   ShutdownTerminal=1
+[2026-04-26 12:42:13]   
+
+[2026-04-26 12:42:13] Dry-run terminado. Se generaron los .ini, no se abrio MT5.
+[2026-04-26 12:42:13] Log guardado en: D:\TRADING\MT5_Autotester\logs\run_20260426_124213.log

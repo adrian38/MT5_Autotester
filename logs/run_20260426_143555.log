@@ -1,0 +1,4 @@
+[2026-04-26 14:35:55] ERROR: RoboForex MT5 ya esta abierto.
+[2026-04-26 14:35:55]   PID 13144: C:\Program Files\RoboForex MT5 Terminal\terminal64.exe
+[2026-04-26 14:35:55] Cierra MT5 completamente y vuelve a ejecutar el script.
+[2026-04-26 14:35:55] MT5 puede ignorar /config si ya existe una instancia abierta con la misma carpeta de datos.

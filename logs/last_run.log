@@ -1,0 +1,183 @@
+[2026-04-26 14:36:02] Log: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\run_20260426_143602.log
+[2026-04-26 14:36:02] Ultimo log: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\last_run.log
+[2026-04-26 14:36:02] Modo: REAL
+[2026-04-26 14:36:02] Proyecto: D:\TRADING\MT5_Autotester\MT5_Autotester
+[2026-04-26 14:36:02] MT5: C:\Program Files\RoboForex MT5 Terminal\terminal64.exe
+[2026-04-26 14:36:02] INI general: D:\TRADING\MT5_Autotester\MT5_Autotester\tester_template.ini
+[2026-04-26 14:36:02] Origen EAs: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts
+[2026-04-26 14:36:02] Expert Advisors: 5
+[2026-04-26 14:36:02] Carpetas de datos MT5 detectadas:
+[2026-04-26 14:36:02]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79
+
+[2026-04-26 14:36:02] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\001_SQ_IndicatorValuesExportEA.ini
+[2026-04-26 14:36:02] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_SQ_IndicatorValuesExportEA.*
+[2026-04-26 14:36:02] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\001_SQ_IndicatorValuesExportEA.ini
+[2026-04-26 14:36:02] Contenido del .ini generado:
+[2026-04-26 14:36:02]   [Tester]
+[2026-04-26 14:36:02]   Expert=SQ_IndicatorValuesExportEA
+[2026-04-26 14:36:02]   Symbol=XAUUSD
+[2026-04-26 14:36:02]   Period=H1
+[2026-04-26 14:36:02]   Model=1
+[2026-04-26 14:36:02]   FromDate=2025.01.01
+[2026-04-26 14:36:02]   ToDate=2025.12.31
+[2026-04-26 14:36:02]   Deposit=1000
+[2026-04-26 14:36:02]   Currency=EUR
+[2026-04-26 14:36:02]   Leverage=1:500
+[2026-04-26 14:36:02]   Optimization=0
+[2026-04-26 14:36:02]   Visual=0
+[2026-04-26 14:36:02]   Report=001_SQ_IndicatorValuesExportEA
+[2026-04-26 14:36:02]   ReplaceReport=1
+[2026-04-26 14:36:02]   ShutdownTerminal=1
+[2026-04-26 14:36:02]   
+[2026-04-26 14:37:18] MT5 termino con codigo: 0
+[2026-04-26 14:37:18] Duracion: 75.6 segundos
+[2026-04-26 14:37:23] Reportes encontrados:
+[2026-04-26 14:37:23]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\001_SQ_IndicatorValuesExportEA-holding.png (1233 bytes)
+[2026-04-26 14:37:23]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\001_SQ_IndicatorValuesExportEA-hst.png (12325 bytes)
+[2026-04-26 14:37:23]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\001_SQ_IndicatorValuesExportEA-mfemae.png (2333 bytes)
+[2026-04-26 14:37:23]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\001_SQ_IndicatorValuesExportEA.htm (23986 bytes)
+[2026-04-26 14:37:23]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\001_SQ_IndicatorValuesExportEA.png (5747 bytes)
+[2026-04-26 14:37:23]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_SQ_IndicatorValuesExportEA-holding.png
+[2026-04-26 14:37:23]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_SQ_IndicatorValuesExportEA-hst.png
+[2026-04-26 14:37:23]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_SQ_IndicatorValuesExportEA-mfemae.png
+[2026-04-26 14:37:23]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_SQ_IndicatorValuesExportEA.htm
+[2026-04-26 14:37:23]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_SQ_IndicatorValuesExportEA.png
+
+[2026-04-26 14:37:23] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\002_SQ_MultiIndicatorValuesExportEA.ini
+[2026-04-26 14:37:23] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\002_SQ_MultiIndicatorValuesExportEA.*
+[2026-04-26 14:37:23] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\002_SQ_MultiIndicatorValuesExportEA.ini
+[2026-04-26 14:37:23] Contenido del .ini generado:
+[2026-04-26 14:37:23]   [Tester]
+[2026-04-26 14:37:23]   Expert=SQ_MultiIndicatorValuesExportEA
+[2026-04-26 14:37:23]   Symbol=XAUUSD
+[2026-04-26 14:37:23]   Period=H1
+[2026-04-26 14:37:23]   Model=1
+[2026-04-26 14:37:23]   FromDate=2025.01.01
+[2026-04-26 14:37:23]   ToDate=2025.12.31
+[2026-04-26 14:37:23]   Deposit=1000
+[2026-04-26 14:37:23]   Currency=EUR
+[2026-04-26 14:37:23]   Leverage=1:500
+[2026-04-26 14:37:23]   Optimization=0
+[2026-04-26 14:37:23]   Visual=0
+[2026-04-26 14:37:23]   Report=002_SQ_MultiIndicatorValuesExportEA
+[2026-04-26 14:37:23]   ReplaceReport=1
+[2026-04-26 14:37:23]   ShutdownTerminal=1
+[2026-04-26 14:37:23]   
+[2026-04-26 14:37:34] MT5 termino con codigo: 0
+[2026-04-26 14:37:34] Duracion: 10.5 segundos
+[2026-04-26 14:37:39] Reportes encontrados:
+[2026-04-26 14:37:39]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\002_SQ_MultiIndicatorValuesExportEA-holding.png (1233 bytes)
+[2026-04-26 14:37:39]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\002_SQ_MultiIndicatorValuesExportEA-hst.png (12325 bytes)
+[2026-04-26 14:37:39]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\002_SQ_MultiIndicatorValuesExportEA-mfemae.png (2333 bytes)
+[2026-04-26 14:37:39]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\002_SQ_MultiIndicatorValuesExportEA.htm (24066 bytes)
+[2026-04-26 14:37:39]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\002_SQ_MultiIndicatorValuesExportEA.png (5747 bytes)
+[2026-04-26 14:37:39]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\002_SQ_MultiIndicatorValuesExportEA-holding.png
+[2026-04-26 14:37:39]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\002_SQ_MultiIndicatorValuesExportEA-hst.png
+[2026-04-26 14:37:39]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\002_SQ_MultiIndicatorValuesExportEA-mfemae.png
+[2026-04-26 14:37:39]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\002_SQ_MultiIndicatorValuesExportEA.htm
+[2026-04-26 14:37:39]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\002_SQ_MultiIndicatorValuesExportEA.png
+
+[2026-04-26 14:37:39] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\003_SQ_TickDataExportEA.ini
+[2026-04-26 14:37:39] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\003_SQ_TickDataExportEA.*
+[2026-04-26 14:37:39] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\003_SQ_TickDataExportEA.ini
+[2026-04-26 14:37:39] Contenido del .ini generado:
+[2026-04-26 14:37:39]   [Tester]
+[2026-04-26 14:37:39]   Expert=SQ_TickDataExportEA
+[2026-04-26 14:37:39]   Symbol=XAUUSD
+[2026-04-26 14:37:39]   Period=H1
+[2026-04-26 14:37:39]   Model=1
+[2026-04-26 14:37:39]   FromDate=2025.01.01
+[2026-04-26 14:37:39]   ToDate=2025.12.31
+[2026-04-26 14:37:39]   Deposit=1000
+[2026-04-26 14:37:39]   Currency=EUR
+[2026-04-26 14:37:39]   Leverage=1:500
+[2026-04-26 14:37:39]   Optimization=0
+[2026-04-26 14:37:39]   Visual=0
+[2026-04-26 14:37:39]   Report=003_SQ_TickDataExportEA
+[2026-04-26 14:37:39]   ReplaceReport=1
+[2026-04-26 14:37:39]   ShutdownTerminal=1
+[2026-04-26 14:37:39]   
+[2026-04-26 14:37:49] MT5 termino con codigo: 0
+[2026-04-26 14:37:49] Duracion: 9.8 segundos
+[2026-04-26 14:37:54] Reportes encontrados:
+[2026-04-26 14:37:54]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\003_SQ_TickDataExportEA-holding.png (1233 bytes)
+[2026-04-26 14:37:54]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\003_SQ_TickDataExportEA-hst.png (12325 bytes)
+[2026-04-26 14:37:54]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\003_SQ_TickDataExportEA-mfemae.png (2333 bytes)
+[2026-04-26 14:37:54]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\003_SQ_TickDataExportEA.htm (23916 bytes)
+[2026-04-26 14:37:54]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\003_SQ_TickDataExportEA.png (5747 bytes)
+[2026-04-26 14:37:54]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\003_SQ_TickDataExportEA-holding.png
+[2026-04-26 14:37:54]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\003_SQ_TickDataExportEA-hst.png
+[2026-04-26 14:37:54]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\003_SQ_TickDataExportEA-mfemae.png
+[2026-04-26 14:37:54]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\003_SQ_TickDataExportEA.htm
+[2026-04-26 14:37:54]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\003_SQ_TickDataExportEA.png
+
+[2026-04-26 14:37:54] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\004_Strategy_2.7.12.ini
+[2026-04-26 14:37:54] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\004_Strategy_2.7.12.*
+[2026-04-26 14:37:54] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\004_Strategy_2.7.12.ini
+[2026-04-26 14:37:54] Contenido del .ini generado:
+[2026-04-26 14:37:54]   [Tester]
+[2026-04-26 14:37:54]   Expert=Strategy 2.7.12
+[2026-04-26 14:37:54]   Symbol=XAUUSD
+[2026-04-26 14:37:54]   Period=H1
+[2026-04-26 14:37:54]   Model=1
+[2026-04-26 14:37:54]   FromDate=2025.01.01
+[2026-04-26 14:37:54]   ToDate=2025.12.31
+[2026-04-26 14:37:54]   Deposit=1000
+[2026-04-26 14:37:54]   Currency=EUR
+[2026-04-26 14:37:54]   Leverage=1:500
+[2026-04-26 14:37:54]   Optimization=0
+[2026-04-26 14:37:54]   Visual=0
+[2026-04-26 14:37:54]   Report=004_Strategy_2.7.12
+[2026-04-26 14:37:54]   ReplaceReport=1
+[2026-04-26 14:37:54]   ShutdownTerminal=1
+[2026-04-26 14:37:54]   
+[2026-04-26 14:38:12] MT5 termino con codigo: 0
+[2026-04-26 14:38:12] Duracion: 18.2 segundos
+[2026-04-26 14:38:17] Reportes encontrados:
+[2026-04-26 14:38:17]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\004_Strategy_2.7.12-holding.png (11569 bytes)
+[2026-04-26 14:38:17]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\004_Strategy_2.7.12-hst.png (32073 bytes)
+[2026-04-26 14:38:17]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\004_Strategy_2.7.12-mfemae.png (23923 bytes)
+[2026-04-26 14:38:17]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\004_Strategy_2.7.12.htm (3086602 bytes)
+[2026-04-26 14:38:17]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\004_Strategy_2.7.12.png (8974 bytes)
+[2026-04-26 14:38:17]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\004_Strategy_2.7.12-holding.png
+[2026-04-26 14:38:17]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\004_Strategy_2.7.12-hst.png
+[2026-04-26 14:38:17]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\004_Strategy_2.7.12-mfemae.png
+[2026-04-26 14:38:17]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\004_Strategy_2.7.12.htm
+[2026-04-26 14:38:17]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\004_Strategy_2.7.12.png
+
+[2026-04-26 14:38:17] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\005_Strategy_3.3.19.ini
+[2026-04-26 14:38:17] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\005_Strategy_3.3.19.*
+[2026-04-26 14:38:17] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\005_Strategy_3.3.19.ini
+[2026-04-26 14:38:17] Contenido del .ini generado:
+[2026-04-26 14:38:17]   [Tester]
+[2026-04-26 14:38:17]   Expert=Strategy 3.3.19
+[2026-04-26 14:38:17]   Symbol=XAUUSD
+[2026-04-26 14:38:17]   Period=H1
+[2026-04-26 14:38:17]   Model=1
+[2026-04-26 14:38:17]   FromDate=2025.01.01
+[2026-04-26 14:38:17]   ToDate=2025.12.31
+[2026-04-26 14:38:17]   Deposit=1000
+[2026-04-26 14:38:17]   Currency=EUR
+[2026-04-26 14:38:17]   Leverage=1:500
+[2026-04-26 14:38:17]   Optimization=0
+[2026-04-26 14:38:17]   Visual=0
+[2026-04-26 14:38:17]   Report=005_Strategy_3.3.19
+[2026-04-26 14:38:17]   ReplaceReport=1
+[2026-04-26 14:38:17]   ShutdownTerminal=1
+[2026-04-26 14:38:17]   
+[2026-04-26 14:38:34] MT5 termino con codigo: 0
+[2026-04-26 14:38:34] Duracion: 17.0 segundos
+[2026-04-26 14:38:39] Reportes encontrados:
+[2026-04-26 14:38:39]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\005_Strategy_3.3.19-holding.png (11310 bytes)
+[2026-04-26 14:38:39]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\005_Strategy_3.3.19-hst.png (30774 bytes)
+[2026-04-26 14:38:39]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\005_Strategy_3.3.19-mfemae.png (22502 bytes)
+[2026-04-26 14:38:39]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\005_Strategy_3.3.19.htm (2976406 bytes)
+[2026-04-26 14:38:39]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\005_Strategy_3.3.19.png (8288 bytes)
+[2026-04-26 14:38:39]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\005_Strategy_3.3.19-holding.png
+[2026-04-26 14:38:39]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\005_Strategy_3.3.19-hst.png
+[2026-04-26 14:38:39]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\005_Strategy_3.3.19-mfemae.png
+[2026-04-26 14:38:39]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\005_Strategy_3.3.19.htm
+[2026-04-26 14:38:39]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\005_Strategy_3.3.19.png
+
+[2026-04-26 14:38:39] Todos los backtests han terminado.
+[2026-04-26 14:38:39] Log guardado en: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\run_20260426_143602.log

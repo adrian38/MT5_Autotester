@@ -1,0 +1,116 @@
+# MT5 Autotester
+
+Ejecuta backtests de RoboForex MetaTrader 5 en serie usando un `.ini` general y la lista de Expert Advisors de `experts_list.txt`.
+
+## Estructura
+
+```text
+D:\TRADING\MT5_Autotester
+|-- run_tests.py
+|-- tester_template.ini
+|-- experts_list.txt
+|-- configs\
+|-- logs\
+`-- reports\
+```
+
+## Configuracion general
+
+Edita `tester_template.ini` para cambiar los parametros comunes de todos los backtests:
+
+```ini
+[Tester]
+Symbol=XAUUSD
+Period=M1
+Model=1
+FromDate=2024.01.01
+ToDate=2025.12.31
+Deposit=10000
+Currency=USD
+Leverage=1:500
+Optimization=0
+Visual=0
+ReplaceReport=1
+ShutdownTerminal=1
+```
+
+El script rellena automaticamente `Expert` y `Report` para cada estrategia de `experts_list.txt`. En este terminal RoboForex, `Model=1` corresponde a `OHLC en M1`.
+
+## Preparar la lista de EAs
+
+Edita `experts_list.txt` con rutas relativas a la carpeta `MQL5` de MT5:
+
+```text
+Experts\Strategy 2.7.12.ex5
+Experts\Strategy 3.3.19.ex5
+```
+
+Tambien puedes saltarte `experts_list.txt` y coger todos los `.ex5` de la raiz de una carpeta:
+
+```powershell
+python .\run_tests.py --experts-dir "C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts"
+```
+
+Esto no busca en subcarpetas, solo en la raiz de la carpeta indicada.
+
+Si no quieres pasar la ruta por consola, ponla en `experts_root.txt`:
+
+```text
+C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts
+```
+
+Cuando `experts_root.txt` tiene una ruta activa, el script ignora `experts_list.txt` y usa todos los `.ex5` de esa carpeta.
+
+## Probar sin abrir MT5
+
+```powershell
+python .\run_tests.py --dry-run
+```
+
+Esto genera los `.ini` dentro de `configs` y muestra los comandos que se ejecutarian.
+
+Tambien puedes hacer doble clic en `dry_run.bat`.
+
+## Ejecutar backtests
+
+```powershell
+python .\run_tests.py
+```
+
+Tambien puedes hacer doble clic en `run_backtests.bat`.
+
+Antes de ejecutar, cierra RoboForex MT5 completamente. Si el terminal ya esta abierto, MT5 puede ignorar el `/config` y cerrarse en menos de un segundo sin lanzar el tester.
+
+Si MT5 no esta en la ruta estandar, indica la ruta manualmente:
+
+```powershell
+python .\run_tests.py --mt5-path "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe"
+```
+
+Con el `.bat`, puedes pasar parametros desde PowerShell asi:
+
+```powershell
+.\run_backtests.bat --mt5-path "C:\TuRuta\MetaTrader 5\terminal64.exe"
+```
+
+## Cambiar parametros
+
+Para cambiar simbolo, timeframe, fechas, deposito o apalancamiento, edita `tester_template.ini`.
+
+Si quieres usar otro `.ini` general:
+
+```powershell
+python .\run_tests.py --template .\mi_config.ini
+```
+
+MT5 guarda primero los reportes en su carpeta de datos; el script los detecta y los copia a `reports`. MT5 se cierra automaticamente al terminar cada backtest con `ShutdownTerminal=1`.
+
+## Logs
+
+Cada ejecucion crea un archivo en `logs`, por ejemplo:
+
+```text
+logs\run_20260426_124500.log
+```
+
+El log guarda el comando ejecutado, el contenido del `.ini`, la duracion, el codigo de salida de MT5 y si aparecio o no el reporte esperado. Si MT5 termina con codigo `0` pero no genera reporte, el script lo marca como fallo para poder diagnosticarlo.

@@ -1,0 +1,55 @@
+[2026-04-26 14:32:19] Log: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\run_20260426_143219.log
+[2026-04-26 14:32:19] Ultimo log: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\last_run.log
+[2026-04-26 14:32:19] Modo: DRY-RUN
+[2026-04-26 14:32:19] Proyecto: D:\TRADING\MT5_Autotester\MT5_Autotester
+[2026-04-26 14:32:19] MT5: C:\Program Files\RoboForex MT5 Terminal\terminal64.exe
+[2026-04-26 14:32:19] INI general: D:\TRADING\MT5_Autotester\MT5_Autotester\tester_template.ini
+[2026-04-26 14:32:19] Origen EAs: D:\TRADING\MT5_Autotester\MT5_Autotester\experts_list.txt
+[2026-04-26 14:32:19] Expert Advisors: 2
+[2026-04-26 14:32:19] Carpetas de datos MT5 detectadas:
+[2026-04-26 14:32:19]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79
+
+[2026-04-26 14:32:19] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\001_Strategy_2.7.12.ini
+[2026-04-26 14:32:19] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_Strategy_2.7.12.*
+[2026-04-26 14:32:19] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\001_Strategy_2.7.12.ini
+[2026-04-26 14:32:19] Contenido del .ini generado:
+[2026-04-26 14:32:19]   [Tester]
+[2026-04-26 14:32:19]   Expert=Strategy 2.7.12
+[2026-04-26 14:32:19]   Symbol=XAUUSD
+[2026-04-26 14:32:19]   Period=H1
+[2026-04-26 14:32:19]   Model=1
+[2026-04-26 14:32:19]   FromDate=2025.01.01
+[2026-04-26 14:32:19]   ToDate=2025.12.31
+[2026-04-26 14:32:19]   Deposit=1000
+[2026-04-26 14:32:19]   Currency=EUR
+[2026-04-26 14:32:19]   Leverage=1:500
+[2026-04-26 14:32:19]   Optimization=0
+[2026-04-26 14:32:19]   Visual=0
+[2026-04-26 14:32:19]   Report=001_Strategy_2.7.12
+[2026-04-26 14:32:19]   ReplaceReport=1
+[2026-04-26 14:32:19]   ShutdownTerminal=1
+[2026-04-26 14:32:19]   
+
+[2026-04-26 14:32:19] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\002_Strategy_3.3.19.ini
+[2026-04-26 14:32:19] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\002_Strategy_3.3.19.*
+[2026-04-26 14:32:19] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\002_Strategy_3.3.19.ini
+[2026-04-26 14:32:19] Contenido del .ini generado:
+[2026-04-26 14:32:19]   [Tester]
+[2026-04-26 14:32:19]   Expert=Strategy 3.3.19
+[2026-04-26 14:32:19]   Symbol=XAUUSD
+[2026-04-26 14:32:19]   Period=H1
+[2026-04-26 14:32:19]   Model=1
+[2026-04-26 14:32:19]   FromDate=2025.01.01
+[2026-04-26 14:32:19]   ToDate=2025.12.31
+[2026-04-26 14:32:19]   Deposit=1000
+[2026-04-26 14:32:19]   Currency=EUR
+[2026-04-26 14:32:19]   Leverage=1:500
+[2026-04-26 14:32:19]   Optimization=0
+[2026-04-26 14:32:19]   Visual=0
+[2026-04-26 14:32:19]   Report=002_Strategy_3.3.19
+[2026-04-26 14:32:19]   ReplaceReport=1
+[2026-04-26 14:32:19]   ShutdownTerminal=1
+[2026-04-26 14:32:19]   
+
+[2026-04-26 14:32:19] Dry-run terminado. Se generaron los .ini, no se abrio MT5.
+[2026-04-26 14:32:19] Log guardado en: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\run_20260426_143219.log
