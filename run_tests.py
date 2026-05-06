@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+from mt5_env import MT5_TERMINAL_ENV, terminal_path_from_env
+
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_DIR = BASE_DIR / "configs"
@@ -73,6 +75,10 @@ def parse_args() -> argparse.Namespace:
 def find_mt5_path(cli_value: str | None) -> Path:
     if cli_value:
         return Path(cli_value).expanduser()
+
+    env_path = terminal_path_from_env()
+    if env_path:
+        return env_path
 
     for candidate in DEFAULT_MT5_PATHS:
         if candidate.exists():
@@ -241,18 +247,21 @@ def quote_command(command: list[str]) -> str:
     return " ".join(f'"{part}"' if " " in part else part for part in command)
 
 
-def find_report_files(report_path: Path, terminal_data_dirs: list[Path]) -> list[Path]:
+def find_report_files(report_path: Path, terminal_data_dirs: list[Path], mt5_path: Path) -> list[Path]:
     report_files = list(REPORT_DIR.glob(f"{report_path.name}*"))
     report_files.extend(BASE_DIR.glob(f"{report_path.name}*"))
     for directory in terminal_data_dirs:
         report_files.extend(directory.glob(f"{report_path.name}*"))
-    report_files.extend(install_dir_reports(report_path.name))
+    report_files.extend(install_dir_reports(report_path.name, mt5_path))
     return sorted(set(report_files))
 
 
-def install_dir_reports(report_name: str) -> list[Path]:
+def install_dir_reports(report_name: str, mt5_path: Path) -> list[Path]:
     candidates = []
+    install_dir = mt5_path.parent
     for base in (
+        install_dir,
+        install_dir / "Reports",
         Path(r"C:\Program Files\RoboForex MT5 Terminal"),
         Path(r"C:\Program Files\RoboForex MT5 Terminal\Reports"),
     ):
@@ -307,7 +316,7 @@ def run_test(
 
     time.sleep(settings.delay_seconds)
 
-    report_files = find_report_files(report_path, terminal_data_dirs)
+    report_files = find_report_files(report_path, terminal_data_dirs, settings.mt5_path)
     if report_files:
         logger.write("Reportes encontrados:")
         for path in report_files:
@@ -352,7 +361,9 @@ def main() -> int:
 
     if not settings.mt5_path.exists() and not args.dry_run:
         logger.write(f"No encuentro MT5 en: {settings.mt5_path}")
-        logger.write("Indica la ruta con --mt5-path \"C:\\ruta\\terminal64.exe\"")
+        logger.write(
+            f"Indica la ruta con --mt5-path o define {MT5_TERMINAL_ENV[0]} en el entorno o en .env"
+        )
         return 1
 
     if not args.dry_run and not args.skip_running_check:
