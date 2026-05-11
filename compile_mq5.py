@@ -10,6 +10,8 @@ from mt5_env import MT5_METAEDITOR_ENV, MT5_TERMINAL_ENV, metaeditor_path_from_e
 
 
 BASE_DIR = Path(__file__).resolve().parent
+if getattr(sys, "frozen", False):
+    BASE_DIR = Path(sys.executable).resolve().parent
 LOG_DIR = BASE_DIR / "logs"
 COMPILE_ROOT_FILE = BASE_DIR / "compile_root.txt"
 
@@ -43,6 +45,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--metaeditor-path", help="Ruta completa a MetaEditor64.exe.")
     parser.add_argument("--mt5-path", help="Ruta a terminal64.exe; se usa para deducir MetaEditor64.exe.")
     parser.add_argument("--source-dir", help="Carpeta raiz donde buscar .mq5. Si no se indica, lee compile_root.txt.")
+    parser.add_argument("--source-file", help="Nombre o ruta de un .mq5 concreto dentro de --source-dir.")
     parser.add_argument("--recursive", action="store_true", help="Buscar .mq5 tambien en subcarpetas.")
     parser.add_argument("--dry-run", action="store_true", help="Muestra comandos, pero no compila.")
     return parser.parse_args()
@@ -87,11 +90,23 @@ def load_compile_root() -> Path | None:
     return None
 
 
-def find_sources(source_dir: Path, recursive: bool) -> list[Path]:
+def find_sources(source_dir: Path, recursive: bool, source_file: str | None = None) -> list[Path]:
     if not source_dir.exists():
         raise FileNotFoundError(f"No existe la carpeta de fuentes .mq5: {source_dir}")
     if not source_dir.is_dir():
         raise NotADirectoryError(f"No es una carpeta: {source_dir}")
+
+    if source_file:
+        candidate = Path(source_file).expanduser()
+        if not candidate.is_absolute():
+            candidate = source_dir / candidate
+        if candidate.suffix.lower() != ".mq5":
+            candidate = candidate.with_suffix(".mq5")
+        if not candidate.exists():
+            raise FileNotFoundError(f"No existe el archivo .mq5 indicado: {candidate}")
+        if not candidate.is_file():
+            raise FileNotFoundError(f"No es un archivo .mq5: {candidate}")
+        return [candidate]
 
     pattern = "**/*.mq5" if recursive else "*.mq5"
     return sorted(source_dir.glob(pattern))
@@ -192,6 +207,8 @@ def main() -> int:
     logger.write(f"Modo: {'DRY-RUN' if args.dry_run else 'REAL'}")
     logger.write(f"MetaEditor: {metaeditor_path}")
     logger.write(f"Recursivo: {args.recursive}")
+    if args.source_file:
+        logger.write(f"Archivo concreto: {args.source_file}")
 
     if not source_dir:
         logger.write(f"ERROR: indica --source-dir o escribe una ruta activa en {COMPILE_ROOT_FILE}")
@@ -206,7 +223,7 @@ def main() -> int:
         )
         return 1
 
-    sources = find_sources(source_dir, args.recursive)
+    sources = find_sources(source_dir, args.recursive, args.source_file)
     logger.write(f"Archivos .mq5 encontrados: {len(sources)}")
 
     if not sources:

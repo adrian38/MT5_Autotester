@@ -97,6 +97,28 @@ python .\run_tests.py
 
 Tambien puedes hacer doble clic en `run_backtests.bat`.
 
+## Interfaz grafica
+
+Puedes abrir una UI de escritorio para editar rutas, ajustar el `tester_template.ini`, compilar, ejecutar backtests y ver logs en vivo:
+
+```powershell
+python .\app_ui.py
+```
+
+Tambien puedes hacer doble clic en `run_ui.bat`. La UI usa los mismos scripts del proyecto y ejecuta en modo real; si quieres validar sin abrir MT5, usa las opciones `--dry-run` desde consola.
+
+En la pestaña `Configuracion`, `Archivo .mq5` es obligatorio cuando `Recursivo` esta apagado. Si escribes un nombre como `Strategy 1.4.14.mq5`, la UI compila solo ese archivo y el flujo completo usa su `.ex5` para el backtest. Si activas `Recursivo`, se usan los `.mq5` encontrados desde `Carpeta .mq5`.
+
+## Generar instalador
+
+Para crear un instalador Windows con la UI y los ejecutables auxiliares empaquetados:
+
+```powershell
+.\tools\build_installer.ps1
+```
+
+El resultado queda en `dist_installer\MT5AutotesterSetup.exe`. Tambien se genera `dist_installer\MT5AutotesterPortable.zip`.
+
 Antes de ejecutar, cierra RoboForex MT5 completamente. Si el terminal ya esta abierto, MT5 puede ignorar el `/config` y cerrarse en menos de un segundo sin lanzar el tester.
 
 Si MT5 no esta en la ruta configurada, indica la ruta manualmente:

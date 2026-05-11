@@ -5,6 +5,8 @@ from pathlib import Path
 
 
 BASE_DIR = Path(__file__).resolve().parent
+if getattr(sys, "frozen", False):
+    BASE_DIR = Path(sys.executable).resolve().parent
 COMPILE_ROOT_FILE = BASE_DIR / "compile_root.txt"
 
 
@@ -12,6 +14,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Compila .mq5 y luego ejecuta backtests sobre los .ex5 generados.")
     parser.add_argument("--mt5-path", help="Ruta completa a terminal64.exe.")
     parser.add_argument("--source-dir", help="Carpeta raiz de .mq5/.ex5. Si no se indica, lee compile_root.txt.")
+    parser.add_argument("--source-file", help="Nombre o ruta de un .mq5 concreto dentro de --source-dir.")
     parser.add_argument("--template", help="Archivo .ini general para backtest.")
     parser.add_argument("--recursive", action="store_true", help="Compilar .mq5 en subcarpetas.")
     parser.add_argument("--skip-running-check", action="store_true", help="No comprobar si MT5 ya esta abierto.")
@@ -45,6 +48,13 @@ def count_ex5(source_dir: Path, recursive: bool) -> int:
     return len(list(source_dir.glob(pattern)))
 
 
+def child_command(script_name: str) -> list[str]:
+    if getattr(sys, "frozen", False):
+        exe_path = BASE_DIR / Path(script_name).with_suffix(".exe")
+        return [str(exe_path)]
+    return [sys.executable, str(BASE_DIR / script_name)]
+
+
 def main() -> int:
     args = parse_args()
     source_dir = Path(args.source_dir).expanduser() if args.source_dir else load_compile_root()
@@ -52,14 +62,11 @@ def main() -> int:
         print(f"ERROR: indica --source-dir o escribe una ruta activa en {COMPILE_ROOT_FILE}")
         return 1
 
-    compile_command = [
-        sys.executable,
-        str(BASE_DIR / "compile_mq5.py"),
-        "--source-dir",
-        str(source_dir),
-    ]
+    compile_command = child_command("compile_mq5.py") + ["--source-dir", str(source_dir)]
     if args.mt5_path:
         compile_command.extend(["--mt5-path", args.mt5_path])
+    if args.source_file:
+        compile_command.extend(["--source-file", args.source_file])
     if args.recursive:
         compile_command.append("--recursive")
     if args.dry_run:
@@ -78,14 +85,11 @@ def main() -> int:
             print("ERROR: no hay .ex5 para backtestear. Revisa logs\\last_compile.log.")
             return 1
 
-    backtest_command = [
-        sys.executable,
-        str(BASE_DIR / "run_tests.py"),
-        "--experts-dir",
-        str(source_dir),
-    ]
+    backtest_command = child_command("run_tests.py") + ["--experts-dir", str(source_dir)]
     if args.mt5_path:
         backtest_command.extend(["--mt5-path", args.mt5_path])
+    if args.source_file:
+        backtest_command.extend(["--expert", str(Path(args.source_file).with_suffix(".ex5"))])
     if args.template:
         backtest_command.extend(["--template", args.template])
     if args.skip_running_check:

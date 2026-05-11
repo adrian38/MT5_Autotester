@@ -12,6 +12,8 @@ from mt5_env import MT5_TERMINAL_ENV, terminal_path_from_env
 
 
 BASE_DIR = Path(__file__).resolve().parent
+if getattr(sys, "frozen", False):
+    BASE_DIR = Path(sys.executable).resolve().parent
 CONFIG_DIR = BASE_DIR / "configs"
 REPORT_DIR = BASE_DIR / "reports"
 LOG_DIR = BASE_DIR / "logs"
@@ -58,6 +60,7 @@ def parse_args() -> argparse.Namespace:
         "--experts-dir",
         help="Carpeta donde buscar todos los .ex5 de la raiz. Si se usa, no lee experts_list.txt.",
     )
+    parser.add_argument("--expert", help="Nombre o ruta de un Expert Advisor concreto .ex5/.mq5.")
     parser.add_argument("--delay", type=int, default=5, help="Pausa en segundos entre tests.")
     parser.add_argument(
         "--skip-running-check",
@@ -169,7 +172,7 @@ def load_experts() -> list[str]:
     return experts
 
 
-def load_experts_from_dir(experts_dir: Path) -> list[str]:
+def load_experts_from_dir(experts_dir: Path, allow_sources: bool = False) -> list[str]:
     if not experts_dir.exists():
         raise FileNotFoundError(f"No existe la carpeta de Expert Advisors: {experts_dir}")
     if not experts_dir.is_dir():
@@ -178,7 +181,25 @@ def load_experts_from_dir(experts_dir: Path) -> list[str]:
     experts = []
     for file_path in sorted(experts_dir.glob("*.ex5")):
         experts.append(file_path.name)
+    if allow_sources and not experts:
+        for file_path in sorted(experts_dir.glob("*.mq5")):
+            experts.append(file_path.with_suffix(".ex5").name)
     return experts
+
+
+def expert_from_value(value: str) -> str:
+    path = Path(value.strip().replace("/", "\\"))
+    if path.suffix.lower() in (".mq5", ".ex5"):
+        path = path.with_suffix(".ex5")
+    elif not path.suffix:
+        path = path.with_suffix(".ex5")
+    parts_lower = [part.lower() for part in path.parts]
+    if "experts" in parts_lower:
+        index = parts_lower.index("experts")
+        relative_parts = path.parts[index + 1 :]
+        if relative_parts:
+            return str(Path(*relative_parts))
+    return str(path)
 
 
 def load_experts_root() -> Path | None:
@@ -203,7 +224,7 @@ def normalize_expert_for_tester(expert_path: str) -> str:
     prefix = "Experts\\"
     if expert.lower().startswith(prefix.lower()):
         expert = expert[len(prefix):]
-    if expert.lower().endswith(".ex5"):
+    if expert.lower().endswith((".ex5", ".mq5")):
         expert = expert[:-4]
     return expert
 
@@ -353,7 +374,10 @@ def main() -> int:
     ensure_directories()
     logger = create_logger()
     experts_dir = Path(args.experts_dir).expanduser() if args.experts_dir else load_experts_root()
-    experts = load_experts_from_dir(experts_dir) if experts_dir else load_experts()
+    if args.expert:
+        experts = [expert_from_value(args.expert)]
+    else:
+        experts = load_experts_from_dir(experts_dir, allow_sources=args.dry_run) if experts_dir else load_experts()
     if not experts:
         source = experts_dir if experts_dir else EXPERTS_FILE
         logger.write(f"No hay Expert Advisors en {source}")

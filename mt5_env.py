@@ -1,8 +1,15 @@
 import os
+import sys
 from pathlib import Path
 
 
-BASE_DIR = Path(__file__).resolve().parent
+def app_base_dir() -> Path:
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent
+
+
+BASE_DIR = app_base_dir()
 ENV_FILE = BASE_DIR / ".env"
 
 MT5_TERMINAL_ENV = ("MT5_TERMINAL_PATH", "MT5_PATH")
