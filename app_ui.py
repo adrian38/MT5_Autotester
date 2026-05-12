@@ -10,7 +10,8 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 from compile_mq5 import find_metaeditor_path, load_compile_root
-from mt5_env import ENV_FILE, metaeditor_path_from_env, terminal_path_from_env
+from mt5_env import ENV_FILE, env_value, metaeditor_path_from_env, terminal_path_from_env
+import telegram_notify
 from run_tests import (
     EXPERTS_ROOT_FILE,
     LOG_DIR,
@@ -74,6 +75,8 @@ class MT5AutotesterUI(tk.Tk):
         self.template_path = tk.StringVar(value=saved_paths.get("template_path", str(TEMPLATE_FILE)))
         self.recursive = tk.BooleanVar(value=saved_general.get("recursive", "0") in {"1", "true", "yes", "on"})
         self.delay = tk.IntVar(value=self._saved_int(saved_general.get("delay"), 5))
+        _tg_default = "1" if (env_value("TELEGRAM_BOT_TOKEN") and env_value("TELEGRAM_CHAT_ID")) else "0"
+        self.telegram_enabled = tk.BooleanVar(value=saved_general.get("telegram_enabled", _tg_default) in {"1", "true", "yes", "on"})
 
         self.tester_vars: dict[str, tk.StringVar] = {}
         self.status_text = tk.StringVar(value="Listo")
@@ -232,6 +235,9 @@ class MT5AutotesterUI(tk.Tk):
         ttk.Spinbox(opts, from_=0, to=120, textvariable=self.delay, width=8).grid(
             row=1, column=1, sticky="w", pady=(12, 0)
         )
+        ttk.Checkbutton(opts, text="Notificaciones Telegram", variable=self.telegram_enabled, command=self._write_ui_settings).grid(
+            row=2, column=0, columnspan=2, sticky="w", pady=(12, 0)
+        )
 
         side_panel = self._panel(body, "Rutas activas")
         side_panel.grid(row=0, column=1, sticky="nsew")
@@ -265,7 +271,7 @@ class MT5AutotesterUI(tk.Tk):
         self._path_row(paths, "Archivo .mq5", self.compile_file, 4, self._browse_mq5_file)
         self._path_row(paths, "Carpeta .ex5", self.experts_root, 5, self._browse_dir)
         self._path_row(paths, "Template tester", self.template_path, 6, self._browse_file)
-        ttk.Button(paths, text="Guardar rutas", style="Primary.TButton", command=self._save_paths).grid(
+        ttk.Button(paths, text="Guardar rutas", style="Primary.TButton", command=self._save_paths_clicked).grid(
             row=7, column=1, sticky="e", pady=(12, 0)
         )
 
@@ -294,7 +300,7 @@ class MT5AutotesterUI(tk.Tk):
             self.tester_vars[key] = tk.StringVar()
             ttk.Label(tester, text=label, style="Panel.TLabel").grid(row=row, column=col, sticky="w", padx=(0, 10), pady=7)
             ttk.Entry(tester, textvariable=self.tester_vars[key]).grid(row=row, column=col + 1, sticky="ew", pady=7)
-        ttk.Button(tester, text="Guardar tester_template.ini", style="Primary.TButton", command=self._save_template).grid(
+        ttk.Button(tester, text="Guardar tester_template.ini", style="Primary.TButton", command=self._save_template_clicked).grid(
             row=8, column=3, sticky="e", pady=(12, 0)
         )
 
@@ -432,17 +438,57 @@ class MT5AutotesterUI(tk.Tk):
         self._write_ui_settings()
         self.status_text.set(f"Guardado {template.name}")
 
+    def _save_template_clicked(self) -> None:
+        try:
+            self._save_template()
+        except Exception as exc:
+            self._show_error("No se pudo guardar el template", str(exc))
+            return
+        messagebox.showinfo("Template guardado", f"tester_template.ini guardado correctamente en:\n{self.template_path.get().strip()}")
+
     def _save_paths(self) -> None:
         self._write_single_path(COMPILE_ROOT_FILE, self.compile_root.get(), "Carpeta raiz donde estan los .mq5 a compilar.")
         self._write_single_path(EXPERTS_ROOT_FILE, self.experts_root.get(), "Carpeta raiz donde estan los .ex5 a testear.")
-        env_lines = [
-            f"MT5_TERMINAL_PATH={self.mt5_path.get().strip()}",
-            f"MT5_METAEDITOR_PATH={self.metaeditor_path.get().strip()}",
-        ]
-        ENV_FILE.write_text("\n".join(env_lines) + "\n", encoding="utf-8")
+        self._update_env_vars({
+            "MT5_TERMINAL_PATH": self.mt5_path.get().strip(),
+            "MT5_METAEDITOR_PATH": self.metaeditor_path.get().strip(),
+        })
         self._write_ui_settings()
         self.status_text.set("Rutas y opciones guardadas")
         self._refresh_all()
+
+    def _update_env_vars(self, updates: dict[str, str]) -> None:
+        existing_lines: list[str] = []
+        if ENV_FILE.exists():
+            existing_lines = ENV_FILE.read_text(encoding="utf-8-sig").splitlines()
+
+        remaining = dict(updates)
+        new_lines: list[str] = []
+        for line in existing_lines:
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#") or "=" not in stripped:
+                new_lines.append(line)
+                continue
+            name = stripped.split("=", 1)[0].strip()
+            if name in remaining:
+                new_lines.append(f"{name}={remaining.pop(name)}")
+            else:
+                new_lines.append(line)
+
+        for name, value in remaining.items():
+            new_lines.append(f"{name}={value}")
+
+        ENV_FILE.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+        import mt5_env
+        mt5_env._PROJECT_ENV = None
+
+    def _save_paths_clicked(self) -> None:
+        try:
+            self._save_paths()
+        except Exception as exc:
+            self._show_error("No se pudieron guardar las rutas", str(exc))
+            return
+        messagebox.showinfo("Rutas guardadas", "Las rutas y opciones se guardaron correctamente.")
 
     def _write_ui_settings(self) -> None:
         parser = configparser.ConfigParser(interpolation=None)
@@ -458,9 +504,30 @@ class MT5AutotesterUI(tk.Tk):
         parser["General"] = {
             "recursive": "1" if self.recursive.get() else "0",
             "delay": str(self.delay.get()),
+            "telegram_enabled": "1" if self.telegram_enabled.get() else "0",
         }
         with UI_SETTINGS_FILE.open("w", encoding="utf-8", newline="\n") as file:
             parser.write(file, space_around_delimiters=False)
+
+    def _notify_telegram(self, message: str) -> None:
+        if not self.telegram_enabled.get():
+            return
+        token_set = bool(env_value("TELEGRAM_BOT_TOKEN"))
+        chat_set = bool(env_value("TELEGRAM_CHAT_ID"))
+        if not token_set or not chat_set:
+            self.output_queue.put(
+                "[Telegram] No se envia: falta TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID en .env\n"
+            )
+            return
+        self.output_queue.put(f"[Telegram] Enviando: {message}\n")
+
+        def on_result(error: str | None) -> None:
+            if error:
+                self.output_queue.put(f"[Telegram] ERROR: {error}\n")
+            else:
+                self.output_queue.put("[Telegram] Mensaje enviado correctamente.\n")
+
+        telegram_notify.send_async(message, on_result=on_result)
 
     def _write_single_path(self, path: Path, value: str, comment: str) -> None:
         text = f"# {comment}\n{value.strip()}\n" if value.strip() else f"# {comment}\n"
@@ -633,8 +700,10 @@ class MT5AutotesterUI(tk.Tk):
                     self._append_console(f"\nProceso terminado con codigo {code}\n")
                     self._refresh_all()
                     if code == 0:
+                        self._notify_telegram("MT5 Autotester: proceso finalizado correctamente.")
                         messagebox.showinfo("Proceso terminado", "El proceso termino correctamente.")
                     else:
+                        self._notify_telegram(f"MT5 Autotester: proceso terminado con error (codigo {code}).")
                         self._show_error(
                             "Proceso terminado con error",
                             f"El proceso termino con codigo {code}.",

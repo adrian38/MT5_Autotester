@@ -62,13 +62,17 @@ Copy-Item -LiteralPath (Join-Path $PyInstallerOut "compile_and_backtest.exe") -D
 $contentFiles = @(
     "README.md",
     ".env.example",
+    ".env",
     "tester_template.ini",
     "compile_root.txt",
     "experts_root.txt",
     "experts_list.txt"
 )
 foreach ($file in $contentFiles) {
-    Copy-Item -LiteralPath (Join-Path $Root $file) -Destination $StageDir -Force
+    $source = Join-Path $Root $file
+    if (Test-Path $source) {
+        Copy-Item -LiteralPath $source -Destination $StageDir -Force
+    }
 }
 
 New-Item -ItemType Directory -Path (Join-Path $StageDir "configs"), (Join-Path $StageDir "logs"), (Join-Path $StageDir "reports") | Out-Null
