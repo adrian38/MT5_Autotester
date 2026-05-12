@@ -1,0 +1,22 @@
+[2026-05-03 13:57:45] Log: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\compile_20260503_135745.log
+[2026-05-03 13:57:45] Ultimo log: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\last_compile.log
+[2026-05-03 13:57:45] Modo: DRY-RUN
+[2026-05-03 13:57:45] MetaEditor: C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe
+[2026-05-03 13:57:45] Recursivo: False
+[2026-05-03 13:57:45] Raiz fuentes: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts
+[2026-05-03 13:57:45] Archivos .mq5 encontrados: 3
+
+[2026-05-03 13:57:45] Fuente: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\SQ_IndicatorValuesExportEA.mq5
+[2026-05-03 13:57:45] Salida esperada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\SQ_IndicatorValuesExportEA.ex5
+[2026-05-03 13:57:45] Comando: "C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe" /compile:C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\SQ_IndicatorValuesExportEA.mq5 /log:D:\TRADING\MT5_Autotester\MT5_Autotester\logs\SQ_IndicatorValuesExportEA_compile.log
+
+[2026-05-03 13:57:45] Fuente: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\SQ_MultiIndicatorValuesExportEA.mq5
+[2026-05-03 13:57:45] Salida esperada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\SQ_MultiIndicatorValuesExportEA.ex5
+[2026-05-03 13:57:45] Comando: "C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe" /compile:C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\SQ_MultiIndicatorValuesExportEA.mq5 /log:D:\TRADING\MT5_Autotester\MT5_Autotester\logs\SQ_MultiIndicatorValuesExportEA_compile.log
+
+[2026-05-03 13:57:45] Fuente: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\SQ_TickDataExportEA.mq5
+[2026-05-03 13:57:45] Salida esperada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\SQ_TickDataExportEA.ex5
+[2026-05-03 13:57:45] Comando: "C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe" /compile:C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\SQ_TickDataExportEA.mq5 /log:D:\TRADING\MT5_Autotester\MT5_Autotester\logs\SQ_TickDataExportEA_compile.log
+
+[2026-05-03 13:57:45] Dry-run terminado. No se compilo ningun archivo.
+[2026-05-03 13:57:45] Log guardado en: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\compile_20260503_135745.log
