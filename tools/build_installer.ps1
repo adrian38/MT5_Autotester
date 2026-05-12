@@ -21,6 +21,13 @@ function Reset-Dir([string]$Path) {
     New-Item -ItemType Directory -Path $Path | Out-Null
 }
 
+function Invoke-Native([scriptblock]$Command) {
+    & $Command
+    if ($LASTEXITCODE -ne 0) {
+        throw "El comando nativo fallo con codigo de salida $LASTEXITCODE."
+    }
+}
+
 Reset-Dir $BuildRoot
 New-Item -ItemType Directory -Path $PyInstallerOut, $StageDir, $PackageDir, $OutputDir -Force | Out-Null
 
@@ -38,10 +45,10 @@ try {
         (Join-Path $BuildRoot "specs")
     )
 
-    python -m PyInstaller @pyInstallerArgs --windowed --name MT5Autotester app_ui.py
-    python -m PyInstaller @pyInstallerArgs --console --name compile_mq5 compile_mq5.py
-    python -m PyInstaller @pyInstallerArgs --console --name run_tests run_tests.py
-    python -m PyInstaller @pyInstallerArgs --console --name compile_and_backtest compile_and_backtest.py
+    Invoke-Native { python -m PyInstaller @pyInstallerArgs --windowed --name MT5Autotester app_ui.py }
+    Invoke-Native { python -m PyInstaller @pyInstallerArgs --console --name compile_mq5 compile_mq5.py }
+    Invoke-Native { python -m PyInstaller @pyInstallerArgs --console --name run_tests run_tests.py }
+    Invoke-Native { python -m PyInstaller @pyInstallerArgs --console --name compile_and_backtest compile_and_backtest.py }
 }
 finally {
     Pop-Location
@@ -85,7 +92,7 @@ Copy-Item -LiteralPath $PayloadZip -Destination $PortableZip -Force
 
 Push-Location $Root
 try {
-    python -m PyInstaller `
+    Invoke-Native { python -m PyInstaller `
         --noconfirm `
         --clean `
         --onefile `
@@ -95,7 +102,7 @@ try {
         --workpath (Join-Path $BuildRoot "installer_work") `
         --specpath (Join-Path $BuildRoot "specs") `
         --add-data "$PayloadZip;." `
-        (Join-Path $Root "tools\installer_app.py")
+        (Join-Path $Root "tools\installer_app.py") }
 }
 finally {
     Pop-Location

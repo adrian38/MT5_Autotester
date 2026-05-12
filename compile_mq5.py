@@ -14,6 +14,7 @@ if getattr(sys, "frozen", False):
     BASE_DIR = Path(sys.executable).resolve().parent
 LOG_DIR = BASE_DIR / "logs"
 COMPILE_ROOT_FILE = BASE_DIR / "compile_root.txt"
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 DEFAULT_METAEDITOR_PATHS = (
     Path(r"C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe"),
@@ -159,7 +160,14 @@ def compile_source(metaeditor_path: Path, source_path: Path, logger: CompileLogg
         return True
 
     start = time.time()
-    process = subprocess.run(command, capture_output=True, text=True, check=False, shell=True)
+    process = subprocess.run(
+        command,
+        capture_output=True,
+        text=True,
+        check=False,
+        shell=True,
+        creationflags=NO_WINDOW,
+    )
     elapsed = time.time() - start
 
     logger.write(f"MetaEditor termino con codigo: {process.returncode}")

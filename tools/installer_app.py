@@ -30,7 +30,18 @@ def run_powershell(script: str) -> None:
     )
 
 
+def user_shell_folder(name: str, fallback: Path) -> Path:
+    key_path = r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders"
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key_path) as key:
+            value, _ = winreg.QueryValueEx(key, name)
+    except OSError:
+        return fallback
+    return Path(os.path.expandvars(value))
+
+
 def create_shortcut(path: Path, target: Path, working_dir: Path, description: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
     script = f"""
     $Shell = New-Object -ComObject WScript.Shell
     $Shortcut = $Shell.CreateShortcut({ps_quote(str(path))})
@@ -78,7 +89,7 @@ def install() -> Path:
     version_file = install_dir / "VERSION.txt"
     version = version_file.read_text(encoding="utf-8").strip() if version_file.exists() else "1.0.0"
 
-    desktop = Path(os.path.join(os.environ["USERPROFILE"], "Desktop"))
+    desktop = user_shell_folder("Desktop", Path(os.environ["USERPROFILE"]) / "Desktop")
     start_menu = Path(os.environ["APPDATA"]) / "Microsoft" / "Windows" / "Start Menu" / "Programs" / APP_NAME
     start_menu.mkdir(parents=True, exist_ok=True)
 

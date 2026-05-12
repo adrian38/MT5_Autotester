@@ -69,7 +69,11 @@ Tambien puedes saltarte `experts_list.txt` y coger todos los `.ex5` de la raiz d
 python .\run_tests.py --experts-dir "C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts"
 ```
 
-Esto no busca en subcarpetas, solo en la raiz de la carpeta indicada.
+Para incluir tambien subcarpetas, usa `--recursive`:
+
+```powershell
+python .\run_tests.py --experts-dir "C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts" --recursive
+```
 
 Si no quieres pasar la ruta por consola, ponla en `experts_root.txt`:
 
@@ -107,7 +111,7 @@ python .\app_ui.py
 
 Tambien puedes hacer doble clic en `run_ui.bat`. La UI usa los mismos scripts del proyecto y ejecuta en modo real; si quieres validar sin abrir MT5, usa las opciones `--dry-run` desde consola.
 
-En la pestaña `Configuracion`, `Archivo .mq5` es obligatorio cuando `Recursivo` esta apagado. Si escribes un nombre como `Strategy 1.4.14.mq5`, la UI compila solo ese archivo y el flujo completo usa su `.ex5` para el backtest. Si activas `Recursivo`, se usan los `.mq5` encontrados desde `Carpeta .mq5`.
+En la pestaña `Configuracion`, `Archivo .mq5` es obligatorio cuando `Recursivo` esta apagado. Si escribes un nombre como `Strategy 1.4.14.mq5`, la UI compila solo ese archivo y el flujo completo usa su `.ex5` para el backtest. Si activas `Recursivo`, se usan los `.mq5` y `.ex5` encontrados desde `Carpeta .mq5`, incluyendo subcarpetas.
 
 ## Generar instalador
 
@@ -203,6 +207,12 @@ Para validar el flujo completo sin compilar ni abrir MT5:
 
 ```powershell
 python .\compile_and_backtest.py --dry-run
+```
+
+Para compilar y backtestear tambien los EAs de subcarpetas:
+
+```powershell
+python .\compile_and_backtest.py --recursive
 ```
 
 ## Logs

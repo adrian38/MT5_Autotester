@@ -20,6 +20,7 @@ LOG_DIR = BASE_DIR / "logs"
 EXPERTS_FILE = BASE_DIR / "experts_list.txt"
 EXPERTS_ROOT_FILE = BASE_DIR / "experts_root.txt"
 TEMPLATE_FILE = BASE_DIR / "tester_template.ini"
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 DEFAULT_MT5_PATHS = (
     Path(r"C:\Program Files\RoboForex MT5 Terminal\terminal64.exe"),
@@ -32,6 +33,8 @@ DEFAULT_MT5_PATHS = (
 class TesterSettings:
     mt5_path: Path
     delay_seconds: int
+    portable: bool
+    data_dir: Path | None
 
 
 class RunLogger:
@@ -58,14 +61,20 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--template", default=str(TEMPLATE_FILE), help="Archivo .ini general.")
     parser.add_argument(
         "--experts-dir",
-        help="Carpeta donde buscar todos los .ex5 de la raiz. Si se usa, no lee experts_list.txt.",
+        help="Carpeta donde buscar .ex5. Si se usa, no lee experts_list.txt.",
     )
     parser.add_argument("--expert", help="Nombre o ruta de un Expert Advisor concreto .ex5/.mq5.")
     parser.add_argument("--delay", type=int, default=5, help="Pausa en segundos entre tests.")
+    parser.add_argument("--recursive", action="store_true", help="Buscar .ex5 tambien en subcarpetas.")
     parser.add_argument(
         "--skip-running-check",
         action="store_true",
         help="No comprobar si MT5 ya esta abierto antes de lanzar los backtests.",
+    )
+    parser.add_argument(
+        "--portable",
+        action="store_true",
+        help="Arranca MT5 con /portable. Util para terminales copiados fuera de Program Files.",
     )
     parser.add_argument(
         "--dry-run",
@@ -94,6 +103,13 @@ def find_mt5_path(cli_value: str | None) -> Path:
     return DEFAULT_MT5_PATHS[0]
 
 
+def should_use_portable(mt5_path: Path, cli_portable: bool) -> bool:
+    if cli_portable:
+        return True
+    install_dir = mt5_path.parent
+    return (install_dir / "MQL5" / "Experts").exists()
+
+
 def get_running_terminal_processes() -> list[dict[str, str]]:
     command = [
         "powershell",
@@ -104,7 +120,7 @@ def get_running_terminal_processes() -> list[dict[str, str]]:
             "Select-Object ProcessId,ExecutablePath,CommandLine | ConvertTo-Json -Compress"
         ),
     ]
-    result = subprocess.run(command, capture_output=True, text=True, check=False)
+    result = subprocess.run(command, capture_output=True, text=True, check=False, creationflags=NO_WINDOW)
     if result.returncode != 0 or not result.stdout.strip():
         return []
 
@@ -154,8 +170,50 @@ def discover_terminal_data_dirs(expert_names: list[str]) -> list[Path]:
 
 def terminal_data_dir_from_experts_dir(experts_dir: Path) -> Path | None:
     parts = [part.lower() for part in experts_dir.parts]
-    if len(parts) >= 2 and parts[-2:] == ["mql5", "experts"]:
-        return experts_dir.parent.parent
+    for index in range(len(parts) - 1):
+        if parts[index : index + 2] == ["mql5", "experts"]:
+            return Path(*experts_dir.parts[:index])
+    return None
+
+
+def normalized_path(path: Path) -> str:
+    try:
+        path = path.resolve()
+    except OSError:
+        path = path.absolute()
+    return str(path).rstrip("\\/").lower()
+
+
+def read_origin_path(path: Path) -> Path | None:
+    for encoding in ("utf-8-sig", "utf-16", "cp1252"):
+        try:
+            text = path.read_text(encoding=encoding).strip()
+            if text:
+                return Path(text).expanduser()
+        except UnicodeError:
+            continue
+        except OSError:
+            return None
+    return None
+
+
+def terminal_data_dir_from_origin(mt5_path: Path) -> Path | None:
+    terminal_root = Path.home() / "AppData" / "Roaming" / "MetaQuotes" / "Terminal"
+    install_dir = normalized_path(mt5_path.parent)
+    if not terminal_root.exists():
+        return None
+
+    for origin_file in terminal_root.glob("*/origin.txt"):
+        origin_path = read_origin_path(origin_file)
+        if origin_path and normalized_path(origin_path) == install_dir:
+            return origin_file.parent
+    return None
+
+
+def portable_terminal_data_dir(mt5_path: Path) -> Path | None:
+    data_dir = mt5_path.parent
+    if (data_dir / "MQL5" / "Experts").exists():
+        return data_dir
     return None
 
 
@@ -172,19 +230,39 @@ def load_experts() -> list[str]:
     return experts
 
 
-def load_experts_from_dir(experts_dir: Path, allow_sources: bool = False) -> list[str]:
+def load_experts_from_dir(experts_dir: Path, recursive: bool = False, allow_sources: bool = False) -> list[str]:
     if not experts_dir.exists():
         raise FileNotFoundError(f"No existe la carpeta de Expert Advisors: {experts_dir}")
     if not experts_dir.is_dir():
         raise NotADirectoryError(f"No es una carpeta: {experts_dir}")
 
+    data_dir = terminal_data_dir_from_experts_dir(experts_dir)
+    experts_root = data_dir / "MQL5" / "Experts" if data_dir else experts_dir
     experts = []
-    for file_path in sorted(experts_dir.glob("*.ex5")):
-        experts.append(file_path.name)
+    ex5_pattern = "**/*.ex5" if recursive else "*.ex5"
+    for file_path in sorted(experts_dir.glob(ex5_pattern)):
+        try:
+            experts.append(str(file_path.relative_to(experts_root)))
+        except ValueError:
+            experts.append(file_path.name)
     if allow_sources and not experts:
-        for file_path in sorted(experts_dir.glob("*.mq5")):
-            experts.append(file_path.with_suffix(".ex5").name)
+        mq5_pattern = "**/*.mq5" if recursive else "*.mq5"
+        for file_path in sorted(experts_dir.glob(mq5_pattern)):
+            expert_path = file_path.with_suffix(".ex5")
+            try:
+                experts.append(str(expert_path.relative_to(experts_root)))
+            except ValueError:
+                experts.append(expert_path.name)
     return experts
+
+
+def missing_experts_in_terminal_data_dirs(experts: list[str], terminal_data_dirs: list[Path]) -> list[str]:
+    missing = []
+    for expert in experts:
+        expert_file = Path(expert.replace("/", "\\"))
+        if not any((data_dir / "MQL5" / "Experts" / expert_file).exists() for data_dir in terminal_data_dirs):
+            missing.append(str(expert_file))
+    return missing
 
 
 def expert_from_value(value: str) -> str:
@@ -200,6 +278,26 @@ def expert_from_value(value: str) -> str:
         if relative_parts:
             return str(Path(*relative_parts))
     return str(path)
+
+
+def expert_from_cli_value(value: str, experts_dir: Path | None) -> str:
+    path = Path(value.strip().replace("/", "\\"))
+    if path.suffix.lower() in (".mq5", ".ex5"):
+        path = path.with_suffix(".ex5")
+    elif not path.suffix:
+        path = path.with_suffix(".ex5")
+
+    if experts_dir and not path.is_absolute():
+        candidate = experts_dir / path
+        data_dir = terminal_data_dir_from_experts_dir(candidate.parent)
+        if data_dir:
+            experts_root = data_dir / "MQL5" / "Experts"
+            try:
+                return str(candidate.relative_to(experts_root))
+            except ValueError:
+                pass
+
+    return expert_from_value(str(path))
 
 
 def load_experts_root() -> Path | None:
@@ -273,6 +371,9 @@ def find_report_files(report_path: Path, terminal_data_dirs: list[Path], mt5_pat
     report_files.extend(BASE_DIR.glob(f"{report_path.name}*"))
     for directory in terminal_data_dirs:
         report_files.extend(directory.glob(f"{report_path.name}*"))
+        report_files.extend((directory / "Reports").glob(f"{report_path.name}*"))
+        report_files.extend((directory / "tester").glob(f"{report_path.name}*"))
+        report_files.extend((directory / "MQL5" / "Files").glob(f"{report_path.name}*"))
     report_files.extend(install_dir_reports(report_path.name, mt5_path))
     return sorted(set(report_files))
 
@@ -283,6 +384,8 @@ def install_dir_reports(report_name: str, mt5_path: Path) -> list[Path]:
     for base in (
         install_dir,
         install_dir / "Reports",
+        install_dir / "tester",
+        install_dir / "MQL5" / "Files",
         Path(r"C:\Program Files\RoboForex MT5 Terminal"),
         Path(r"C:\Program Files\RoboForex MT5 Terminal\Reports"),
     ):
@@ -318,7 +421,10 @@ def run_test(
     logger: RunLogger,
     terminal_data_dirs: list[Path],
 ) -> int:
-    command = [str(settings.mt5_path), f"/config:{ini_path}"]
+    command = [str(settings.mt5_path)]
+    if settings.portable:
+        command.append("/portable")
+    command.append(f"/config:{ini_path}")
     logger.write("")
     logger.write(f"Config: {ini_path}")
     logger.write(f"Reporte esperado: {report_path}.*")
@@ -329,7 +435,7 @@ def run_test(
         return 0
 
     before = time.time()
-    process = subprocess.Popen(command)
+    process = subprocess.Popen(command, creationflags=NO_WINDOW)
     exit_code = process.wait()
     elapsed = time.time() - before
     logger.write(f"MT5 termino con codigo: {exit_code}")
@@ -366,18 +472,27 @@ def create_logger() -> RunLogger:
 def main() -> int:
     args = parse_args()
     template_path = Path(args.template).expanduser()
+    mt5_path = find_mt5_path(args.mt5_path)
+    portable = should_use_portable(mt5_path, args.portable)
+    data_dir = portable_terminal_data_dir(mt5_path) if portable else terminal_data_dir_from_origin(mt5_path)
     settings = TesterSettings(
-        mt5_path=find_mt5_path(args.mt5_path),
+        mt5_path=mt5_path,
         delay_seconds=args.delay,
+        portable=portable,
+        data_dir=data_dir,
     )
 
     ensure_directories()
     logger = create_logger()
     experts_dir = Path(args.experts_dir).expanduser() if args.experts_dir else load_experts_root()
     if args.expert:
-        experts = [expert_from_value(args.expert)]
+        experts = [expert_from_cli_value(args.expert, experts_dir)]
     else:
-        experts = load_experts_from_dir(experts_dir, allow_sources=args.dry_run) if experts_dir else load_experts()
+        experts = (
+            load_experts_from_dir(experts_dir, recursive=args.recursive, allow_sources=args.dry_run)
+            if experts_dir
+            else load_experts()
+        )
     if not experts:
         source = experts_dir if experts_dir else EXPERTS_FILE
         logger.write(f"No hay Expert Advisors en {source}")
@@ -401,17 +516,24 @@ def main() -> int:
             return 1
 
     template = load_template(template_path)
-    terminal_data_dirs = discover_terminal_data_dirs(experts)
-    if experts_dir:
-        data_dir = terminal_data_dir_from_experts_dir(experts_dir)
-        if data_dir:
-            terminal_data_dirs = sorted(set([data_dir] + terminal_data_dirs))
+    terminal_data_dirs = [settings.data_dir] if settings.data_dir else []
+    if not terminal_data_dirs:
+        terminal_data_dirs = discover_terminal_data_dirs(experts)
+        if experts_dir:
+            fallback_data_dir = terminal_data_dir_from_experts_dir(experts_dir)
+            if fallback_data_dir:
+                terminal_data_dirs = sorted(set([fallback_data_dir] + terminal_data_dirs))
 
     logger.write(f"Log: {logger.log_path}")
     logger.write(f"Ultimo log: {logger.last_log_path}")
     logger.write(f"Modo: {'DRY-RUN' if args.dry_run else 'REAL'}")
     logger.write(f"Proyecto: {BASE_DIR}")
     logger.write(f"MT5: {settings.mt5_path}")
+    logger.write(f"Portable: {'si' if settings.portable else 'no'}")
+    if settings.data_dir:
+        logger.write(f"Carpeta de datos MT5 seleccionada: {settings.data_dir}")
+    else:
+        logger.write("Aviso: no pude detectar la carpeta de datos exacta del terminal seleccionado.")
     logger.write(f"INI general: {template_path}")
     logger.write(f"Origen EAs: {experts_dir if experts_dir else EXPERTS_FILE}")
     logger.write(f"Expert Advisors: {len(experts)}")
@@ -421,6 +543,18 @@ def main() -> int:
             logger.write(f"  {directory}")
     else:
         logger.write("Aviso: no se detecto automaticamente la carpeta de datos MT5 con esos EAs.")
+
+    missing_experts = missing_experts_in_terminal_data_dirs(experts, terminal_data_dirs)
+    if missing_experts and not args.dry_run:
+        logger.write("ERROR: estos EAs no estan en la carpeta de datos que usara MT5:")
+        for expert in missing_experts[:20]:
+            logger.write(f"  {expert}")
+        if len(missing_experts) > 20:
+            logger.write(f"  ... y {len(missing_experts) - 20} mas")
+        logger.write("Compila/copialos dentro de MQL5\\Experts del terminal seleccionado.")
+        if settings.portable:
+            logger.write(f"Terminal portable esperado: {settings.mt5_path.parent / 'MQL5' / 'Experts'}")
+        return 1
 
     failures = 0
     for index, expert in enumerate(experts, start=1):

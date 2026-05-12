@@ -27,6 +27,8 @@ BASE_DIR = Path(__file__).resolve().parent
 if getattr(sys, "frozen", False):
     BASE_DIR = Path(sys.executable).resolve().parent
 COMPILE_ROOT_FILE = BASE_DIR / "compile_root.txt"
+UI_SETTINGS_FILE = BASE_DIR / "ui_settings.ini"
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
 COLORS = {
@@ -56,15 +58,22 @@ class MT5AutotesterUI(tk.Tk):
         self.process: subprocess.Popen[str] | None = None
         self.reader_thread: threading.Thread | None = None
         self.output_queue: queue.Queue[str | tuple[str, int]] = queue.Queue()
+        self.stop_requested = False
 
-        self.mt5_path = tk.StringVar(value=str(terminal_path_from_env() or find_mt5_path(None)))
-        self.metaeditor_path = tk.StringVar(value=str(metaeditor_path_from_env() or find_metaeditor_path(None, None)))
-        self.compile_root = tk.StringVar(value=str(load_compile_root() or ""))
-        self.compile_file = tk.StringVar(value="")
-        self.experts_root = tk.StringVar(value=str(load_experts_root() or ""))
-        self.template_path = tk.StringVar(value=str(TEMPLATE_FILE))
-        self.recursive = tk.BooleanVar(value=False)
-        self.delay = tk.IntVar(value=5)
+        ui_settings = self._read_ui_settings()
+        saved_paths = ui_settings["Paths"] if ui_settings.has_section("Paths") else {}
+        saved_general = ui_settings["General"] if ui_settings.has_section("General") else {}
+
+        self.mt5_path = tk.StringVar(value=saved_paths.get("mt5_path", str(terminal_path_from_env() or find_mt5_path(None))))
+        self.metaeditor_path = tk.StringVar(
+            value=saved_paths.get("metaeditor_path", str(metaeditor_path_from_env() or find_metaeditor_path(None, None)))
+        )
+        self.compile_root = tk.StringVar(value=saved_paths.get("compile_root", str(load_compile_root() or "")))
+        self.compile_file = tk.StringVar(value=saved_paths.get("compile_file", ""))
+        self.experts_root = tk.StringVar(value=saved_paths.get("experts_root", str(load_experts_root() or "")))
+        self.template_path = tk.StringVar(value=saved_paths.get("template_path", str(TEMPLATE_FILE)))
+        self.recursive = tk.BooleanVar(value=saved_general.get("recursive", "0") in {"1", "true", "yes", "on"})
+        self.delay = tk.IntVar(value=self._saved_int(saved_general.get("delay"), 5))
 
         self.tester_vars: dict[str, tk.StringVar] = {}
         self.status_text = tk.StringVar(value="Listo")
@@ -79,6 +88,21 @@ class MT5AutotesterUI(tk.Tk):
         self._load_template()
         self._refresh_all()
         self.after(120, self._drain_output_queue)
+
+    def _read_ui_settings(self) -> configparser.ConfigParser:
+        parser = configparser.ConfigParser(interpolation=None)
+        parser.optionxform = str
+        if UI_SETTINGS_FILE.exists():
+            parser.read(UI_SETTINGS_FILE, encoding="utf-8-sig")
+        return parser
+
+    def _saved_int(self, value: str | None, default: int) -> int:
+        if value is None:
+            return default
+        try:
+            return int(value)
+        except ValueError:
+            return default
 
     def report_callback_exception(self, exc_type, exc_value, exc_traceback) -> None:
         if exc_type is ValueError:
@@ -391,7 +415,12 @@ class MT5AutotesterUI(tk.Tk):
             variable.set(tester.get(key, ""))
 
     def _save_template(self) -> None:
-        template = Path(self.template_path.get()).expanduser()
+        template_text = self.template_path.get().strip()
+        if not template_text:
+            raise ValueError("Indica una ruta para el template tester antes de guardar.")
+
+        template = Path(template_text).expanduser()
+        template.parent.mkdir(parents=True, exist_ok=True)
         parser = configparser.ConfigParser(interpolation=None)
         parser.optionxform = str
         parser["Tester"] = {"Expert": ""}
@@ -400,6 +429,7 @@ class MT5AutotesterUI(tk.Tk):
         parser["Tester"]["Report"] = ""
         with template.open("w", encoding="utf-8", newline="\n") as file:
             parser.write(file, space_around_delimiters=False)
+        self._write_ui_settings()
         self.status_text.set(f"Guardado {template.name}")
 
     def _save_paths(self) -> None:
@@ -410,8 +440,27 @@ class MT5AutotesterUI(tk.Tk):
             f"MT5_METAEDITOR_PATH={self.metaeditor_path.get().strip()}",
         ]
         ENV_FILE.write_text("\n".join(env_lines) + "\n", encoding="utf-8")
-        self.status_text.set("Rutas guardadas")
+        self._write_ui_settings()
+        self.status_text.set("Rutas y opciones guardadas")
         self._refresh_all()
+
+    def _write_ui_settings(self) -> None:
+        parser = configparser.ConfigParser(interpolation=None)
+        parser.optionxform = str
+        parser["Paths"] = {
+            "mt5_path": self.mt5_path.get().strip(),
+            "metaeditor_path": self.metaeditor_path.get().strip(),
+            "compile_root": self.compile_root.get().strip(),
+            "compile_file": self.compile_file.get().strip(),
+            "experts_root": self.experts_root.get().strip(),
+            "template_path": self.template_path.get().strip(),
+        }
+        parser["General"] = {
+            "recursive": "1" if self.recursive.get() else "0",
+            "delay": str(self.delay.get()),
+        }
+        with UI_SETTINGS_FILE.open("w", encoding="utf-8", newline="\n") as file:
+            parser.write(file, space_around_delimiters=False)
 
     def _write_single_path(self, path: Path, value: str, comment: str) -> None:
         text = f"# {comment}\n{value.strip()}\n" if value.strip() else f"# {comment}\n"
@@ -477,16 +526,21 @@ class MT5AutotesterUI(tk.Tk):
             args.extend(["--expert", str(Path(self._required_compile_file()).with_suffix(".ex5"))])
         if self.mt5_path.get().strip():
             args.extend(["--mt5-path", self.mt5_path.get()])
+        if self.recursive.get():
+            args.append("--recursive")
         return args
 
     def _full_flow_args(self) -> list[str]:
         args = ["--source-dir", self.compile_root.get()]
         if not self.recursive.get():
             args.extend(["--source-file", self._required_compile_file()])
+        if self.metaeditor_path.get().strip():
+            args.extend(["--metaeditor-path", self.metaeditor_path.get()])
         if self.mt5_path.get().strip():
             args.extend(["--mt5-path", self.mt5_path.get()])
         if self.template_path.get().strip():
             args.extend(["--template", self.template_path.get()])
+        args.extend(["--delay", str(self.delay.get())])
         if self.recursive.get():
             args.append("--recursive")
         return args
@@ -512,6 +566,7 @@ class MT5AutotesterUI(tk.Tk):
             self._append_console(f"\n> {self._format_command(command)}\n")
             self.status_text.set(f"Ejecutando {script_name}")
             self.running_text.set("Proceso activo")
+            self.stop_requested = False
             self.process = subprocess.Popen(
                 command,
                 cwd=BASE_DIR,
@@ -522,6 +577,7 @@ class MT5AutotesterUI(tk.Tk):
                 encoding="utf-8",
                 errors="replace",
                 env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+                creationflags=NO_WINDOW,
             )
         except Exception as exc:
             self.running_text.set("Sin proceso activo")
@@ -565,8 +621,15 @@ class MT5AutotesterUI(tk.Tk):
                 item = self.output_queue.get_nowait()
                 if isinstance(item, tuple) and item[0] == "DONE":
                     code = item[1]
-                    self.status_text.set(f"Proceso terminado con codigo {code}")
                     self.running_text.set("Sin proceso activo")
+                    if self.stop_requested:
+                        self.status_text.set("Proceso detenido")
+                        self._append_console(f"\nProceso detenido por el usuario. Codigo: {code}\n")
+                        self.stop_requested = False
+                        self._refresh_all()
+                        continue
+
+                    self.status_text.set(f"Proceso terminado con codigo {code}")
                     self._append_console(f"\nProceso terminado con codigo {code}\n")
                     self._refresh_all()
                     if code == 0:
@@ -587,8 +650,19 @@ class MT5AutotesterUI(tk.Tk):
         if not self.process or self.process.poll() is not None:
             self.status_text.set("No hay proceso activo")
             return
-        self.process.terminate()
+        self.stop_requested = True
         self.status_text.set("Deteniendo proceso")
+        self._append_console("\nDeteniendo proceso y subprocesos...\n")
+        try:
+            subprocess.run(
+                ["taskkill", "/PID", str(self.process.pid), "/T", "/F"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+                creationflags=NO_WINDOW,
+            )
+        except Exception:
+            self.process.terminate()
 
     def _load_log_file(self, path: Path) -> None:
         if not path.exists():
