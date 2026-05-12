@@ -1,52 +1,1422 @@
-[2026-05-11 13:26:49] Log: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\run_20260511_132648.log
-[2026-05-11 13:26:49] Ultimo log: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\last_run.log
-[2026-05-11 13:26:49] Modo: REAL
-[2026-05-11 13:26:49] Proyecto: D:\TRADING\MT5_Autotester\MT5_Autotester
-[2026-05-11 13:26:49] MT5: C:\Program Files\RoboForex MT5 Terminal\terminal64.exe
-[2026-05-11 13:26:49] INI general: D:\TRADING\MT5_Autotester\MT5_Autotester\tester_template.ini
-[2026-05-11 13:26:49] Origen EAs: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts
-[2026-05-11 13:26:49] Expert Advisors: 1
-[2026-05-11 13:26:49] Carpetas de datos MT5 detectadas:
-[2026-05-11 13:26:49]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79
+[2026-05-12 21:44:42] Log: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\run_20260512_214442.log
+[2026-05-12 21:44:42] Ultimo log: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\last_run.log
+[2026-05-12 21:44:42] Modo: DRY-RUN
+[2026-05-12 21:44:42] Proyecto: D:\TRADING\MT5_Autotester\MT5_Autotester
+[2026-05-12 21:44:42] MT5: C:\Program Files\RoboForex MT5 Terminal\terminal64.exe
+[2026-05-12 21:44:42] Portable: no
+[2026-05-12 21:44:42] Carpeta de datos MT5 seleccionada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79
+[2026-05-12 21:44:42] INI general: D:\TRADING\MT5_Autotester\MT5_Autotester\tester_template.ini
+[2026-05-12 21:44:42] Origen EAs: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts
+[2026-05-12 21:44:42] Expert Advisors: 67
+[2026-05-12 21:44:42] Carpetas de datos MT5 detectadas:
+[2026-05-12 21:44:42]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79
 
-[2026-05-11 13:26:49] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\001_Strategy_1.3.19.ini
-[2026-05-11 13:26:49] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_Strategy_1.3.19.*
-[2026-05-11 13:26:49] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\001_Strategy_1.3.19.ini
-[2026-05-11 13:26:49] Contenido del .ini generado:
-[2026-05-11 13:26:49]   [Tester]
-[2026-05-11 13:26:49]   Expert=Strategy 1.3.19
-[2026-05-11 13:26:49]   Symbol=XAUUSD
-[2026-05-11 13:26:49]   Period=H1
-[2026-05-11 13:26:49]   Model=1
-[2026-05-11 13:26:49]   FromDate=2025.01.01
-[2026-05-11 13:26:49]   ToDate=2025.12.31
-[2026-05-11 13:26:49]   Deposit=1000
-[2026-05-11 13:26:49]   Currency=EUR
-[2026-05-11 13:26:49]   Leverage=1:500
-[2026-05-11 13:26:49]   Optimization=0
-[2026-05-11 13:26:49]   Visual=0
-[2026-05-11 13:26:49]   ReplaceReport=1
-[2026-05-11 13:26:49]   ShutdownTerminal=1
-[2026-05-11 13:26:49]   Report=001_Strategy_1.3.19
-[2026-05-11 13:26:49]   
-[2026-05-11 13:26:58] MT5 termino con codigo: 0
-[2026-05-11 13:26:58] Duracion: 9.4 segundos
-[2026-05-11 13:27:03] Reportes encontrados:
-[2026-05-11 13:27:03]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\001_Strategy_1.3.19-holding.png (9814 bytes)
-[2026-05-11 13:27:03]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\001_Strategy_1.3.19-hst.png (25237 bytes)
-[2026-05-11 13:27:03]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\001_Strategy_1.3.19-mfemae.png (21132 bytes)
-[2026-05-11 13:27:03]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\001_Strategy_1.3.19.htm (141148 bytes)
-[2026-05-11 13:27:03]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\001_Strategy_1.3.19.png (8604 bytes)
-[2026-05-11 13:27:03]   D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_Strategy_1.3.19-holding.png (9814 bytes)
-[2026-05-11 13:27:03]   D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_Strategy_1.3.19-hst.png (25237 bytes)
-[2026-05-11 13:27:03]   D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_Strategy_1.3.19-mfemae.png (21132 bytes)
-[2026-05-11 13:27:03]   D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_Strategy_1.3.19.htm (141148 bytes)
-[2026-05-11 13:27:03]   D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_Strategy_1.3.19.png (8604 bytes)
-[2026-05-11 13:27:03]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_Strategy_1.3.19-holding.png
-[2026-05-11 13:27:03]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_Strategy_1.3.19-hst.png
-[2026-05-11 13:27:03]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_Strategy_1.3.19-mfemae.png
-[2026-05-11 13:27:03]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_Strategy_1.3.19.htm
-[2026-05-11 13:27:03]   Copiado a reports: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_Strategy_1.3.19.png
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\001_ExpertMACD.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\001_ExpertMACD.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\001_ExpertMACD.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Advisors\ExpertMACD
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=001_ExpertMACD
+[2026-05-12 21:44:42]   
 
-[2026-05-11 13:27:03] Todos los backtests han terminado.
-[2026-05-11 13:27:03] Log guardado en: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\run_20260511_132648.log
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\002_ExpertMAMA.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\002_ExpertMAMA.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\002_ExpertMAMA.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Advisors\ExpertMAMA
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=002_ExpertMAMA
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\003_ExpertMAPSAR.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\003_ExpertMAPSAR.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\003_ExpertMAPSAR.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Advisors\ExpertMAPSAR
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=003_ExpertMAPSAR
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\004_ExpertMAPSARSizeOptimized.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\004_ExpertMAPSARSizeOptimized.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\004_ExpertMAPSARSizeOptimized.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Advisors\ExpertMAPSARSizeOptimized
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=004_ExpertMAPSARSizeOptimized
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\005_SlaveObserver.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\005_SlaveObserver.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\005_SlaveObserver.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Advisors\SlaveObserver
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=005_SlaveObserver
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\006_The_Gold_Reaper_MT5_4.3_fix__LifeInDreamsWorld.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\006_The_Gold_Reaper_MT5_4.3_fix__LifeInDreamsWorld.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\006_The_Gold_Reaper_MT5_4.3_fix__LifeInDreamsWorld.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Advisors\The Gold Reaper MT5_4.3_fix @LifeInDreamsWorld
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=006_The_Gold_Reaper_MT5_4.3_fix__LifeInDreamsWorld
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\007_ChartInChart.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\007_ChartInChart.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\007_ChartInChart.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Examples\ChartInChart\ChartInChart
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=007_ChartInChart
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\008_Controls.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\008_Controls.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\008_Controls.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Examples\Controls\Controls
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=008_Controls
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\009_Correlation_Matrix_3D.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\009_Correlation_Matrix_3D.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\009_Correlation_Matrix_3D.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Examples\Correlation Matrix 3D\Correlation Matrix 3D
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=009_Correlation_Matrix_3D
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\010_MACD_Sample.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\010_MACD_Sample.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\010_MACD_Sample.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Examples\MACD\MACD Sample
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=010_MACD_Sample
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\011_Math_3D.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\011_Math_3D.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\011_Math_3D.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Examples\Math 3D\Math 3D
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=011_Math_3D
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\012_Math_3D_Morpher.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\012_Math_3D_Morpher.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\012_Math_3D_Morpher.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Examples\Math 3D Morpher\Math 3D Morpher
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=012_Math_3D_Morpher
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\013_Moving_Average.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\013_Moving_Average.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\013_Moving_Average.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Examples\Moving Average\Moving Average
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=013_Moving_Average
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\014_BlackCrows_WhiteSoldiers_CCI.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\014_BlackCrows_WhiteSoldiers_CCI.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\014_BlackCrows_WhiteSoldiers_CCI.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Free Robots\BlackCrows WhiteSoldiers CCI
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=014_BlackCrows_WhiteSoldiers_CCI
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\015_BlackCrows_WhiteSoldiers_MFI.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\015_BlackCrows_WhiteSoldiers_MFI.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\015_BlackCrows_WhiteSoldiers_MFI.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Free Robots\BlackCrows WhiteSoldiers MFI
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=015_BlackCrows_WhiteSoldiers_MFI
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\016_BlackCrows_WhiteSoldiers_RSI.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\016_BlackCrows_WhiteSoldiers_RSI.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\016_BlackCrows_WhiteSoldiers_RSI.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Free Robots\BlackCrows WhiteSoldiers RSI
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=016_BlackCrows_WhiteSoldiers_RSI
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\017_BlackCrows_WhiteSoldiers_Stoch.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\017_BlackCrows_WhiteSoldiers_Stoch.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\017_BlackCrows_WhiteSoldiers_Stoch.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Free Robots\BlackCrows WhiteSoldiers Stoch
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=017_BlackCrows_WhiteSoldiers_Stoch
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\018_BullishBearish_Engulfing_CCI.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\018_BullishBearish_Engulfing_CCI.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\018_BullishBearish_Engulfing_CCI.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Free Robots\BullishBearish Engulfing CCI
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=018_BullishBearish_Engulfing_CCI
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\019_BullishBearish_Engulfing_MFI.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\019_BullishBearish_Engulfing_MFI.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\019_BullishBearish_Engulfing_MFI.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Free Robots\BullishBearish Engulfing MFI
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:42]   Period=H1
+[2026-05-12 21:44:42]   Model=1
+[2026-05-12 21:44:42]   FromDate=2025.01.01
+[2026-05-12 21:44:42]   ToDate=2025.12.31
+[2026-05-12 21:44:42]   Deposit=1000
+[2026-05-12 21:44:42]   Currency=EUR
+[2026-05-12 21:44:42]   Leverage=1:500
+[2026-05-12 21:44:42]   Optimization=0
+[2026-05-12 21:44:42]   Visual=0
+[2026-05-12 21:44:42]   ReplaceReport=1
+[2026-05-12 21:44:42]   ShutdownTerminal=1
+[2026-05-12 21:44:42]   Report=019_BullishBearish_Engulfing_MFI
+[2026-05-12 21:44:42]   
+
+[2026-05-12 21:44:42] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\020_BullishBearish_Engulfing_RSI.ini
+[2026-05-12 21:44:42] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\020_BullishBearish_Engulfing_RSI.*
+[2026-05-12 21:44:42] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\020_BullishBearish_Engulfing_RSI.ini
+[2026-05-12 21:44:42] Contenido del .ini generado:
+[2026-05-12 21:44:42]   [Tester]
+[2026-05-12 21:44:42]   Expert=Free Robots\BullishBearish Engulfing RSI
+[2026-05-12 21:44:42]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=020_BullishBearish_Engulfing_RSI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\021_BullishBearish_Engulfing_Stoch.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\021_BullishBearish_Engulfing_Stoch.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\021_BullishBearish_Engulfing_Stoch.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\BullishBearish Engulfing Stoch
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=021_BullishBearish_Engulfing_Stoch
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\022_BullishBearish_Harami_CCI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\022_BullishBearish_Harami_CCI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\022_BullishBearish_Harami_CCI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\BullishBearish Harami CCI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=022_BullishBearish_Harami_CCI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\023_BullishBearish_Harami_MFI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\023_BullishBearish_Harami_MFI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\023_BullishBearish_Harami_MFI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\BullishBearish Harami MFI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=023_BullishBearish_Harami_MFI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\024_BullishBearish_Harami_RSI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\024_BullishBearish_Harami_RSI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\024_BullishBearish_Harami_RSI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\BullishBearish Harami RSI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=024_BullishBearish_Harami_RSI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\025_BullishBearish_Harami_Stoch.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\025_BullishBearish_Harami_Stoch.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\025_BullishBearish_Harami_Stoch.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\BullishBearish Harami Stoch
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=025_BullishBearish_Harami_Stoch
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\026_BullishBearish_MeetingLines_CCI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\026_BullishBearish_MeetingLines_CCI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\026_BullishBearish_MeetingLines_CCI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\BullishBearish MeetingLines CCI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=026_BullishBearish_MeetingLines_CCI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\027_BullishBearish_MeetingLines_MFI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\027_BullishBearish_MeetingLines_MFI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\027_BullishBearish_MeetingLines_MFI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\BullishBearish MeetingLines MFI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=027_BullishBearish_MeetingLines_MFI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\028_BullishBearish_MeetingLines_RSI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\028_BullishBearish_MeetingLines_RSI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\028_BullishBearish_MeetingLines_RSI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\BullishBearish MeetingLines RSI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=028_BullishBearish_MeetingLines_RSI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\029_BullishBearish_MeetingLines_Stoch.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\029_BullishBearish_MeetingLines_Stoch.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\029_BullishBearish_MeetingLines_Stoch.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\BullishBearish MeetingLines Stoch
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=029_BullishBearish_MeetingLines_Stoch
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\030_DarkCloud_PiercingLine_CCI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\030_DarkCloud_PiercingLine_CCI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\030_DarkCloud_PiercingLine_CCI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\DarkCloud PiercingLine CCI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=030_DarkCloud_PiercingLine_CCI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\031_DarkCloud_PiercingLine_MFI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\031_DarkCloud_PiercingLine_MFI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\031_DarkCloud_PiercingLine_MFI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\DarkCloud PiercingLine MFI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=031_DarkCloud_PiercingLine_MFI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\032_DarkCloud_PiercingLine_RSI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\032_DarkCloud_PiercingLine_RSI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\032_DarkCloud_PiercingLine_RSI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\DarkCloud PiercingLine RSI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=032_DarkCloud_PiercingLine_RSI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\033_DarkCloud_PiercingLine_Stoch.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\033_DarkCloud_PiercingLine_Stoch.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\033_DarkCloud_PiercingLine_Stoch.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\DarkCloud PiercingLine Stoch
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=033_DarkCloud_PiercingLine_Stoch
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\034_HangingMan_Hammer_CCI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\034_HangingMan_Hammer_CCI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\034_HangingMan_Hammer_CCI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\HangingMan Hammer CCI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=034_HangingMan_Hammer_CCI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\035_HangingMan_Hammer_MFI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\035_HangingMan_Hammer_MFI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\035_HangingMan_Hammer_MFI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\HangingMan Hammer MFI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=035_HangingMan_Hammer_MFI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\036_HangingMan_Hammer_RSI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\036_HangingMan_Hammer_RSI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\036_HangingMan_Hammer_RSI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\HangingMan Hammer RSI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=036_HangingMan_Hammer_RSI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\037_HangingMan_Hammer_Stoch.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\037_HangingMan_Hammer_Stoch.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\037_HangingMan_Hammer_Stoch.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\HangingMan Hammer Stoch
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=037_HangingMan_Hammer_Stoch
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\038_MorningEvening_StarDoji_CCI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\038_MorningEvening_StarDoji_CCI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\038_MorningEvening_StarDoji_CCI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\MorningEvening StarDoji CCI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=038_MorningEvening_StarDoji_CCI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\039_MorningEvening_StarDoji_MFI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\039_MorningEvening_StarDoji_MFI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\039_MorningEvening_StarDoji_MFI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\MorningEvening StarDoji MFI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=039_MorningEvening_StarDoji_MFI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\040_MorningEvening_StarDoji_RSI.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\040_MorningEvening_StarDoji_RSI.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\040_MorningEvening_StarDoji_RSI.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\MorningEvening StarDoji RSI
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=040_MorningEvening_StarDoji_RSI
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\041_MorningEvening_StarDoji_Stoch.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\041_MorningEvening_StarDoji_Stoch.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\041_MorningEvening_StarDoji_Stoch.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Free Robots\MorningEvening StarDoji Stoch
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=041_MorningEvening_StarDoji_Stoch
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\042_Advanced_Scalper_MT5.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\042_Advanced_Scalper_MT5.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\042_Advanced_Scalper_MT5.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=Market\Advanced Scalper MT5
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=042_Advanced_Scalper_MT5
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\043_SQ_IndicatorValuesExportEA.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\043_SQ_IndicatorValuesExportEA.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\043_SQ_IndicatorValuesExportEA.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=old\SQ_IndicatorValuesExportEA
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=043_SQ_IndicatorValuesExportEA
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\044_SQ_MultiIndicatorValuesExportEA.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\044_SQ_MultiIndicatorValuesExportEA.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\044_SQ_MultiIndicatorValuesExportEA.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=old\SQ_MultiIndicatorValuesExportEA
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=044_SQ_MultiIndicatorValuesExportEA
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\045_SQ_TickDataExportEA.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\045_SQ_TickDataExportEA.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\045_SQ_TickDataExportEA.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=old\SQ_TickDataExportEA
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=045_SQ_TickDataExportEA
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\046_Strategy_1.10.20.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\046_Strategy_1.10.20.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\046_Strategy_1.10.20.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=old\Strategy 1.10.20
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=046_Strategy_1.10.20
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\047_Strategy_1.3.19.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\047_Strategy_1.3.19.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\047_Strategy_1.3.19.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=old\Strategy 1.3.19
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=047_Strategy_1.3.19
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\048_Strategy_1.4.14.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\048_Strategy_1.4.14.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\048_Strategy_1.4.14.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=old\Strategy 1.4.14
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=048_Strategy_1.4.14
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\049_Strategy_1.5.21.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\049_Strategy_1.5.21.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\049_Strategy_1.5.21.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=old\Strategy 1.5.21
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=049_Strategy_1.5.21
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\050_Strategy_2.7.12.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\050_Strategy_2.7.12.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\050_Strategy_2.7.12.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=old\Strategy 2.7.12
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=050_Strategy_2.7.12
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\051_Strategy_2.8.20.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\051_Strategy_2.8.20.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\051_Strategy_2.8.20.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=old\Strategy 2.8.20
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=051_Strategy_2.8.20
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\052_Strategy_2.9.15_1_.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\052_Strategy_2.9.15_1_.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\052_Strategy_2.9.15_1_.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=old\Strategy 2.9.15(1)
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=052_Strategy_2.9.15_1_
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\053_Strategy_2.9.15.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\053_Strategy_2.9.15.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\053_Strategy_2.9.15.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=old\Strategy 2.9.15
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:43]   ReplaceReport=1
+[2026-05-12 21:44:43]   ShutdownTerminal=1
+[2026-05-12 21:44:43]   Report=053_Strategy_2.9.15
+[2026-05-12 21:44:43]   
+
+[2026-05-12 21:44:43] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\054_Strategy_3.2.12.ini
+[2026-05-12 21:44:43] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\054_Strategy_3.2.12.*
+[2026-05-12 21:44:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\054_Strategy_3.2.12.ini
+[2026-05-12 21:44:43] Contenido del .ini generado:
+[2026-05-12 21:44:43]   [Tester]
+[2026-05-12 21:44:43]   Expert=old\Strategy 3.2.12
+[2026-05-12 21:44:43]   Symbol=XAUUSD
+[2026-05-12 21:44:43]   Period=H1
+[2026-05-12 21:44:43]   Model=1
+[2026-05-12 21:44:43]   FromDate=2025.01.01
+[2026-05-12 21:44:43]   ToDate=2025.12.31
+[2026-05-12 21:44:43]   Deposit=1000
+[2026-05-12 21:44:43]   Currency=EUR
+[2026-05-12 21:44:43]   Leverage=1:500
+[2026-05-12 21:44:43]   Optimization=0
+[2026-05-12 21:44:43]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=054_Strategy_3.2.12
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\055_Strategy_3.3.12.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\055_Strategy_3.3.12.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\055_Strategy_3.3.12.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=old\Strategy 3.3.12
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=055_Strategy_3.3.12
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\056_Strategy_3.3.19.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\056_Strategy_3.3.19.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\056_Strategy_3.3.19.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=old\Strategy 3.3.19
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=056_Strategy_3.3.19
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\057_Strategy_4.3.12_1_.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\057_Strategy_4.3.12_1_.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\057_Strategy_4.3.12_1_.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=old\Strategy 4.3.12(1)
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=057_Strategy_4.3.12_1_
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\058_Strategy_4.5.18.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\058_Strategy_4.5.18.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\058_Strategy_4.5.18.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=old\Strategy 4.5.18
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=058_Strategy_4.5.18
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\059_Strategy_4.7.20.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\059_Strategy_4.7.20.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\059_Strategy_4.7.20.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=old\Strategy 4.7.20
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=059_Strategy_4.7.20
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\060_Strategy_7.2.18.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\060_Strategy_7.2.18.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\060_Strategy_7.2.18.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=old\Strategy 7.2.18
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=060_Strategy_7.2.18
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\061_Strategy_7.9.20.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\061_Strategy_7.9.20.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\061_Strategy_7.9.20.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=old\Strategy 7.9.20
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=061_Strategy_7.9.20
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\062_Strategy_8.10.19_1_.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\062_Strategy_8.10.19_1_.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\062_Strategy_8.10.19_1_.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=old\Strategy 8.10.19(1)
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=062_Strategy_8.10.19_1_
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\063_Strategy_8.2.14.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\063_Strategy_8.2.14.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\063_Strategy_8.2.14.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=old\Strategy 8.2.14
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=063_Strategy_8.2.14
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\064_Strategy_1.10.20.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\064_Strategy_1.10.20.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\064_Strategy_1.10.20.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=Strategy 1.10.20
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=064_Strategy_1.10.20
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\065_Strategy_1.3.19.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\065_Strategy_1.3.19.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\065_Strategy_1.3.19.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=Strategy 1.3.19
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=065_Strategy_1.3.19
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\066_Strategy_1.4.14.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\066_Strategy_1.4.14.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\066_Strategy_1.4.14.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=Strategy 1.4.14
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=066_Strategy_1.4.14
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Config: D:\TRADING\MT5_Autotester\MT5_Autotester\configs\067_Strategy_1.5.21.ini
+[2026-05-12 21:44:44] Reporte esperado: D:\TRADING\MT5_Autotester\MT5_Autotester\reports\067_Strategy_1.5.21.*
+[2026-05-12 21:44:44] Comando: "C:\Program Files\RoboForex MT5 Terminal\terminal64.exe" /config:D:\TRADING\MT5_Autotester\MT5_Autotester\configs\067_Strategy_1.5.21.ini
+[2026-05-12 21:44:44] Contenido del .ini generado:
+[2026-05-12 21:44:44]   [Tester]
+[2026-05-12 21:44:44]   Expert=Strategy 1.5.21
+[2026-05-12 21:44:44]   Symbol=XAUUSD
+[2026-05-12 21:44:44]   Period=H1
+[2026-05-12 21:44:44]   Model=1
+[2026-05-12 21:44:44]   FromDate=2025.01.01
+[2026-05-12 21:44:44]   ToDate=2025.12.31
+[2026-05-12 21:44:44]   Deposit=1000
+[2026-05-12 21:44:44]   Currency=EUR
+[2026-05-12 21:44:44]   Leverage=1:500
+[2026-05-12 21:44:44]   Optimization=0
+[2026-05-12 21:44:44]   Visual=0
+[2026-05-12 21:44:44]   ReplaceReport=1
+[2026-05-12 21:44:44]   ShutdownTerminal=1
+[2026-05-12 21:44:44]   Report=067_Strategy_1.5.21
+[2026-05-12 21:44:44]   
+
+[2026-05-12 21:44:44] Dry-run terminado. Se generaron los .ini, no se abrio MT5.
+[2026-05-12 21:44:44] Log guardado en: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\run_20260512_214442.log
