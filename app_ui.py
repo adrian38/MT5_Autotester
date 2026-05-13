@@ -65,6 +65,316 @@ COLORS = {
 }
 
 
+def _widget_bg(widget) -> str:
+    try:
+        return widget.cget("bg") or widget.cget("background")
+    except tk.TclError:
+        return COLORS["bg"]
+
+
+try:
+    from PIL import Image, ImageDraw, ImageTk
+    _PIL_OK = True
+except Exception:
+    _PIL_OK = False
+
+
+class _CornerImageCache:
+    """Cache anti-aliased rounded corner PhotoImages keyed by visual params."""
+    _store: dict = {}
+
+    @classmethod
+    def get(cls, radius: int, card_bg: str, border: str, border_w: int,
+            parent_bg: str, corner: str):
+        if not _PIL_OK:
+            return None
+        key = (radius, card_bg, border, border_w, parent_bg, corner)
+        cached = cls._store.get(key)
+        if cached is not None:
+            return cached
+        ss = 4
+        s = radius * ss
+        bw = max(0, border_w * ss)
+        img = Image.new("RGB", (s, s), parent_bg)
+        draw = ImageDraw.Draw(img)
+        # bbox de la elipse (2x el lado) anclada según la esquina
+        if corner == "nw":
+            bbox = (0, 0, 2 * s - 1, 2 * s - 1)
+            start, end = 180, 270
+        elif corner == "ne":
+            bbox = (-s, 0, s - 1, 2 * s - 1)
+            start, end = 270, 360
+        elif corner == "sw":
+            bbox = (0, -s, 2 * s - 1, s - 1)
+            start, end = 90, 180
+        else:  # se
+            bbox = (-s, -s, s - 1, s - 1)
+            start, end = 0, 90
+        draw.ellipse(bbox, fill=card_bg)
+        if bw > 0:
+            draw.arc(bbox, start, end, fill=border, width=bw)
+        img = img.resize((radius, radius), Image.LANCZOS)
+        photo = ImageTk.PhotoImage(img)
+        cls._store[key] = photo
+        return photo
+
+
+class _ButtonImageCache:
+    """Cache anti-aliased rounded button background images."""
+    _store: dict = {}
+
+    @classmethod
+    def get(cls, width: int, height: int, radius: int, fill: str,
+            border: str, border_w: int, parent_bg: str):
+        if not _PIL_OK or width <= 0 or height <= 0:
+            return None
+        key = (width, height, radius, fill, border, border_w, parent_bg)
+        cached = cls._store.get(key)
+        if cached is not None:
+            return cached
+        ss = 2
+        w, h = width * ss, height * ss
+        r = max(1, radius * ss)
+        bw = max(0, border_w * ss)
+        img = Image.new("RGB", (w, h), parent_bg)
+        draw = ImageDraw.Draw(img)
+        # rounded_rectangle existe desde Pillow 8.2
+        try:
+            draw.rounded_rectangle(
+                (0, 0, w - 1, h - 1),
+                radius=r, fill=fill,
+                outline=(border if bw > 0 else None),
+                width=bw,
+            )
+        except AttributeError:
+            # Fallback ellipse+rect para Pillow viejo
+            draw.ellipse((0, 0, 2 * r, 2 * r), fill=fill)
+            draw.ellipse((w - 2 * r - 1, 0, w - 1, 2 * r), fill=fill)
+            draw.ellipse((0, h - 2 * r - 1, 2 * r, h - 1), fill=fill)
+            draw.ellipse((w - 2 * r - 1, h - 2 * r - 1, w - 1, h - 1), fill=fill)
+            draw.rectangle((r, 0, w - r - 1, h - 1), fill=fill)
+            draw.rectangle((0, r, w - 1, h - r - 1), fill=fill)
+        img = img.resize((width, height), Image.LANCZOS)
+        photo = ImageTk.PhotoImage(img)
+        cls._store[key] = photo
+        return photo
+
+
+class RoundedCard(tk.Frame):
+    """Frame with simulated rounded corners and a thin border."""
+
+    def __init__(self, parent, *, radius: int = 12, bg: str | None = None,
+                 border: str | None = None, parent_bg: str | None = None, **kw):
+        bg = bg or COLORS["panel"]
+        border = border or COLORS["border"]
+        super().__init__(parent, bg=bg, **kw)
+        self._radius = radius
+        self._card_bg = bg
+        self._border_color = border
+        self._parent_bg = parent_bg or _widget_bg(parent)
+        self._overlays: list[tk.Widget] = []
+        self.bind("<Configure>", self._on_resize)
+        self.after_idle(self._setup_rounding)
+
+    def _setup_rounding(self) -> None:
+        for w in self._overlays:
+            try:
+                w.destroy()
+            except tk.TclError:
+                pass
+        self._overlays = []
+        # Bordes rectos a lo largo de toda la card: los extremos quedan
+        # ocultos por las esquinas (que se elevan al frente) y así no
+        # se ve ningún corte/gap entre línea recta y curva.
+        top = tk.Frame(self, bg=self._border_color, height=1)
+        top.place(x=0, y=0, relwidth=1.0)
+        bottom = tk.Frame(self, bg=self._border_color, height=1)
+        bottom.place(x=0, rely=1.0, y=-1, relwidth=1.0)
+        left = tk.Frame(self, bg=self._border_color, width=1)
+        left.place(x=0, y=0, relheight=1.0)
+        right = tk.Frame(self, bg=self._border_color, width=1)
+        right.place(relx=1.0, x=-1, y=0, relheight=1.0)
+        self._overlays.extend([top, bottom, left, right])
+        # Esquinas redondeadas
+        for anchor in ("nw", "ne", "sw", "se"):
+            self._overlays.append(self._make_corner(anchor))
+        self._raise_overlays()
+
+    def _make_corner(self, anchor: str) -> tk.Widget:
+        r = self._radius
+        # Intenta con Pillow (anti-aliasing)
+        photo = _CornerImageCache.get(r, self._card_bg, self._border_color, 1,
+                                      self._parent_bg, anchor)
+        if photo is not None:
+            lbl = tk.Label(self, image=photo, bg=self._parent_bg, borderwidth=0,
+                           highlightthickness=0)
+            lbl.image = photo  # keep ref
+            self._place_corner(lbl, anchor)
+            return lbl
+        # Fallback: dibujo con Canvas (sin AA)
+        canvas = tk.Canvas(self, width=r, height=r, bg=self._parent_bg,
+                           highlightthickness=0, borderwidth=0)
+        if anchor == "nw":
+            bbox, start = (0, 0, 2 * r, 2 * r), 90
+        elif anchor == "ne":
+            bbox, start = (-r, 0, r, 2 * r), 0
+        elif anchor == "sw":
+            bbox, start = (0, -r, 2 * r, r), 180
+        else:
+            bbox, start = (-r, -r, r, r), 270
+        canvas.create_arc(*bbox, start=start, extent=90,
+                          fill=self._card_bg, outline="", style="pieslice")
+        canvas.create_arc(*bbox, start=start, extent=90,
+                          outline=self._border_color, width=1, style="arc")
+        self._place_corner(canvas, anchor)
+        return canvas
+
+    def _place_corner(self, w: tk.Widget, anchor: str) -> None:
+        r = self._radius
+        if anchor == "nw":
+            w.place(x=0, y=0)
+        elif anchor == "ne":
+            w.place(relx=1.0, x=-r, y=0)
+        elif anchor == "sw":
+            w.place(x=0, rely=1.0, y=-r)
+        else:
+            w.place(relx=1.0, x=-r, rely=1.0, y=-r)
+
+    def _raise_overlays(self) -> None:
+        # Usa el comando Tcl directo para evitar el alias Canvas.lift = tag_raise en Python 3.x
+        for w in self._overlays:
+            try:
+                self.tk.call("raise", w._w)
+            except tk.TclError:
+                pass
+
+    def _on_resize(self, _event=None) -> None:
+        self._raise_overlays()
+
+
+class RoundedButton(tk.Canvas):
+    """Canvas-based button with rounded corners + hover."""
+
+    def __init__(self, parent, *, text: str = "", command=None,
+                 bg: str = "#006c49", fg: str = "#ffffff",
+                 hover_bg: str | None = None, hover_fg: str | None = None,
+                 disabled_bg: str = "#8ba59c", disabled_fg: str = "#ffffff",
+                 border: str | None = None, parent_bg: str | None = None,
+                 font=("Segoe UI", 10, "bold"), radius: int = 10,
+                 padx: int = 14, pady: int = 10, width: int | None = None,
+                 height: int | None = None, anchor: str = "center"):
+        parent_bg = parent_bg or _widget_bg(parent)
+        super().__init__(parent, bg=parent_bg, highlightthickness=0, borderwidth=0, cursor="hand2")
+        self._command = command
+        self._bg = bg
+        self._fg = fg
+        self._hover_bg = hover_bg or bg
+        self._hover_fg = hover_fg or fg
+        self._disabled_bg = disabled_bg
+        self._disabled_fg = disabled_fg
+        self._border = border
+        self._font = font
+        self._radius = radius
+        self._padx = padx
+        self._pady = pady
+        self._anchor = anchor
+        self._text = text
+        self._disabled = False
+        self._rect_id = None
+        self._text_id = None
+        # Tamaño inicial basado en el texto
+        if width is None or height is None:
+            tmp = tk.Label(self, text=text, font=font)
+            w = tmp.winfo_reqwidth() + padx * 2
+            h = tmp.winfo_reqheight() + pady * 2
+            tmp.destroy()
+            width = width or w
+            height = height or h
+        self.configure(width=width, height=height)
+        self._draw(self._bg, self._fg)
+        self.bind("<Configure>", lambda _e: self._draw(self._current_bg(), self._current_fg()))
+        self.bind("<Enter>", lambda _e: self._on_enter())
+        self.bind("<Leave>", lambda _e: self._on_leave())
+        self.bind("<Button-1>", lambda _e: self._on_click())
+
+    def _current_bg(self) -> str:
+        return self._disabled_bg if self._disabled else self._bg
+
+    def _current_fg(self) -> str:
+        return self._disabled_fg if self._disabled else self._fg
+
+    def _round_rect_points(self, w: int, h: int, r: int) -> list[int]:
+        # Inset 1px para que el outline no se clipee en los bordes del canvas
+        x0, y0, x1, y1 = 1, 1, w - 2, h - 2
+        return [
+            x0 + r, y0, x1 - r, y0, x1, y0, x1, y0 + r,
+            x1, y1 - r, x1, y1, x1 - r, y1,
+            x0 + r, y1, x0, y1, x0, y1 - r,
+            x0, y0 + r, x0, y0, x0, y0,
+        ]
+
+    def _draw(self, bg: str, fg: str) -> None:
+        w = max(int(self.winfo_width()), 1)
+        h = max(int(self.winfo_height()), 1)
+        self.delete("all")
+        outline = self._border or bg
+        border_w = 1 if self._border else 0
+        photo = _ButtonImageCache.get(w, h, self._radius, bg, outline, border_w,
+                                      _widget_bg(self.master))
+        if photo is not None:
+            self._bg_photo = photo  # keep ref
+            self.create_image(0, 0, anchor="nw", image=photo)
+        else:
+            points = self._round_rect_points(w, h, self._radius)
+            self._rect_id = self.create_polygon(points, smooth=True, fill=bg,
+                                                outline=outline, width=1)
+        # Texto centrado o anclado
+        if self._anchor == "w":
+            x, anchor = self._padx, "w"
+        elif self._anchor == "e":
+            x, anchor = w - self._padx, "e"
+        else:
+            x, anchor = w // 2, "center"
+        self._text_id = self.create_text(x, h // 2, text=self._text, fill=fg, font=self._font, anchor=anchor)
+
+    def configure_text(self, text: str) -> None:
+        self._text = text
+        self._draw(self._current_bg(), self._current_fg())
+
+    def set_disabled(self, disabled: bool) -> None:
+        self._disabled = bool(disabled)
+        self.configure(cursor="" if disabled else "hand2")
+        self._draw(self._current_bg(), self._current_fg())
+
+    def set_colors(self, *, bg: str | None = None, fg: str | None = None,
+                   hover_bg: str | None = None, hover_fg: str | None = None) -> None:
+        if bg is not None:
+            self._bg = bg
+        if fg is not None:
+            self._fg = fg
+        if hover_bg is not None:
+            self._hover_bg = hover_bg
+        if hover_fg is not None:
+            self._hover_fg = hover_fg
+        self._draw(self._current_bg(), self._current_fg())
+
+    def _on_enter(self) -> None:
+        if not self._disabled:
+            self._draw(self._hover_bg, self._hover_fg)
+
+    def _on_leave(self) -> None:
+        self._draw(self._current_bg(), self._current_fg())
+
+    def _on_click(self) -> None:
+        if self._disabled:
+            return
+        if self._command is not None:
+            try:
+                self._command()
+            except Exception:
+                pass
+
+
 class ToggleSwitch(tk.Canvas):
     """Modern iOS-style toggle switch bound to a tk.BooleanVar."""
 
@@ -327,20 +637,13 @@ class MT5AutotesterUI(tk.Tk):
             ("logs", "≣  Logs"),
         ]
         for index, (key, label) in enumerate(items):
-            btn = tk.Button(
-                nav,
-                text=label,
-                anchor="w",
-                bg=COLORS["sidebar_bg"],
-                fg=COLORS["nav_inactive_text"],
-                activebackground=COLORS["nav_hover_bg"],
-                activeforeground=COLORS["text"],
-                relief="flat",
-                borderwidth=0,
-                padx=14,
-                pady=10,
+            btn = RoundedButton(
+                nav, text=label, anchor="w",
+                bg=COLORS["sidebar_bg"], fg=COLORS["nav_inactive_text"],
+                hover_bg=COLORS["nav_hover_bg"], hover_fg=COLORS["text"],
                 font=("Segoe UI", 10, "bold"),
-                cursor="hand2",
+                radius=10, padx=14, pady=10,
+                parent_bg=COLORS["sidebar_bg"],
                 command=lambda k=key: self._show_section(k),
             )
             btn.grid(row=index, column=0, sticky="ew", pady=2)
@@ -364,10 +667,18 @@ class MT5AutotesterUI(tk.Tk):
         if frame is not None:
             frame.tkraise()
         for k, btn in self.nav_buttons.items():
-            if k == key:
-                btn.configure(bg=COLORS["nav_active_bg"], fg=COLORS["nav_active_text"], activebackground=COLORS["nav_active_bg"])
+            if isinstance(btn, RoundedButton):
+                if k == key:
+                    btn.set_colors(bg=COLORS["nav_active_bg"], fg=COLORS["nav_active_text"],
+                                   hover_bg=COLORS["nav_active_bg"], hover_fg=COLORS["nav_active_text"])
+                else:
+                    btn.set_colors(bg=COLORS["sidebar_bg"], fg=COLORS["nav_inactive_text"],
+                                   hover_bg=COLORS["nav_hover_bg"], hover_fg=COLORS["text"])
             else:
-                btn.configure(bg=COLORS["sidebar_bg"], fg=COLORS["nav_inactive_text"], activebackground=COLORS["nav_hover_bg"])
+                if k == key:
+                    btn.configure(bg=COLORS["nav_active_bg"], fg=COLORS["nav_active_text"], activebackground=COLORS["nav_active_bg"])
+                else:
+                    btn.configure(bg=COLORS["sidebar_bg"], fg=COLORS["nav_inactive_text"], activebackground=COLORS["nav_hover_bg"])
 
     def _build_dashboard(self, parent: ttk.Frame) -> None:
         parent.columnconfigure(0, weight=1)
@@ -425,26 +736,24 @@ class MT5AutotesterUI(tk.Tk):
             command=lambda: self._run_script("run_tests.py", self._backtest_args()),
         )
 
-        compile_and = tk.Button(
+        compile_and = RoundedButton(
             actions_card,
             text="🚀  Compilar y backtest      Flujo completo automatizado",
-            bg=COLORS["accent"], fg="#ffffff",
-            activebackground=COLORS["accent_hover"], activeforeground="#ffffff",
-            relief="flat", borderwidth=0,
-            padx=20, pady=18, anchor="w",
-            font=("Segoe UI", 11, "bold"), cursor="hand2",
+            bg=COLORS["accent"], hover_bg=COLORS["accent_hover"],
+            font=("Segoe UI", 11, "bold"),
+            radius=14, padx=20, pady=18, anchor="w",
+            parent_bg=COLORS["panel"],
             command=lambda: self._run_script("compile_and_backtest.py", self._full_flow_args()),
         )
         compile_and.grid(row=2, column=0, columnspan=2, sticky="ew", padx=20, pady=(8, 8))
 
-        stop_btn = tk.Button(
+        stop_btn = RoundedButton(
             actions_card,
             text="✕  DETENER PROCESO",
-            bg=COLORS["danger"], fg="#ffffff",
-            activebackground="#8a0d0d", activeforeground="#ffffff",
-            relief="flat", borderwidth=0,
-            padx=16, pady=12,
-            font=("Segoe UI", 10, "bold"), cursor="hand2",
+            bg=COLORS["danger"], hover_bg="#8a0d0d",
+            font=("Segoe UI", 10, "bold"),
+            radius=12, padx=16, pady=12,
+            parent_bg=COLORS["panel"],
             command=self._stop_process,
         )
         stop_btn.grid(row=3, column=0, columnspan=2, sticky="ew", padx=20, pady=(0, 18))
@@ -477,25 +786,27 @@ class MT5AutotesterUI(tk.Tk):
         ToggleSwitch(tg_row, variable=self.telegram_enabled, command=self._write_ui_settings,
                      bg=COLORS["panel"], width=34, height=18).grid(row=0, column=1, sticky="ne", pady=(4, 0))
 
-        save_cfg = tk.Button(
+        save_cfg = RoundedButton(
             config_card, text="Guardar configuracion",
-            bg=COLORS["primary_container"], fg="#ffffff",
-            activebackground=COLORS["primary"], activeforeground="#ffffff",
-            relief="flat", borderwidth=0, padx=14, pady=10,
-            font=("Segoe UI", 10, "bold"), cursor="hand2",
+            bg=COLORS["primary_container"], hover_bg=COLORS["primary"],
+            font=("Segoe UI", 10, "bold"),
+            radius=12, padx=18, pady=14,
+            parent_bg=COLORS["panel"],
             command=self._write_ui_settings,
         )
-        save_cfg.grid(row=5, column=0, sticky="ew", padx=20, pady=(20, 8))
+        save_cfg.grid(row=5, column=0, sticky="ew", padx=20, pady=(20, 10))
 
-        del_btn = tk.Button(
+        del_btn = RoundedButton(
             config_card, text="🗑  Eliminar datos historicos",
             bg=COLORS["panel"], fg=COLORS["danger"],
-            activebackground=COLORS["danger_soft"], activeforeground=COLORS["danger"],
-            relief="solid", borderwidth=1, padx=14, pady=10,
-            font=("Segoe UI", 10, "bold"), cursor="hand2",
+            hover_bg=COLORS["danger_soft"], hover_fg=COLORS["danger"],
+            border=COLORS["danger"],
+            font=("Segoe UI", 10, "bold"),
+            radius=12, padx=18, pady=14,
+            parent_bg=COLORS["panel"],
             command=self._delete_historical_data,
         )
-        del_btn.grid(row=6, column=0, sticky="ew", padx=20, pady=(0, 18))
+        del_btn.grid(row=6, column=0, sticky="ew", padx=20, pady=(0, 22))
 
 
     def _build_settings(self, parent: ttk.Frame) -> None:
@@ -546,9 +857,14 @@ class MT5AutotesterUI(tk.Tk):
         self._path_row(paths, "Archivo .mq5", self.compile_file, 4, self._browse_mq5_file)
         self._path_row(paths, "Carpeta .ex5", self.experts_root, 5, self._browse_dir)
         self._path_row(paths, "Template tester", self.template_path, 6, self._browse_file)
-        ttk.Button(paths, text="Guardar rutas", style="Primary.TButton", command=self._save_paths_clicked).grid(
-            row=7, column=1, sticky="e", padx=(0, 20), pady=(12, 18)
-        )
+        RoundedButton(
+            paths, text="Guardar rutas",
+            bg=COLORS["accent"], hover_bg=COLORS["accent_hover"],
+            font=("Segoe UI", 10, "bold"),
+            radius=12, padx=18, pady=14,
+            parent_bg=COLORS["panel"],
+            command=self._save_paths_clicked,
+        ).grid(row=7, column=0, columnspan=3, sticky="ew", padx=20, pady=(16, 22))
 
         tester = self._card(content, "Tester")
         tester.grid(row=1, column=0, sticky="ew")
@@ -577,9 +893,14 @@ class MT5AutotesterUI(tk.Tk):
             right_pad = 10 if col == 0 else 20
             ttk.Label(tester, text=label, style="Panel.TLabel").grid(row=row, column=col, sticky="w", padx=(left_pad, 10), pady=7)
             ttk.Entry(tester, textvariable=self.tester_vars[key]).grid(row=row, column=col + 1, sticky="ew", padx=(0, right_pad), pady=7)
-        ttk.Button(tester, text="Guardar tester_template.ini", style="Primary.TButton", command=self._save_template_clicked).grid(
-            row=8, column=3, sticky="e", padx=(0, 20), pady=(12, 18)
-        )
+        RoundedButton(
+            tester, text="Guardar tester_template.ini",
+            bg=COLORS["accent"], hover_bg=COLORS["accent_hover"],
+            font=("Segoe UI", 10, "bold"),
+            radius=12, padx=18, pady=14,
+            parent_bg=COLORS["panel"],
+            command=self._save_template_clicked,
+        ).grid(row=8, column=0, columnspan=4, sticky="ew", padx=20, pady=(16, 22))
 
     def _build_files(self, parent: ttk.Frame) -> None:
         parent.columnconfigure(0, weight=1)
@@ -628,7 +949,8 @@ class MT5AutotesterUI(tk.Tk):
 
         term_bg = COLORS["primary_container"]
 
-        terminal = tk.Frame(parent, bg=term_bg, highlightthickness=1, highlightbackground="#334155")
+        terminal = RoundedCard(parent, radius=14, bg=term_bg, border="#334155",
+                               parent_bg=COLORS["bg"])
         terminal.grid(row=0, column=0, sticky="nsew")
         terminal.columnconfigure(0, weight=1)
         terminal.rowconfigure(1, weight=1)
@@ -650,7 +972,7 @@ class MT5AutotesterUI(tk.Tk):
             font=("Consolas", 10),
             borderwidth=0,
         )
-        self.console.grid(row=1, column=0, sticky="nsew")
+        self.console.grid(row=1, column=0, sticky="nsew", padx=14, pady=(0, 14))
         self.console.tag_configure("info", foreground=COLORS["log_info"])
         self.console.tag_configure("error", foreground=COLORS["log_error"])
         self.console.tag_configure("warn", foreground="#ffb95f")
@@ -662,7 +984,7 @@ class MT5AutotesterUI(tk.Tk):
         return self._card(parent, title)
 
     def _card(self, parent, title: str, chip_text: str | None = None) -> tk.Frame:
-        card = tk.Frame(parent, bg=COLORS["panel"], highlightthickness=1, highlightbackground=COLORS["border"])
+        card = RoundedCard(parent, radius=14, bg=COLORS["panel"], border=COLORS["border"])
         card.columnconfigure(0, weight=1)
         header = tk.Frame(card, bg=COLORS["panel"])
         header.grid(row=0, column=0, columnspan=99, sticky="ew", padx=20, pady=(16, 4))
@@ -675,42 +997,46 @@ class MT5AutotesterUI(tk.Tk):
         return card
 
     def _metric(self, parent: ttk.Frame, column: int, label: str, value: tk.StringVar, icon: str = "") -> None:
-        wrapper = tk.Frame(parent, bg=COLORS["border"])
-        wrapper.grid(row=0, column=column, sticky="ew", padx=(0 if column == 0 else 6, 6 if column < 3 else 0))
-        frame = ttk.Frame(wrapper, style="Panel.TFrame", padding=(16, 14, 16, 14))
-        frame.pack(fill="both", expand=True, padx=1, pady=1)
-        frame.columnconfigure(0, weight=1)
-        ttk.Label(frame, text=label.upper(), style="MetricName.TLabel").grid(row=0, column=0, sticky="w", columnspan=2)
-        ttk.Label(frame, textvariable=value, style="Metric.TLabel").grid(row=1, column=0, sticky="w", pady=(6, 0))
+        card = RoundedCard(parent, radius=12, bg=COLORS["panel"], border=COLORS["border"])
+        card.grid(row=0, column=column, sticky="ew", padx=(0 if column == 0 else 6, 6 if column < 3 else 0))
+        card.columnconfigure(0, weight=1)
+        inner = tk.Frame(card, bg=COLORS["panel"])
+        inner.grid(row=0, column=0, sticky="ew", padx=16, pady=14)
+        inner.columnconfigure(0, weight=1)
+        tk.Label(inner, text=label.upper(), bg=COLORS["panel"], fg=COLORS["muted"],
+                 font=("Segoe UI", 9, "bold")).grid(row=0, column=0, sticky="w", columnspan=2)
+        tk.Label(inner, textvariable=value, bg=COLORS["panel"], fg=COLORS["primary"],
+                 font=("Segoe UI", 26, "bold")).grid(row=1, column=0, sticky="w", pady=(6, 0))
         if icon:
-            ttk.Label(frame, text=icon, style="MetricIcon.TLabel").grid(row=1, column=1, sticky="e", pady=(6, 0))
+            tk.Label(inner, text=icon, bg=COLORS["panel"], fg=COLORS["accent"],
+                     font=("Segoe UI Symbol", 16)).grid(row=1, column=1, sticky="e", pady=(6, 0))
 
     def _action_card(self, parent: ttk.Frame, row: int, column: int, *, icon: str, title: str, description: str, command) -> None:
-        wrapper = tk.Frame(parent, bg=COLORS["border"], cursor="hand2")
-        wrapper.grid(row=row, column=column, sticky="nsew", padx=(20 if column == 0 else 8, 20 if column == 1 else 8), pady=(0, 8))
-        card = tk.Frame(wrapper, bg=COLORS["panel"])
-        card.pack(fill="both", expand=True, padx=1, pady=1)
-        icon_lbl = tk.Label(card, text=icon, bg=COLORS["panel"], fg=COLORS["accent"], font=("Segoe UI", 16, "bold"))
-        icon_lbl.pack(anchor="w", padx=16, pady=(14, 4))
-        title_lbl = tk.Label(card, text=title, bg=COLORS["panel"], fg=COLORS["text"], font=("Segoe UI", 11, "bold"), anchor="w")
-        title_lbl.pack(anchor="w", padx=16)
-        desc_lbl = tk.Label(card, text=description, bg=COLORS["panel"], fg=COLORS["muted"], font=("Segoe UI", 9), anchor="w", justify="left", wraplength=240)
-        desc_lbl.pack(anchor="w", padx=16, pady=(4, 14))
+        card = RoundedCard(parent, radius=14, bg=COLORS["panel"], border=COLORS["border"])
+        card.grid(row=row, column=column, sticky="nsew",
+                  padx=(20 if column == 0 else 8, 20 if column == 1 else 8), pady=(0, 12),
+                  ipady=18)
+        card.configure(cursor="hand2")
+        icon_lbl = tk.Label(card, text=icon, bg=COLORS["panel"], fg=COLORS["accent"], font=("Segoe UI", 20, "bold"))
+        icon_lbl.pack(anchor="w", padx=18, pady=(22, 10))
+        title_lbl = tk.Label(card, text=title, bg=COLORS["panel"], fg=COLORS["text"],
+                             font=("Segoe UI", 12, "bold"), anchor="w")
+        title_lbl.pack(anchor="w", padx=18, pady=(0, 4))
+        desc_lbl = tk.Label(card, text=description, bg=COLORS["panel"], fg=COLORS["muted"],
+                            font=("Segoe UI", 9), anchor="w", justify="left", wraplength=240)
+        desc_lbl.pack(anchor="w", padx=18, pady=(2, 24))
 
         def on_click(_event=None):
             command()
-        for widget in (wrapper, card, icon_lbl, title_lbl, desc_lbl):
+        for widget in (card, icon_lbl, title_lbl, desc_lbl):
             widget.bind("<Button-1>", on_click)
-        # hover effect
         def on_enter(_e):
-            card.configure(bg=COLORS["panel_alt"])
             for w in (icon_lbl, title_lbl, desc_lbl):
                 w.configure(bg=COLORS["panel_alt"])
         def on_leave(_e):
-            card.configure(bg=COLORS["panel"])
             for w in (icon_lbl, title_lbl, desc_lbl):
                 w.configure(bg=COLORS["panel"])
-        for widget in (wrapper, card, icon_lbl, title_lbl, desc_lbl):
+        for widget in (card, icon_lbl, title_lbl, desc_lbl):
             widget.bind("<Enter>", on_enter)
             widget.bind("<Leave>", on_leave)
 
