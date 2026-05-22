@@ -41,14 +41,30 @@ def run_step(name: str, command: list[str]) -> int:
     print("")
     print(f"=== {name} ===")
     print(" ".join(f'"{part}"' if " " in part else part for part in command))
-    process = subprocess.run(command, check=False, creationflags=NO_WINDOW)
+    sys.stdout.flush()
+    process = subprocess.Popen(
+        command,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1,
+        encoding="utf-8",
+        errors="replace",
+        creationflags=NO_WINDOW,
+    )
+    assert process.stdout is not None
+    for line in process.stdout:
+        sys.stdout.write(line)
+        sys.stdout.flush()
+    process.wait()
     print(f"{name} termino con codigo: {process.returncode}")
     return process.returncode
 
 
 def count_ex5(source_dir: Path, recursive: bool) -> int:
-    pattern = "**/*.ex5" if recursive else "*.ex5"
-    return len(list(source_dir.glob(pattern)))
+    if recursive:
+        return len(list(source_dir.rglob("*.ex5")))
+    return len(list(source_dir.glob("*.ex5")))
 
 
 def child_command(script_name: str) -> list[str]:
@@ -87,7 +103,12 @@ def main() -> int:
         print("")
         print(f".ex5 disponibles despues de compilar: {ex5_count}")
         if ex5_count == 0:
-            print("ERROR: no hay .ex5 para backtestear. Revisa logs\\last_compile.log.")
+            print("")
+            print("ERROR: no se encontro ningun .ex5 para backtestear.")
+            print(f"  Carpeta buscada: {source_dir}")
+            print(f"  Modo recursivo: {'si' if args.recursive else 'no'}")
+            print("  Revisa que la ruta sea correcta y que la compilacion haya generado .ex5.")
+            print("  Detalle en logs\\last_compile.log.")
             return 1
 
     backtest_command = child_command("run_tests.py") + ["--experts-dir", str(source_dir)]

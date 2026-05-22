@@ -109,8 +109,9 @@ def find_sources(source_dir: Path, recursive: bool, source_file: str | None = No
             raise FileNotFoundError(f"No es un archivo .mq5: {candidate}")
         return [candidate]
 
-    pattern = "**/*.mq5" if recursive else "*.mq5"
-    return sorted(source_dir.glob(pattern))
+    if recursive:
+        return sorted(source_dir.rglob("*.mq5"))
+    return sorted(source_dir.glob("*.mq5"))
 
 
 def quote_command(command: list[str]) -> str:
@@ -235,7 +236,21 @@ def main() -> int:
     logger.write(f"Archivos .mq5 encontrados: {len(sources)}")
 
     if not sources:
-        logger.write("No hay archivos .mq5 para compilar.")
+        logger.write("")
+        logger.write("ERROR: no se encontraron archivos .mq5 para compilar.")
+        logger.write(f"  Carpeta buscada: {source_dir}")
+        logger.write(f"  Modo recursivo: {'si' if args.recursive else 'no'}")
+        if args.source_file:
+            logger.write(f"  Filtro --source-file: {args.source_file}")
+        logger.write("  Revisa que la ruta sea correcta y que existan archivos .mq5.")
+        try:
+            subdirs = [d for d in source_dir.iterdir() if d.is_dir()][:10]
+            if subdirs:
+                logger.write(f"  Subcarpetas detectadas en la raiz ({len(subdirs)}):")
+                for d in subdirs:
+                    logger.write(f"    - {d.name}")
+        except OSError:
+            pass
         return 1
 
     failures = 0

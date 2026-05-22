@@ -31,6 +31,9 @@ function Invoke-Native([scriptblock]$Command) {
 Reset-Dir $BuildRoot
 New-Item -ItemType Directory -Path $PyInstallerOut, $StageDir, $PackageDir, $OutputDir -Force | Out-Null
 
+$IconPath = Join-Path $Root "assets\app_icon.ico"
+$IconPng = Join-Path $Root "assets\app_icon.png"
+
 Push-Location $Root
 try {
     $pyInstallerArgs = @(
@@ -44,8 +47,19 @@ try {
         "--specpath",
         (Join-Path $BuildRoot "specs")
     )
+    if (Test-Path $IconPath) {
+        $pyInstallerArgs += @("--icon", $IconPath)
+    }
 
-    Invoke-Native { python -m PyInstaller @pyInstallerArgs --windowed --name MT5Autotester app_ui.py }
+    $addIconData = @()
+    if (Test-Path $IconPath) {
+        $addIconData += @("--add-data", "$IconPath;.")
+    }
+    if (Test-Path $IconPng) {
+        $addIconData += @("--add-data", "$IconPng;.")
+    }
+
+    Invoke-Native { python -m PyInstaller @pyInstallerArgs @addIconData --windowed --name MT5Autotester app_ui.py }
     Invoke-Native { python -m PyInstaller @pyInstallerArgs --console --name compile_mq5 compile_mq5.py }
     Invoke-Native { python -m PyInstaller @pyInstallerArgs --console --name run_tests run_tests.py }
     Invoke-Native { python -m PyInstaller @pyInstallerArgs --console --name compile_and_backtest compile_and_backtest.py }
@@ -75,6 +89,22 @@ foreach ($file in $contentFiles) {
     }
 }
 
+if (Test-Path $IconPath) {
+    Copy-Item -LiteralPath $IconPath -Destination $StageDir -Force
+}
+if (Test-Path $IconPng) {
+    Copy-Item -LiteralPath $IconPng -Destination $StageDir -Force
+}
+
+$ScriptsSource = Join-Path $Root "scripts"
+if (Test-Path $ScriptsSource) {
+    $ScriptsDest = Join-Path $StageDir "scripts"
+    New-Item -ItemType Directory -Path $ScriptsDest -Force | Out-Null
+    Get-ChildItem -LiteralPath $ScriptsSource -File | ForEach-Object {
+        Copy-Item -LiteralPath $_.FullName -Destination $ScriptsDest -Force
+    }
+}
+
 New-Item -ItemType Directory -Path (Join-Path $StageDir "configs"), (Join-Path $StageDir "logs"), (Join-Path $StageDir "reports") | Out-Null
 Set-Content -Path (Join-Path $StageDir "VERSION.txt") -Value $Version -Encoding UTF8
 
@@ -96,17 +126,21 @@ Copy-Item -LiteralPath $PayloadZip -Destination $PortableZip -Force
 
 Push-Location $Root
 try {
-    Invoke-Native { python -m PyInstaller `
-        --noconfirm `
-        --clean `
-        --onefile `
-        --windowed `
-        --name MT5AutotesterSetup `
-        --distpath $OutputDir `
-        --workpath (Join-Path $BuildRoot "installer_work") `
-        --specpath (Join-Path $BuildRoot "specs") `
-        --add-data "$PayloadZip;." `
-        (Join-Path $Root "tools\installer_app.py") }
+    $setupArgs = @(
+        "--noconfirm", "--clean", "--onefile", "--windowed",
+        "--name", "MT5AutotesterSetup",
+        "--distpath", $OutputDir,
+        "--workpath", (Join-Path $BuildRoot "installer_work"),
+        "--specpath", (Join-Path $BuildRoot "specs"),
+        "--add-data", "$PayloadZip;."
+    )
+    if (Test-Path $IconPath) {
+        $setupArgs += @("--icon", $IconPath, "--add-data", "$IconPath;.")
+    }
+    if (Test-Path $IconPng) {
+        $setupArgs += @("--add-data", "$IconPng;.")
+    }
+    Invoke-Native { python -m PyInstaller @setupArgs (Join-Path $Root "tools\installer_app.py") }
 }
 finally {
     Pop-Location

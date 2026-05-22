@@ -239,15 +239,15 @@ def load_experts_from_dir(experts_dir: Path, recursive: bool = False, allow_sour
     data_dir = terminal_data_dir_from_experts_dir(experts_dir)
     experts_root = data_dir / "MQL5" / "Experts" if data_dir else experts_dir
     experts = []
-    ex5_pattern = "**/*.ex5" if recursive else "*.ex5"
-    for file_path in sorted(experts_dir.glob(ex5_pattern)):
+    ex5_iter = experts_dir.rglob("*.ex5") if recursive else experts_dir.glob("*.ex5")
+    for file_path in sorted(ex5_iter):
         try:
             experts.append(str(file_path.relative_to(experts_root)))
         except ValueError:
             experts.append(file_path.name)
     if allow_sources and not experts:
-        mq5_pattern = "**/*.mq5" if recursive else "*.mq5"
-        for file_path in sorted(experts_dir.glob(mq5_pattern)):
+        mq5_iter = experts_dir.rglob("*.mq5") if recursive else experts_dir.glob("*.mq5")
+        for file_path in sorted(mq5_iter):
             expert_path = file_path.with_suffix(".ex5")
             try:
                 experts.append(str(expert_path.relative_to(experts_root)))
@@ -495,7 +495,23 @@ def main() -> int:
         )
     if not experts:
         source = experts_dir if experts_dir else EXPERTS_FILE
-        logger.write(f"No hay Expert Advisors en {source}")
+        logger.write("")
+        logger.write("ERROR: no se encontraron Expert Advisors para backtestear.")
+        logger.write(f"  Origen consultado: {source}")
+        logger.write(f"  Modo recursivo: {'si' if args.recursive else 'no'}")
+        if experts_dir:
+            logger.write("  Revisa que la ruta exista y contenga archivos .ex5.")
+            try:
+                if experts_dir.exists() and experts_dir.is_dir():
+                    subdirs = [d for d in experts_dir.iterdir() if d.is_dir()][:10]
+                    if subdirs:
+                        logger.write(f"  Subcarpetas detectadas ({len(subdirs)}):")
+                        for d in subdirs:
+                            logger.write(f"    - {d.name}")
+            except OSError:
+                pass
+        else:
+            logger.write(f"  Revisa que {EXPERTS_FILE.name} liste rutas validas.")
         return 1
 
     if not settings.mt5_path.exists() and not args.dry_run:
