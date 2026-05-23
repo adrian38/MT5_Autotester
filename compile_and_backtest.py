@@ -14,10 +14,12 @@ NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Compila .mq5 y luego ejecuta backtests sobre los .ex5 generados.")
     parser.add_argument("--mt5-path", help="Ruta completa a terminal64.exe.")
+    parser.add_argument("--data-dir", help="Carpeta de datos del terminal MT5.")
     parser.add_argument("--metaeditor-path", help="Ruta completa a MetaEditor64.exe.")
     parser.add_argument("--source-dir", help="Carpeta raiz de .mq5/.ex5. Si no se indica, lee compile_root.txt.")
     parser.add_argument("--source-file", help="Nombre o ruta de un .mq5 concreto dentro de --source-dir.")
     parser.add_argument("--template", help="Archivo .ini general para backtest.")
+    parser.add_argument("--symbol-suffix", default="", help="Sufijo a agregar al simbolo del template.")
     parser.add_argument("--delay", type=int, default=5, help="Pausa en segundos entre tests.")
     parser.add_argument("--recursive", action="store_true", help="Compilar .mq5 en subcarpetas.")
     parser.add_argument("--skip-running-check", action="store_true", help="No comprobar si MT5 ya esta abierto.")
@@ -114,11 +116,15 @@ def main() -> int:
     backtest_command = child_command("run_tests.py") + ["--experts-dir", str(source_dir)]
     if args.mt5_path:
         backtest_command.extend(["--mt5-path", args.mt5_path])
+    if args.data_dir:
+        backtest_command.extend(["--data-dir", args.data_dir])
     backtest_command.extend(["--delay", str(args.delay)])
     if args.source_file:
         backtest_command.extend(["--expert", str(Path(args.source_file).with_suffix(".ex5"))])
     if args.template:
         backtest_command.extend(["--template", args.template])
+    if args.symbol_suffix:
+        backtest_command.extend(["--symbol-suffix", args.symbol_suffix])
     if args.skip_running_check:
         backtest_command.append("--skip-running-check")
     if args.recursive:

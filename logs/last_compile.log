@@ -1,675 +1,101 @@
-[2026-05-12 21:47:34] Log: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\compile_20260512_214734.log
-[2026-05-12 21:47:34] Ultimo log: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\last_compile.log
-[2026-05-12 21:47:34] Modo: REAL
-[2026-05-12 21:47:34] MetaEditor: C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe
-[2026-05-12 21:47:34] Recursivo: True
-[2026-05-12 21:47:34] Raiz fuentes: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old
-[2026-05-12 21:47:34] Archivos .mq5 encontrados: 19
+[2026-05-23 17:42:51] Log: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\logs\compile_20260523_174251.log
+[2026-05-23 17:42:51] Ultimo log: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\logs\last_compile.log
+[2026-05-23 17:42:51] Modo: REAL
+[2026-05-23 17:42:51] MetaEditor: C:\Program Files\Axi MetaTrader 5 Terminal\MetaEditor64.exe
+[2026-05-23 17:42:51] Recursivo: False
+[2026-05-23 17:42:51] Archivo concreto: C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts\Advisors\Portfolio_gbpjpy.mq5
+[2026-05-23 17:42:51] Raiz fuentes: C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts\Advisors
+[2026-05-23 17:42:51] Archivos .mq5 encontrados: 1
 
-[2026-05-12 21:47:34] Fuente: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_IndicatorValuesExportEA.mq5
-[2026-05-12 21:47:34] Salida esperada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_IndicatorValuesExportEA.ex5
-[2026-05-12 21:47:34] Include MQL5: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5
-[2026-05-12 21:47:34] Comando: "C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe" /compile:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_IndicatorValuesExportEA.mq5" /inc:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5" /log:"D:\TRADING\MT5_Autotester\MT5_Autotester\logs\SQ_IndicatorValuesExportEA_compile.log"
-[2026-05-12 21:47:35] MetaEditor termino con codigo: 1
-[2026-05-12 21:47:35] Duracion: 1.0 segundos
-[2026-05-12 21:47:35] Log compilacion: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\SQ_IndicatorValuesExportEA_compile.log
-[2026-05-12 21:47:35]   
-[2026-05-12 21:47:35]   
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_IndicatorValuesExportEA.mq5 : information: compiling C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_IndicatorValuesExportEA.mq5
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_IndicatorValuesExportEA.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\SymbolInfo.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\SymbolInfo.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Object.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Object.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\StdLibErr.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\AccountInfo.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\PositionInfo.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\OrderInfo.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\DealInfo.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\HistoryOrderInfo.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Trend.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Trend.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicator.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicator.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayObj.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayObj.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\Array.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayDouble.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Oscilators.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Volumes.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\BillWilliams.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Custom.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayInt.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayLong.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayDatetime.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrade.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrade.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\Trade.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertSignal.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertMoney.mqh
-[2026-05-12 21:47:35]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrailing.mqh
-[2026-05-12 21:47:35]    : information: generating code
-[2026-05-12 21:47:35]    : information: generating code 3%
-[2026-05-12 21:47:35]    : information: generating code 6%
-[2026-05-12 21:47:35]    : information: generating code 9%
-[2026-05-12 21:47:35]    : information: generating code 12%
-[2026-05-12 21:47:35]    : information: generating code 15%
-[2026-05-12 21:47:35]    : information: generating code 18%
-[2026-05-12 21:47:35]    : information: generating code 21%
-[2026-05-12 21:47:35]    : information: generating code 24%
-[2026-05-12 21:47:35]    : information: generating code 27%
-[2026-05-12 21:47:35]    : information: generating code 30%
-[2026-05-12 21:47:35]    : information: generating code 33%
-[2026-05-12 21:47:35]    : information: generating code 36%
-[2026-05-12 21:47:35]    : information: generating code 39%
-[2026-05-12 21:47:35]    : information: generating code 42%
-[2026-05-12 21:47:35]    : information: generating code 45%
-[2026-05-12 21:47:35]    : information: generating code 48%
-[2026-05-12 21:47:35]    : information: generating code 51%
-[2026-05-12 21:47:35]    : information: generating code 54%
-[2026-05-12 21:47:35]    : information: generating code 57%
-[2026-05-12 21:47:35]    : information: generating code 60%
-[2026-05-12 21:47:35]    : information: generating code 63%
-[2026-05-12 21:47:35]    : information: generating code 66%
-[2026-05-12 21:47:35]    : information: generating code 69%
-[2026-05-12 21:47:35]    : information: generating code 72%
-[2026-05-12 21:47:35]    : information: generating code 75%
-[2026-05-12 21:47:35]    : information: generating code 78%
-[2026-05-12 21:47:35]    : information: generating code 81%
-[2026-05-12 21:47:35]    : information: generating code 84%
-[2026-05-12 21:47:35]    : information: generating code 87%
-[2026-05-12 21:47:35]    : information: generating code 90%
-[2026-05-12 21:47:35]    : information: generating code 93%
-[2026-05-12 21:47:35]    : information: generating code 95%
-[2026-05-12 21:47:35]    : information: generating code 100%
-[2026-05-12 21:47:35]    : information: code generated
-[2026-05-12 21:47:35]    : information: info property tester_indicator "SqATR" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:35]   Result: 0 errors, 0 warnings, 536 ms elapsed, cpu='X64 Regular'
-[2026-05-12 21:47:35] OK: generado C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_IndicatorValuesExportEA.ex5 (13682 bytes)
-[2026-05-12 21:47:35] Aviso: MetaEditor devolvio codigo 1, pero el .ex5 fue generado.
+[2026-05-23 17:42:51] Fuente: C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts\Advisors\Portfolio_gbpjpy.mq5
+[2026-05-23 17:42:51] Salida esperada: C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts\Advisors\Portfolio_gbpjpy.ex5
+[2026-05-23 17:42:51] Include MQL5: C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5
+[2026-05-23 17:42:51] Comando: "C:\Program Files\Axi MetaTrader 5 Terminal\MetaEditor64.exe" /compile:"C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts\Advisors\Portfolio_gbpjpy.mq5" /inc:"C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5" /log:"C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\logs\Portfolio_gbpjpy_compile.log"
+[2026-05-23 17:42:53] MetaEditor termino con codigo: 1
+[2026-05-23 17:42:53] Duracion: 2.0 segundos
+[2026-05-23 17:42:53] Log compilacion: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\logs\Portfolio_gbpjpy_compile.log
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertBase.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Trade\SymbolInfo.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Trade\SymbolInfo.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Object.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Object.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\StdLibErr.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Trade\AccountInfo.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Trade\PositionInfo.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Trade\OrderInfo.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Trade\DealInfo.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Trade\HistoryOrderInfo.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Indicators.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Trend.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Trend.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Indicator.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Indicator.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Series.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Arrays\ArrayObj.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Arrays\ArrayObj.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Arrays\Array.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Arrays\ArrayDouble.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Oscilators.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Volumes.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\BillWilliams.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Custom.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\TimeSeries.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Arrays\ArrayInt.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Arrays\ArrayLong.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Arrays\ArrayDatetime.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertTrade.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertTrade.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Trade\Trade.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertSignal.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertMoney.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Expert\ExpertTrailing.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts\Advisors\Portfolio_gbpjpy.mq5 : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Trade\TerminalInfo.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts\Advisors\Portfolio_gbpjpy.mq5 : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\MovingAverages.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts\Advisors\Portfolio_gbpjpy.mq5 : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\HashMap.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Interfaces\IMap.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Interfaces\IMap.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Interfaces\ICollection.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Interfaces\IEqualityComparer.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Internal\EqualFunction.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Internal\EqualFunction.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Interfaces\IEqualityComparable.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Internal\HashFunction.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Interfaces\IComparable.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Internal\CompareFunction.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\HashSet.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\HashSet.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Interfaces\ISet.mqh
+[2026-05-23 17:42:53]   C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\HashSet.mqh : information: including C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Include\Generic\Internal\PrimeGenerator.mqh
+[2026-05-23 17:42:53]    : information: generating code
+[2026-05-23 17:42:53]    : information: generating code 3%
+[2026-05-23 17:42:53]    : information: generating code 6%
+[2026-05-23 17:42:53]    : information: generating code 9%
+[2026-05-23 17:42:53]    : information: generating code 12%
+[2026-05-23 17:42:53]    : information: generating code 15%
+[2026-05-23 17:42:53]    : information: generating code 18%
+[2026-05-23 17:42:53]    : information: generating code 21%
+[2026-05-23 17:42:53]    : information: generating code 24%
+[2026-05-23 17:42:53]    : information: generating code 27%
+[2026-05-23 17:42:53]    : information: generating code 30%
+[2026-05-23 17:42:53]    : information: generating code 33%
+[2026-05-23 17:42:53]    : information: generating code 36%
+[2026-05-23 17:42:53]    : information: generating code 39%
+[2026-05-23 17:42:53]    : information: generating code 42%
+[2026-05-23 17:42:53]    : information: generating code 45%
+[2026-05-23 17:42:53]    : information: generating code 48%
+[2026-05-23 17:42:53]    : information: generating code 51%
+[2026-05-23 17:42:53]    : information: generating code 54%
+[2026-05-23 17:42:53]    : information: generating code 57%
+[2026-05-23 17:42:53]    : information: generating code 60%
+[2026-05-23 17:42:53]    : information: generating code 63%
+[2026-05-23 17:42:53]    : information: generating code 66%
+[2026-05-23 17:42:53]    : information: generating code 69%
+[2026-05-23 17:42:53]    : information: generating code 72%
+[2026-05-23 17:42:53]    : information: generating code 75%
+[2026-05-23 17:42:53]    : information: generating code 78%
+[2026-05-23 17:42:53]    : information: generating code 81%
+[2026-05-23 17:42:53]    : information: generating code 84%
+[2026-05-23 17:42:53]    : information: generating code 87%
+[2026-05-23 17:42:53]    : information: generating code 90%
+[2026-05-23 17:42:53]    : information: generating code 93%
+[2026-05-23 17:42:53]    : information: generating code 95%
+[2026-05-23 17:42:53]    : information: generating code 100%
+[2026-05-23 17:42:53]    : information: code generated
+[2026-05-23 17:42:53]   Result: 0 errors, 0 warnings, 1755 ms elapsed, cpu='X64 Regular'
+[2026-05-23 17:42:53] OK: generado C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts\Advisors\Portfolio_gbpjpy.ex5 (185960 bytes)
+[2026-05-23 17:42:53] Aviso: MetaEditor devolvio codigo 1, pero el .ex5 fue generado.
 
-[2026-05-12 21:47:35] Fuente: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_MultiIndicatorValuesExportEA.mq5
-[2026-05-12 21:47:35] Salida esperada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_MultiIndicatorValuesExportEA.ex5
-[2026-05-12 21:47:35] Include MQL5: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5
-[2026-05-12 21:47:35] Comando: "C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe" /compile:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_MultiIndicatorValuesExportEA.mq5" /inc:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5" /log:"D:\TRADING\MT5_Autotester\MT5_Autotester\logs\SQ_MultiIndicatorValuesExportEA_compile.log"
-[2026-05-12 21:47:36] MetaEditor termino con codigo: 1
-[2026-05-12 21:47:36] Duracion: 1.2 segundos
-[2026-05-12 21:47:36] Log compilacion: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\SQ_MultiIndicatorValuesExportEA_compile.log
-[2026-05-12 21:47:36]   
-[2026-05-12 21:47:36]   
-[2026-05-12 21:47:36]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_MultiIndicatorValuesExportEA.mq5 : information: compiling C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_MultiIndicatorValuesExportEA.mq5
-[2026-05-12 21:47:36]    : information: generating code
-[2026-05-12 21:47:36]    : information: generating code 3%
-[2026-05-12 21:47:36]    : information: generating code 6%
-[2026-05-12 21:47:36]    : information: generating code 9%
-[2026-05-12 21:47:36]    : information: generating code 12%
-[2026-05-12 21:47:36]    : information: generating code 15%
-[2026-05-12 21:47:36]    : information: generating code 18%
-[2026-05-12 21:47:36]    : information: generating code 21%
-[2026-05-12 21:47:36]    : information: generating code 24%
-[2026-05-12 21:47:36]    : information: generating code 27%
-[2026-05-12 21:47:36]    : information: generating code 30%
-[2026-05-12 21:47:36]    : information: generating code 33%
-[2026-05-12 21:47:36]    : information: generating code 36%
-[2026-05-12 21:47:36]    : information: generating code 39%
-[2026-05-12 21:47:36]    : information: generating code 42%
-[2026-05-12 21:47:36]    : information: generating code 45%
-[2026-05-12 21:47:36]    : information: generating code 48%
-[2026-05-12 21:47:36]    : information: generating code 51%
-[2026-05-12 21:47:36]    : information: generating code 54%
-[2026-05-12 21:47:36]    : information: generating code 57%
-[2026-05-12 21:47:36]    : information: generating code 60%
-[2026-05-12 21:47:36]    : information: generating code 63%
-[2026-05-12 21:47:36]    : information: generating code 66%
-[2026-05-12 21:47:36]    : information: generating code 69%
-[2026-05-12 21:47:36]    : information: generating code 72%
-[2026-05-12 21:47:36]    : information: generating code 75%
-[2026-05-12 21:47:36]    : information: generating code 78%
-[2026-05-12 21:47:36]    : information: generating code 81%
-[2026-05-12 21:47:36]    : information: generating code 84%
-[2026-05-12 21:47:36]    : information: generating code 87%
-[2026-05-12 21:47:36]    : information: generating code 90%
-[2026-05-12 21:47:36]    : information: generating code 93%
-[2026-05-12 21:47:36]    : information: generating code 95%
-[2026-05-12 21:47:36]    : information: generating code 100%
-[2026-05-12 21:47:36]    : information: code generated
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqWaveTrend" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqVWAP" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqVortex" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqUlcerIndex" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqTrueRange" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqSuperTrend" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqStochastic" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqSRPercentRank" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqSchaffTrendCycle" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqReflex" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqROC" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqQQE" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqLinReg" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqLaguerreRSI" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqKeltnerChannel" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqEfficiencyRatio" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqKAMA" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqIchimoku" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqHullMovingAverage" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqLowestIndex" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqLowest" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqHighestIndex" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqHighest" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqGannHiLo" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqFractal" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqPivots" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqParabolicSAR" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqMTKeltnerChannel" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqHeikenAshi" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqFibo" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqBBWidthRatio" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqAvgVolume" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqATR" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqAroon" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]    : information: info property tester_indicator "SqADX" has been implicitly added during compilation because the indicator is used in iCustom function
-[2026-05-12 21:47:36]   Result: 0 errors, 0 warnings, 790 ms elapsed, cpu='X64 Regular'
-[2026-05-12 21:47:36] OK: generado C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_MultiIndicatorValuesExportEA.ex5 (31678 bytes)
-[2026-05-12 21:47:36] Aviso: MetaEditor devolvio codigo 1, pero el .ex5 fue generado.
-
-[2026-05-12 21:47:36] Fuente: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_TickDataExportEA.mq5
-[2026-05-12 21:47:36] Salida esperada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_TickDataExportEA.ex5
-[2026-05-12 21:47:36] Include MQL5: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5
-[2026-05-12 21:47:36] Comando: "C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe" /compile:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_TickDataExportEA.mq5" /inc:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5" /log:"D:\TRADING\MT5_Autotester\MT5_Autotester\logs\SQ_TickDataExportEA_compile.log"
-[2026-05-12 21:47:37] MetaEditor termino con codigo: 1
-[2026-05-12 21:47:37] Duracion: 0.8 segundos
-[2026-05-12 21:47:37] Log compilacion: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\SQ_TickDataExportEA_compile.log
-[2026-05-12 21:47:37]   
-[2026-05-12 21:47:37]   
-[2026-05-12 21:47:37]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_TickDataExportEA.mq5 : information: compiling C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_TickDataExportEA.mq5
-[2026-05-12 21:47:37]    : information: generating code
-[2026-05-12 21:47:37]    : information: generating code 3%
-[2026-05-12 21:47:37]    : information: generating code 6%
-[2026-05-12 21:47:37]    : information: generating code 9%
-[2026-05-12 21:47:37]    : information: generating code 12%
-[2026-05-12 21:47:37]    : information: generating code 15%
-[2026-05-12 21:47:37]    : information: generating code 18%
-[2026-05-12 21:47:37]    : information: generating code 21%
-[2026-05-12 21:47:37]    : information: generating code 24%
-[2026-05-12 21:47:37]    : information: generating code 27%
-[2026-05-12 21:47:37]    : information: generating code 30%
-[2026-05-12 21:47:37]    : information: generating code 33%
-[2026-05-12 21:47:37]    : information: generating code 36%
-[2026-05-12 21:47:37]    : information: generating code 39%
-[2026-05-12 21:47:37]    : information: generating code 42%
-[2026-05-12 21:47:37]    : information: generating code 45%
-[2026-05-12 21:47:37]    : information: generating code 48%
-[2026-05-12 21:47:37]    : information: generating code 51%
-[2026-05-12 21:47:37]    : information: generating code 54%
-[2026-05-12 21:47:37]    : information: generating code 57%
-[2026-05-12 21:47:37]    : information: generating code 60%
-[2026-05-12 21:47:37]    : information: generating code 63%
-[2026-05-12 21:47:37]    : information: generating code 66%
-[2026-05-12 21:47:37]    : information: generating code 69%
-[2026-05-12 21:47:37]    : information: generating code 72%
-[2026-05-12 21:47:37]    : information: generating code 75%
-[2026-05-12 21:47:37]    : information: generating code 78%
-[2026-05-12 21:47:37]    : information: generating code 81%
-[2026-05-12 21:47:37]    : information: generating code 84%
-[2026-05-12 21:47:37]    : information: generating code 87%
-[2026-05-12 21:47:37]    : information: generating code 90%
-[2026-05-12 21:47:37]    : information: generating code 93%
-[2026-05-12 21:47:37]    : information: generating code 95%
-[2026-05-12 21:47:37]    : information: generating code 100%
-[2026-05-12 21:47:37]    : information: code generated
-[2026-05-12 21:47:37]   Result: 0 errors, 0 warnings, 392 ms elapsed, cpu='X64 Regular'
-[2026-05-12 21:47:37] OK: generado C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\SQ_TickDataExportEA.ex5 (7580 bytes)
-[2026-05-12 21:47:37] Aviso: MetaEditor devolvio codigo 1, pero el .ex5 fue generado.
-
-[2026-05-12 21:47:37] Fuente: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.10.20.mq5
-[2026-05-12 21:47:37] Salida esperada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.10.20.ex5
-[2026-05-12 21:47:37] Include MQL5: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5
-[2026-05-12 21:47:37] Comando: "C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe" /compile:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.10.20.mq5" /inc:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5" /log:"D:\TRADING\MT5_Autotester\MT5_Autotester\logs\Strategy 1.10.20_compile.log"
-[2026-05-12 21:47:40] MetaEditor termino con codigo: 1
-[2026-05-12 21:47:40] Duracion: 2.9 segundos
-[2026-05-12 21:47:40] Log compilacion: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\Strategy 1.10.20_compile.log
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\SymbolInfo.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\SymbolInfo.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Object.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Object.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\StdLibErr.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\AccountInfo.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\PositionInfo.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\OrderInfo.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\DealInfo.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\HistoryOrderInfo.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Trend.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Trend.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicator.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicator.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayObj.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayObj.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\Array.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayDouble.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Oscilators.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Volumes.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\BillWilliams.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Custom.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayInt.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayLong.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayDatetime.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrade.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrade.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\Trade.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertSignal.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertMoney.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrailing.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.10.20.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\TerminalInfo.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.10.20.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\MovingAverages.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.10.20.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IMap.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\ICollection.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IEqualityComparer.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\EqualFunction.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\EqualFunction.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IEqualityComparable.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\HashFunction.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IComparable.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\CompareFunction.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\ISet.mqh
-[2026-05-12 21:47:40]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\PrimeGenerator.mqh
-[2026-05-12 21:47:40]    : information: generating code
-[2026-05-12 21:47:40]    : information: generating code 3%
-[2026-05-12 21:47:40]    : information: generating code 6%
-[2026-05-12 21:47:40]    : information: generating code 9%
-[2026-05-12 21:47:40]    : information: generating code 12%
-[2026-05-12 21:47:40]    : information: generating code 15%
-[2026-05-12 21:47:40]    : information: generating code 18%
-[2026-05-12 21:47:40]    : information: generating code 21%
-[2026-05-12 21:47:40]    : information: generating code 24%
-[2026-05-12 21:47:40]    : information: generating code 27%
-[2026-05-12 21:47:40]    : information: generating code 30%
-[2026-05-12 21:47:40]    : information: generating code 33%
-[2026-05-12 21:47:40]    : information: generating code 36%
-[2026-05-12 21:47:40]    : information: generating code 39%
-[2026-05-12 21:47:40]    : information: generating code 42%
-[2026-05-12 21:47:40]    : information: generating code 45%
-[2026-05-12 21:47:40]    : information: generating code 48%
-[2026-05-12 21:47:40]    : information: generating code 51%
-[2026-05-12 21:47:40]    : information: generating code 54%
-[2026-05-12 21:47:40]    : information: generating code 57%
-[2026-05-12 21:47:40]    : information: generating code 60%
-[2026-05-12 21:47:40]    : information: generating code 63%
-[2026-05-12 21:47:40]    : information: generating code 66%
-[2026-05-12 21:47:40]    : information: generating code 69%
-[2026-05-12 21:47:40]    : information: generating code 72%
-[2026-05-12 21:47:40]    : information: generating code 75%
-[2026-05-12 21:47:40]    : information: generating code 78%
-[2026-05-12 21:47:40]    : information: generating code 81%
-[2026-05-12 21:47:40]    : information: generating code 84%
-[2026-05-12 21:47:40]    : information: generating code 87%
-[2026-05-12 21:47:40]    : information: generating code 90%
-[2026-05-12 21:47:40]    : information: generating code 93%
-[2026-05-12 21:47:40]    : information: generating code 95%
-[2026-05-12 21:47:40]    : information: generating code 100%
-[2026-05-12 21:47:40]    : information: code generated
-[2026-05-12 21:47:40]   Result: 0 errors, 0 warnings, 2444 ms elapsed, cpu='X64 Regular'
-[2026-05-12 21:47:40] OK: generado C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.10.20.ex5 (179430 bytes)
-[2026-05-12 21:47:40] Aviso: MetaEditor devolvio codigo 1, pero el .ex5 fue generado.
-
-[2026-05-12 21:47:40] Fuente: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.3.19.mq5
-[2026-05-12 21:47:40] Salida esperada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.3.19.ex5
-[2026-05-12 21:47:40] Include MQL5: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5
-[2026-05-12 21:47:40] Comando: "C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe" /compile:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.3.19.mq5" /inc:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5" /log:"D:\TRADING\MT5_Autotester\MT5_Autotester\logs\Strategy 1.3.19_compile.log"
-[2026-05-12 21:47:43] MetaEditor termino con codigo: 1
-[2026-05-12 21:47:43] Duracion: 2.9 segundos
-[2026-05-12 21:47:43] Log compilacion: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\Strategy 1.3.19_compile.log
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\SymbolInfo.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\SymbolInfo.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Object.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Object.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\StdLibErr.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\AccountInfo.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\PositionInfo.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\OrderInfo.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\DealInfo.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\HistoryOrderInfo.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Trend.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Trend.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicator.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicator.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayObj.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayObj.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\Array.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayDouble.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Oscilators.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Volumes.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\BillWilliams.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Custom.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayInt.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayLong.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayDatetime.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrade.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrade.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\Trade.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertSignal.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertMoney.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrailing.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.3.19.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\TerminalInfo.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.3.19.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\MovingAverages.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.3.19.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IMap.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\ICollection.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IEqualityComparer.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\EqualFunction.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\EqualFunction.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IEqualityComparable.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\HashFunction.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IComparable.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\CompareFunction.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\ISet.mqh
-[2026-05-12 21:47:43]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\PrimeGenerator.mqh
-[2026-05-12 21:47:43]    : information: generating code
-[2026-05-12 21:47:43]    : information: generating code 3%
-[2026-05-12 21:47:43]    : information: generating code 6%
-[2026-05-12 21:47:43]    : information: generating code 9%
-[2026-05-12 21:47:43]    : information: generating code 12%
-[2026-05-12 21:47:43]    : information: generating code 15%
-[2026-05-12 21:47:43]    : information: generating code 18%
-[2026-05-12 21:47:43]    : information: generating code 21%
-[2026-05-12 21:47:43]    : information: generating code 24%
-[2026-05-12 21:47:43]    : information: generating code 27%
-[2026-05-12 21:47:43]    : information: generating code 30%
-[2026-05-12 21:47:43]    : information: generating code 33%
-[2026-05-12 21:47:43]    : information: generating code 36%
-[2026-05-12 21:47:43]    : information: generating code 39%
-[2026-05-12 21:47:43]    : information: generating code 42%
-[2026-05-12 21:47:43]    : information: generating code 45%
-[2026-05-12 21:47:43]    : information: generating code 48%
-[2026-05-12 21:47:43]    : information: generating code 51%
-[2026-05-12 21:47:43]    : information: generating code 54%
-[2026-05-12 21:47:43]    : information: generating code 57%
-[2026-05-12 21:47:43]    : information: generating code 60%
-[2026-05-12 21:47:43]    : information: generating code 63%
-[2026-05-12 21:47:43]    : information: generating code 66%
-[2026-05-12 21:47:43]    : information: generating code 69%
-[2026-05-12 21:47:43]    : information: generating code 72%
-[2026-05-12 21:47:43]    : information: generating code 75%
-[2026-05-12 21:47:43]    : information: generating code 78%
-[2026-05-12 21:47:43]    : information: generating code 81%
-[2026-05-12 21:47:43]    : information: generating code 84%
-[2026-05-12 21:47:43]    : information: generating code 87%
-[2026-05-12 21:47:43]    : information: generating code 90%
-[2026-05-12 21:47:43]    : information: generating code 93%
-[2026-05-12 21:47:43]    : information: generating code 95%
-[2026-05-12 21:47:43]    : information: generating code 100%
-[2026-05-12 21:47:43]    : information: code generated
-[2026-05-12 21:47:43]   Result: 0 errors, 0 warnings, 2357 ms elapsed, cpu='X64 Regular'
-[2026-05-12 21:47:43] OK: generado C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.3.19.ex5 (179124 bytes)
-[2026-05-12 21:47:43] Aviso: MetaEditor devolvio codigo 1, pero el .ex5 fue generado.
-
-[2026-05-12 21:47:43] Fuente: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.4.14.mq5
-[2026-05-12 21:47:43] Salida esperada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.4.14.ex5
-[2026-05-12 21:47:43] Include MQL5: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5
-[2026-05-12 21:47:43] Comando: "C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe" /compile:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.4.14.mq5" /inc:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5" /log:"D:\TRADING\MT5_Autotester\MT5_Autotester\logs\Strategy 1.4.14_compile.log"
-[2026-05-12 21:47:45] MetaEditor termino con codigo: 1
-[2026-05-12 21:47:45] Duracion: 2.8 segundos
-[2026-05-12 21:47:45] Log compilacion: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\Strategy 1.4.14_compile.log
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\SymbolInfo.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\SymbolInfo.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Object.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Object.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\StdLibErr.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\AccountInfo.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\PositionInfo.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\OrderInfo.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\DealInfo.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\HistoryOrderInfo.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Trend.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Trend.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicator.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicator.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayObj.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayObj.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\Array.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayDouble.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Oscilators.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Volumes.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\BillWilliams.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Custom.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayInt.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayLong.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayDatetime.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrade.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrade.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\Trade.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertSignal.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertMoney.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrailing.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.4.14.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\TerminalInfo.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.4.14.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\MovingAverages.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.4.14.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IMap.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\ICollection.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IEqualityComparer.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\EqualFunction.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\EqualFunction.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IEqualityComparable.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\HashFunction.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IComparable.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\CompareFunction.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\ISet.mqh
-[2026-05-12 21:47:45]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\PrimeGenerator.mqh
-[2026-05-12 21:47:45]    : information: generating code
-[2026-05-12 21:47:45]    : information: generating code 3%
-[2026-05-12 21:47:45]    : information: generating code 6%
-[2026-05-12 21:47:45]    : information: generating code 9%
-[2026-05-12 21:47:45]    : information: generating code 12%
-[2026-05-12 21:47:45]    : information: generating code 15%
-[2026-05-12 21:47:45]    : information: generating code 18%
-[2026-05-12 21:47:45]    : information: generating code 21%
-[2026-05-12 21:47:45]    : information: generating code 24%
-[2026-05-12 21:47:45]    : information: generating code 27%
-[2026-05-12 21:47:45]    : information: generating code 30%
-[2026-05-12 21:47:45]    : information: generating code 33%
-[2026-05-12 21:47:45]    : information: generating code 36%
-[2026-05-12 21:47:45]    : information: generating code 39%
-[2026-05-12 21:47:45]    : information: generating code 42%
-[2026-05-12 21:47:45]    : information: generating code 45%
-[2026-05-12 21:47:45]    : information: generating code 48%
-[2026-05-12 21:47:45]    : information: generating code 51%
-[2026-05-12 21:47:45]    : information: generating code 54%
-[2026-05-12 21:47:45]    : information: generating code 57%
-[2026-05-12 21:47:45]    : information: generating code 60%
-[2026-05-12 21:47:45]    : information: generating code 63%
-[2026-05-12 21:47:45]    : information: generating code 66%
-[2026-05-12 21:47:45]    : information: generating code 69%
-[2026-05-12 21:47:45]    : information: generating code 72%
-[2026-05-12 21:47:45]    : information: generating code 75%
-[2026-05-12 21:47:45]    : information: generating code 78%
-[2026-05-12 21:47:45]    : information: generating code 81%
-[2026-05-12 21:47:45]    : information: generating code 84%
-[2026-05-12 21:47:45]    : information: generating code 87%
-[2026-05-12 21:47:45]    : information: generating code 90%
-[2026-05-12 21:47:45]    : information: generating code 93%
-[2026-05-12 21:47:45]    : information: generating code 95%
-[2026-05-12 21:47:45]    : information: generating code 100%
-[2026-05-12 21:47:45]    : information: code generated
-[2026-05-12 21:47:45]   Result: 0 errors, 0 warnings, 2334 ms elapsed, cpu='X64 Regular'
-[2026-05-12 21:47:45] OK: generado C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.4.14.ex5 (178498 bytes)
-[2026-05-12 21:47:45] Aviso: MetaEditor devolvio codigo 1, pero el .ex5 fue generado.
-
-[2026-05-12 21:47:45] Fuente: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.5.21.mq5
-[2026-05-12 21:47:45] Salida esperada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.5.21.ex5
-[2026-05-12 21:47:45] Include MQL5: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5
-[2026-05-12 21:47:45] Comando: "C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe" /compile:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.5.21.mq5" /inc:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5" /log:"D:\TRADING\MT5_Autotester\MT5_Autotester\logs\Strategy 1.5.21_compile.log"
-[2026-05-12 21:47:48] MetaEditor termino con codigo: 1
-[2026-05-12 21:47:48] Duracion: 2.9 segundos
-[2026-05-12 21:47:48] Log compilacion: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\Strategy 1.5.21_compile.log
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\SymbolInfo.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\SymbolInfo.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Object.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Object.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\StdLibErr.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\AccountInfo.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\PositionInfo.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\OrderInfo.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\DealInfo.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\HistoryOrderInfo.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Trend.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Trend.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicator.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicator.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayObj.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayObj.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\Array.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayDouble.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Oscilators.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Volumes.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\BillWilliams.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Custom.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayInt.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayLong.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayDatetime.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrade.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrade.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\Trade.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertSignal.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertMoney.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrailing.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.5.21.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\TerminalInfo.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.5.21.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\MovingAverages.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.5.21.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IMap.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\ICollection.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IEqualityComparer.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\EqualFunction.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\EqualFunction.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IEqualityComparable.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\HashFunction.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IComparable.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\CompareFunction.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\ISet.mqh
-[2026-05-12 21:47:48]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\PrimeGenerator.mqh
-[2026-05-12 21:47:48]    : information: generating code
-[2026-05-12 21:47:48]    : information: generating code 3%
-[2026-05-12 21:47:48]    : information: generating code 6%
-[2026-05-12 21:47:48]    : information: generating code 9%
-[2026-05-12 21:47:48]    : information: generating code 12%
-[2026-05-12 21:47:48]    : information: generating code 15%
-[2026-05-12 21:47:48]    : information: generating code 18%
-[2026-05-12 21:47:48]    : information: generating code 21%
-[2026-05-12 21:47:48]    : information: generating code 24%
-[2026-05-12 21:47:48]    : information: generating code 27%
-[2026-05-12 21:47:48]    : information: generating code 30%
-[2026-05-12 21:47:48]    : information: generating code 33%
-[2026-05-12 21:47:48]    : information: generating code 36%
-[2026-05-12 21:47:48]    : information: generating code 39%
-[2026-05-12 21:47:48]    : information: generating code 42%
-[2026-05-12 21:47:48]    : information: generating code 45%
-[2026-05-12 21:47:48]    : information: generating code 48%
-[2026-05-12 21:47:48]    : information: generating code 51%
-[2026-05-12 21:47:48]    : information: generating code 54%
-[2026-05-12 21:47:48]    : information: generating code 57%
-[2026-05-12 21:47:48]    : information: generating code 60%
-[2026-05-12 21:47:48]    : information: generating code 63%
-[2026-05-12 21:47:48]    : information: generating code 66%
-[2026-05-12 21:47:48]    : information: generating code 69%
-[2026-05-12 21:47:48]    : information: generating code 72%
-[2026-05-12 21:47:48]    : information: generating code 75%
-[2026-05-12 21:47:48]    : information: generating code 78%
-[2026-05-12 21:47:48]    : information: generating code 81%
-[2026-05-12 21:47:48]    : information: generating code 84%
-[2026-05-12 21:47:48]    : information: generating code 87%
-[2026-05-12 21:47:48]    : information: generating code 90%
-[2026-05-12 21:47:48]    : information: generating code 93%
-[2026-05-12 21:47:48]    : information: generating code 95%
-[2026-05-12 21:47:48]    : information: generating code 100%
-[2026-05-12 21:47:48]    : information: code generated
-[2026-05-12 21:47:48]   Result: 0 errors, 0 warnings, 2353 ms elapsed, cpu='X64 Regular'
-[2026-05-12 21:47:48] OK: generado C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 1.5.21.ex5 (179652 bytes)
-[2026-05-12 21:47:48] Aviso: MetaEditor devolvio codigo 1, pero el .ex5 fue generado.
-
-[2026-05-12 21:47:48] Fuente: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 2.8.20.mq5
-[2026-05-12 21:47:48] Salida esperada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 2.8.20.ex5
-[2026-05-12 21:47:48] Include MQL5: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5
-[2026-05-12 21:47:48] Comando: "C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe" /compile:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 2.8.20.mq5" /inc:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5" /log:"D:\TRADING\MT5_Autotester\MT5_Autotester\logs\Strategy 2.8.20_compile.log"
-[2026-05-12 21:47:51] MetaEditor termino con codigo: 1
-[2026-05-12 21:47:51] Duracion: 3.0 segundos
-[2026-05-12 21:47:51] Log compilacion: D:\TRADING\MT5_Autotester\MT5_Autotester\logs\Strategy 2.8.20_compile.log
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\SymbolInfo.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\SymbolInfo.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Object.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Object.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\StdLibErr.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\AccountInfo.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\PositionInfo.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\OrderInfo.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\DealInfo.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\HistoryOrderInfo.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertBase.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Trend.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Trend.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicator.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicator.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayObj.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayObj.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\Array.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Series.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayDouble.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Oscilators.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Volumes.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\BillWilliams.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Custom.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\Indicators.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayInt.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayLong.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Indicators\TimeSeries.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Arrays\ArrayDatetime.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrade.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrade.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\Trade.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertSignal.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertMoney.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\Expert.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Expert\ExpertTrailing.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 2.8.20.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Trade\TerminalInfo.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 2.8.20.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\MovingAverages.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 2.8.20.mq5 : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IMap.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\ICollection.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IEqualityComparer.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\EqualFunction.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\EqualFunction.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IEqualityComparable.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\DefaultEqualityComparer.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\HashFunction.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\IComparable.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\CompareFunction.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashMap.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Interfaces\ISet.mqh
-[2026-05-12 21:47:51]   C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\HashSet.mqh : information: including C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Include\Generic\Internal\PrimeGenerator.mqh
-[2026-05-12 21:47:51]    : information: generating code
-[2026-05-12 21:47:51]    : information: generating code 3%
-[2026-05-12 21:47:51]    : information: generating code 6%
-[2026-05-12 21:47:51]    : information: generating code 9%
-[2026-05-12 21:47:51]    : information: generating code 12%
-[2026-05-12 21:47:51]    : information: generating code 15%
-[2026-05-12 21:47:51]    : information: generating code 18%
-[2026-05-12 21:47:51]    : information: generating code 21%
-[2026-05-12 21:47:51]    : information: generating code 24%
-[2026-05-12 21:47:51]    : information: generating code 27%
-[2026-05-12 21:47:51]    : information: generating code 30%
-[2026-05-12 21:47:51]    : information: generating code 33%
-[2026-05-12 21:47:51]    : information: generating code 36%
-[2026-05-12 21:47:51]    : information: generating code 39%
-[2026-05-12 21:47:51]    : information: generating code 42%
-[2026-05-12 21:47:51]    : information: generating code 45%
-[2026-05-12 21:47:51]    : information: generating code 48%
-[2026-05-12 21:47:51]    : information: generating code 51%
-[2026-05-12 21:47:51]    : information: generating code 54%
-[2026-05-12 21:47:51]    : information: generating code 57%
-[2026-05-12 21:47:51]    : information: generating code 60%
-[2026-05-12 21:47:51]    : information: generating code 63%
-[2026-05-12 21:47:51]    : information: generating code 66%
-[2026-05-12 21:47:51]    : information: generating code 69%
-[2026-05-12 21:47:51]    : information: generating code 72%
-[2026-05-12 21:47:51]    : information: generating code 75%
-[2026-05-12 21:47:51]    : information: generating code 78%
-[2026-05-12 21:47:51]    : information: generating code 81%
-[2026-05-12 21:47:51]    : information: generating code 84%
-[2026-05-12 21:47:51]    : information: generating code 87%
-[2026-05-12 21:47:51]    : information: generating code 90%
-[2026-05-12 21:47:51]    : information: generating code 93%
-[2026-05-12 21:47:51]    : information: generating code 95%
-[2026-05-12 21:47:51]    : information: generating code 100%
-[2026-05-12 21:47:51]    : information: code generated
-[2026-05-12 21:47:51]   Result: 0 errors, 0 warnings, 2446 ms elapsed, cpu='X64 Regular'
-[2026-05-12 21:47:51] OK: generado C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 2.8.20.ex5 (179218 bytes)
-[2026-05-12 21:47:51] Aviso: MetaEditor devolvio codigo 1, pero el .ex5 fue generado.
-
-[2026-05-12 21:47:51] Fuente: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 2.9.15(1).mq5
-[2026-05-12 21:47:51] Salida esperada: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 2.9.15(1).ex5
-[2026-05-12 21:47:51] Include MQL5: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5
-[2026-05-12 21:47:51] Comando: "C:\Program Files\RoboForex MT5 Terminal\MetaEditor64.exe" /compile:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old\Strategy 2.9.15(1).mq5" /inc:"C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5" /log:"D:\TRADING\MT5_Autotester\MT5_Autotester\logs\Strategy 2.9.15(1)_compile.log"
+[2026-05-23 17:42:53] Todas las compilaciones terminaron correctamente.
+[2026-05-23 17:42:53] Log guardado en: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\logs\compile_20260523_174251.log

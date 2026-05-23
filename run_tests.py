@@ -58,12 +58,30 @@ def parse_args() -> argparse.Namespace:
         description="Ejecuta backtests de MT5 en serie para los EA listados en experts_list.txt."
     )
     parser.add_argument("--mt5-path", help="Ruta completa a terminal64.exe.")
+    parser.add_argument(
+        "--data-dir",
+        help="Carpeta de datos del terminal MT5, por ejemplo ...\\MetaQuotes\\Terminal\\HASH.",
+    )
     parser.add_argument("--template", default=str(TEMPLATE_FILE), help="Archivo .ini general.")
+    parser.add_argument(
+        "--symbol-suffix",
+        default="",
+        help="Sufijo a agregar al Symbol del template, por ejemplo .a. Vacio no modifica el simbolo.",
+    )
     parser.add_argument(
         "--experts-dir",
         help="Carpeta donde buscar .ex5. Si se usa, no lee experts_list.txt.",
     )
     parser.add_argument("--expert", help="Nombre o ruta de un Expert Advisor concreto .ex5/.mq5.")
+    parser.add_argument(
+        "--set-dir",
+        help="Carpeta con archivos .set. Si se usa junto a --expert, ejecuta ese EA una vez por cada .set.",
+    )
+    parser.add_argument(
+        "--set-file",
+        action="append",
+        help="Archivo .set concreto. Puede repetirse; requiere --expert.",
+    )
     parser.add_argument("--delay", type=int, default=5, help="Pausa en segundos entre tests.")
     parser.add_argument("--recursive", action="store_true", help="Buscar .ex5 tambien en subcarpetas.")
     parser.add_argument(
@@ -217,6 +235,17 @@ def portable_terminal_data_dir(mt5_path: Path) -> Path | None:
     return None
 
 
+def terminal_data_dir_from_cli(cli_value: str | None) -> Path | None:
+    if not cli_value:
+        return None
+    data_dir = Path(cli_value).expanduser()
+    if not data_dir.exists():
+        raise FileNotFoundError(f"No existe la carpeta de datos MT5: {data_dir}")
+    if not data_dir.is_dir():
+        raise NotADirectoryError(f"No es una carpeta de datos MT5: {data_dir}")
+    return data_dir
+
+
 def load_experts() -> list[str]:
     if not EXPERTS_FILE.exists():
         raise FileNotFoundError(f"No existe {EXPERTS_FILE}")
@@ -317,6 +346,46 @@ def safe_name(expert_path: str) -> str:
     return "".join(char if char.isalnum() or char in "._-" else "_" for char in name)
 
 
+def load_set_files(set_dir: Path | None, set_files: list[str] | None, recursive: bool = False) -> list[Path]:
+    files: list[Path] = []
+    if set_dir:
+        if not set_dir.exists():
+            raise FileNotFoundError(f"No existe la carpeta de set files: {set_dir}")
+        if not set_dir.is_dir():
+            raise NotADirectoryError(f"No es una carpeta: {set_dir}")
+        iterator = set_dir.rglob("*.set") if recursive else set_dir.glob("*.set")
+        files.extend(sorted(path for path in iterator if path.is_file()))
+
+    for value in set_files or []:
+        path = Path(value).expanduser()
+        if not path.is_absolute() and set_dir:
+            path = set_dir / path
+        if path.suffix.lower() != ".set":
+            raise ValueError(f"El set file debe terminar en .set: {path}")
+        if not path.exists():
+            raise FileNotFoundError(f"No existe el set file: {path}")
+        files.append(path)
+
+    return sorted(set(files))
+
+
+def copy_set_file_to_tester_profiles(set_file: Path, terminal_data_dirs: list[Path], logger: RunLogger) -> None:
+    copied_to: list[Path] = []
+    for data_dir in terminal_data_dirs:
+        for target_dir in (data_dir / "MQL5" / "Profiles" / "Tester", data_dir / "tester"):
+            try:
+                target_dir.mkdir(parents=True, exist_ok=True)
+                destination = target_dir / set_file.name
+                shutil.copy2(set_file, destination)
+                copied_to.append(destination)
+            except OSError as exc:
+                logger.write(f"AVISO: no pude copiar {set_file.name} a {target_dir}: {exc}")
+    if copied_to:
+        logger.write(f"Set file preparado: {set_file.name}")
+        for destination in copied_to:
+            logger.write(f"  {destination}")
+
+
 def normalize_expert_for_tester(expert_path: str) -> str:
     expert = expert_path.strip().replace("/", "\\")
     prefix = "Experts\\"
@@ -341,20 +410,37 @@ def load_template(template_path: Path) -> configparser.ConfigParser:
     return parser
 
 
+def apply_symbol_suffix(symbol: str, suffix: str) -> str:
+    symbol = symbol.strip()
+    suffix = suffix.strip()
+    if not symbol or not suffix or symbol.endswith(suffix):
+        return symbol
+    return f"{symbol}{suffix}"
+
+
 def create_ini(
     expert_path: str,
     index: int,
     template: configparser.ConfigParser,
+    set_file: Path | None = None,
+    symbol_suffix: str = "",
 ) -> tuple[Path, Path]:
     ea_name = safe_name(expert_path)
-    report_name = f"{index:03d}_{ea_name}"
+    if set_file:
+        report_name = f"{index:03d}_{ea_name}_{safe_name(set_file.stem)}"
+    else:
+        report_name = f"{index:03d}_{ea_name}"
     report_path = REPORT_DIR / report_name
-    ini_path = CONFIG_DIR / f"{index:03d}_{ea_name}.ini"
+    ini_path = CONFIG_DIR / f"{report_name}.ini"
 
     config = configparser.ConfigParser(interpolation=None)
     config.optionxform = str
     config.read_dict({section: dict(template[section]) for section in template.sections()})
     config["Tester"]["Expert"] = normalize_expert_for_tester(expert_path)
+    if "Symbol" in config["Tester"]:
+        config["Tester"]["Symbol"] = apply_symbol_suffix(config["Tester"]["Symbol"], symbol_suffix)
+    if set_file:
+        config["Tester"]["ExpertParameters"] = set_file.name
     config["Tester"]["Report"] = report_name
 
     with ini_path.open("w", encoding="utf-8", newline="\n") as file:
@@ -474,7 +560,12 @@ def main() -> int:
     template_path = Path(args.template).expanduser()
     mt5_path = find_mt5_path(args.mt5_path)
     portable = should_use_portable(mt5_path, args.portable)
-    data_dir = portable_terminal_data_dir(mt5_path) if portable else terminal_data_dir_from_origin(mt5_path)
+    try:
+        explicit_data_dir = terminal_data_dir_from_cli(args.data_dir)
+    except (FileNotFoundError, NotADirectoryError) as exc:
+        print(f"ERROR: {exc}")
+        return 1
+    data_dir = explicit_data_dir or (portable_terminal_data_dir(mt5_path) if portable else terminal_data_dir_from_origin(mt5_path))
     settings = TesterSettings(
         mt5_path=mt5_path,
         delay_seconds=args.delay,
@@ -485,6 +576,16 @@ def main() -> int:
     ensure_directories()
     logger = create_logger()
     experts_dir = Path(args.experts_dir).expanduser() if args.experts_dir else load_experts_root()
+    set_dir = Path(args.set_dir).expanduser() if args.set_dir else None
+    set_files = load_set_files(set_dir, args.set_file, recursive=args.recursive)
+    if (set_dir or args.set_file) and not set_files:
+        logger.write("ERROR: no se encontraron set files para testear.")
+        logger.write(f"  Origen consultado: {set_dir if set_dir else 'argumentos --set-file'}")
+        logger.write(f"  Modo recursivo: {'si' if args.recursive else 'no'}")
+        return 1
+    if set_files and not args.expert:
+        logger.write("ERROR: para testear multiples set files debes indicar un EA con --expert.")
+        return 1
     if args.expert:
         experts = [expert_from_cli_value(args.expert, experts_dir)]
     else:
@@ -553,6 +654,9 @@ def main() -> int:
     logger.write(f"INI general: {template_path}")
     logger.write(f"Origen EAs: {experts_dir if experts_dir else EXPERTS_FILE}")
     logger.write(f"Expert Advisors: {len(experts)}")
+    if set_files:
+        logger.write(f"Set files: {len(set_files)}")
+        logger.write(f"Origen sets: {set_dir if set_dir else 'argumentos --set-file'}")
     if terminal_data_dirs:
         logger.write("Carpetas de datos MT5 detectadas:")
         for directory in terminal_data_dirs:
@@ -573,8 +677,16 @@ def main() -> int:
         return 1
 
     failures = 0
-    for index, expert in enumerate(experts, start=1):
-        ini_path, report_path = create_ini(expert, index, template)
+    jobs: list[tuple[str, Path | None]] = (
+        [(experts[0], set_file) for set_file in set_files]
+        if set_files
+        else [(expert, None) for expert in experts]
+    )
+    logger.write(f"Backtests en cola: {len(jobs)}")
+    for index, (expert, set_file) in enumerate(jobs, start=1):
+        if set_file and not args.dry_run:
+            copy_set_file_to_tester_profiles(set_file, terminal_data_dirs, logger)
+        ini_path, report_path = create_ini(expert, index, template, set_file, args.symbol_suffix)
         exit_code = run_test(ini_path, report_path, settings, args.dry_run, logger, terminal_data_dirs)
         if exit_code != 0:
             failures += 1

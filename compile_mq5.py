@@ -232,7 +232,11 @@ def main() -> int:
         )
         return 1
 
-    sources = find_sources(source_dir, args.recursive, args.source_file)
+    try:
+        sources = find_sources(source_dir, args.recursive, args.source_file)
+    except (FileNotFoundError, NotADirectoryError) as exc:
+        logger.write(f"ERROR: {exc}")
+        return 1
     logger.write(f"Archivos .mq5 encontrados: {len(sources)}")
 
     if not sources:
