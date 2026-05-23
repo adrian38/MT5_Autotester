@@ -1,55 +1,224 @@
-[2026-05-23 17:42:53] Log: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\logs\run_20260523_174253.log
-[2026-05-23 17:42:53] Ultimo log: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\logs\last_run.log
-[2026-05-23 17:42:53] Modo: REAL
-[2026-05-23 17:42:53] Proyecto: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester
-[2026-05-23 17:42:53] MT5: C:\Program Files\Axi MetaTrader 5 Terminal\terminal64.exe
-[2026-05-23 17:42:53] Portable: no
-[2026-05-23 17:42:53] Carpeta de datos MT5 seleccionada: C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442
-[2026-05-23 17:42:53] INI general: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\tester_template.ini
-[2026-05-23 17:42:53] Origen EAs: C:\Users\Adrian\Adrian\TRADING\sqx_indicadores\2BA1EC2B1F7155D72C3AAB96B4870673\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts\Advisors
-[2026-05-23 17:42:53] Expert Advisors: 1
-[2026-05-23 17:42:53] Carpetas de datos MT5 detectadas:
-[2026-05-23 17:42:53]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442
-[2026-05-23 17:42:53] Backtests en cola: 1
+[2026-05-23 18:50:31] Log: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\logs\run_20260523_185030.log
+[2026-05-23 18:50:31] Ultimo log: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\logs\last_run.log
+[2026-05-23 18:50:31] Modo: REAL
+[2026-05-23 18:50:31] Proyecto: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester
+[2026-05-23 18:50:31] MT5: C:\Program Files\Axi MetaTrader 5 Terminal\terminal64.exe
+[2026-05-23 18:50:31] Portable: no
+[2026-05-23 18:50:31] Carpeta de datos MT5 seleccionada: C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442
+[2026-05-23 18:50:31] INI general: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\tester_template.ini
+[2026-05-23 18:50:31] Origen EAs: C:\Users\13199\AppData\Roaming\MetaQuotes\Terminal\5FFA568149E88FCD5B44D926DCFEAA79\MQL5\Experts\old
+[2026-05-23 18:50:31] Expert Advisors: 1
+[2026-05-23 18:50:31] Set files: 5
+[2026-05-23 18:50:31] Origen sets: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\sets
+[2026-05-23 18:50:31] Carpetas de datos MT5 detectadas:
+[2026-05-23 18:50:31]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442
+[2026-05-23 18:50:31] Backtests en cola: 5
+[2026-05-23 18:50:31] Set file preparado: DaytradePro_CHFJPY.set
+[2026-05-23 18:50:31]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\MQL5\Profiles\Tester\DaytradePro_CHFJPY.set
+[2026-05-23 18:50:31]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\tester\DaytradePro_CHFJPY.set
 
-[2026-05-23 17:42:53] Config: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\configs\001_Portfolio_gbpjpy.ini
-[2026-05-23 17:42:53] Reporte esperado: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\001_Portfolio_gbpjpy.*
-[2026-05-23 17:42:53] Comando: "C:\Program Files\Axi MetaTrader 5 Terminal\terminal64.exe" /config:C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\configs\001_Portfolio_gbpjpy.ini
-[2026-05-23 17:42:53] Contenido del .ini generado:
-[2026-05-23 17:42:53]   [Tester]
-[2026-05-23 17:42:53]   Expert=Advisors\Portfolio_gbpjpy
-[2026-05-23 17:42:53]   Symbol=XAUUSD.sa
-[2026-05-23 17:42:53]   Period=H1
-[2026-05-23 17:42:53]   Model=1
-[2026-05-23 17:42:53]   FromDate=2025.01.01
-[2026-05-23 17:42:53]   ToDate=2025.12.31
-[2026-05-23 17:42:53]   Deposit=1000
-[2026-05-23 17:42:53]   Currency=EUR
-[2026-05-23 17:42:53]   Leverage=1:500
-[2026-05-23 17:42:53]   Optimization=0
-[2026-05-23 17:42:53]   Visual=0
-[2026-05-23 17:42:53]   ReplaceReport=1
-[2026-05-23 17:42:53]   ShutdownTerminal=1
-[2026-05-23 17:42:53]   Report=001_Portfolio_gbpjpy
-[2026-05-23 17:42:53]   
-[2026-05-23 17:43:03] MT5 termino con codigo: 0
-[2026-05-23 17:43:03] Duracion: 9.3 segundos
-[2026-05-23 17:43:06] Reportes encontrados:
-[2026-05-23 17:43:06]   C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\001_Portfolio_gbpjpy-holding.png (10910 bytes)
-[2026-05-23 17:43:06]   C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\001_Portfolio_gbpjpy-hst.png (33800 bytes)
-[2026-05-23 17:43:06]   C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\001_Portfolio_gbpjpy-mfemae.png (22359 bytes)
-[2026-05-23 17:43:06]   C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\001_Portfolio_gbpjpy.htm (261122 bytes)
-[2026-05-23 17:43:06]   C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\001_Portfolio_gbpjpy.png (8657 bytes)
-[2026-05-23 17:43:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\001_Portfolio_gbpjpy-holding.png (10910 bytes)
-[2026-05-23 17:43:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\001_Portfolio_gbpjpy-hst.png (33803 bytes)
-[2026-05-23 17:43:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\001_Portfolio_gbpjpy-mfemae.png (22359 bytes)
-[2026-05-23 17:43:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\001_Portfolio_gbpjpy.htm (261122 bytes)
-[2026-05-23 17:43:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\001_Portfolio_gbpjpy.png (8657 bytes)
-[2026-05-23 17:43:06]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\001_Portfolio_gbpjpy-holding.png
-[2026-05-23 17:43:06]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\001_Portfolio_gbpjpy-hst.png
-[2026-05-23 17:43:06]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\001_Portfolio_gbpjpy-mfemae.png
-[2026-05-23 17:43:06]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\001_Portfolio_gbpjpy.htm
-[2026-05-23 17:43:06]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\001_Portfolio_gbpjpy.png
+[2026-05-23 18:50:31] Config: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\configs\DaytradePro_CHFJPY.ini
+[2026-05-23 18:50:31] Reporte esperado: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_CHFJPY.*
+[2026-05-23 18:50:31] Comando: "C:\Program Files\Axi MetaTrader 5 Terminal\terminal64.exe" /config:C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\configs\DaytradePro_CHFJPY.ini
+[2026-05-23 18:50:31] Contenido del .ini generado:
+[2026-05-23 18:50:31]   [Tester]
+[2026-05-23 18:50:31]   Expert=Advisors\UBS\Ultimate Breakout System_4.3
+[2026-05-23 18:50:31]   Symbol=CHFJPY.sa
+[2026-05-23 18:50:31]   Period=D1
+[2026-05-23 18:50:31]   Model=1
+[2026-05-23 18:50:31]   FromDate=2025.01.01
+[2026-05-23 18:50:31]   ToDate=2025.12.31
+[2026-05-23 18:50:31]   Deposit=1000
+[2026-05-23 18:50:31]   Currency=EUR
+[2026-05-23 18:50:31]   Leverage=1:500
+[2026-05-23 18:50:31]   Optimization=0
+[2026-05-23 18:50:31]   Visual=0
+[2026-05-23 18:50:31]   ReplaceReport=1
+[2026-05-23 18:50:31]   ShutdownTerminal=1
+[2026-05-23 18:50:31]   Report=DaytradePro_CHFJPY
+[2026-05-23 18:50:31]   ExpertParameters=DaytradePro_CHFJPY.set
+[2026-05-23 18:50:31]   
+[2026-05-23 18:50:52] MT5 termino con codigo: 0
+[2026-05-23 18:50:52] Duracion: 21.7 segundos
+[2026-05-23 18:50:54] Reportes encontrados:
+[2026-05-23 18:50:54]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_CHFJPY-holding.png (10537 bytes)
+[2026-05-23 18:50:54]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_CHFJPY-hst.png (26225 bytes)
+[2026-05-23 18:50:54]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_CHFJPY-mfemae.png (21475 bytes)
+[2026-05-23 18:50:54]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_CHFJPY.htm (172818 bytes)
+[2026-05-23 18:50:54]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_CHFJPY.png (7039 bytes)
+[2026-05-23 18:50:54]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\tester\DaytradePro_CHFJPY.set (17970 bytes)
+[2026-05-23 18:50:54]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_CHFJPY-holding.png
+[2026-05-23 18:50:54]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_CHFJPY-hst.png
+[2026-05-23 18:50:54]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_CHFJPY-mfemae.png
+[2026-05-23 18:50:54]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_CHFJPY.htm
+[2026-05-23 18:50:54]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_CHFJPY.png
+[2026-05-23 18:50:54]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_CHFJPY.set
+[2026-05-23 18:50:54] Set file preparado: DaytradePro_EURUSD.set
+[2026-05-23 18:50:54]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\MQL5\Profiles\Tester\DaytradePro_EURUSD.set
+[2026-05-23 18:50:54]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\tester\DaytradePro_EURUSD.set
 
-[2026-05-23 17:43:06] Todos los backtests han terminado.
-[2026-05-23 17:43:06] Log guardado en: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\logs\run_20260523_174253.log
+[2026-05-23 18:50:54] Config: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\configs\DaytradePro_EURUSD.ini
+[2026-05-23 18:50:54] Reporte esperado: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_EURUSD.*
+[2026-05-23 18:50:54] Comando: "C:\Program Files\Axi MetaTrader 5 Terminal\terminal64.exe" /config:C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\configs\DaytradePro_EURUSD.ini
+[2026-05-23 18:50:54] Contenido del .ini generado:
+[2026-05-23 18:50:54]   [Tester]
+[2026-05-23 18:50:54]   Expert=Advisors\UBS\Ultimate Breakout System_4.3
+[2026-05-23 18:50:54]   Symbol=EURUSD.sa
+[2026-05-23 18:50:54]   Period=D1
+[2026-05-23 18:50:54]   Model=1
+[2026-05-23 18:50:54]   FromDate=2025.01.01
+[2026-05-23 18:50:54]   ToDate=2025.12.31
+[2026-05-23 18:50:54]   Deposit=1000
+[2026-05-23 18:50:54]   Currency=EUR
+[2026-05-23 18:50:54]   Leverage=1:500
+[2026-05-23 18:50:54]   Optimization=0
+[2026-05-23 18:50:54]   Visual=0
+[2026-05-23 18:50:54]   ReplaceReport=1
+[2026-05-23 18:50:54]   ShutdownTerminal=1
+[2026-05-23 18:50:54]   Report=DaytradePro_EURUSD
+[2026-05-23 18:50:54]   ExpertParameters=DaytradePro_EURUSD.set
+[2026-05-23 18:50:54]   
+[2026-05-23 18:51:04] MT5 termino con codigo: 0
+[2026-05-23 18:51:04] Duracion: 9.7 segundos
+[2026-05-23 18:51:06] Reportes encontrados:
+[2026-05-23 18:51:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_EURUSD-holding.png (11860 bytes)
+[2026-05-23 18:51:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_EURUSD-hst.png (26929 bytes)
+[2026-05-23 18:51:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_EURUSD-mfemae.png (20417 bytes)
+[2026-05-23 18:51:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_EURUSD.htm (239986 bytes)
+[2026-05-23 18:51:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_EURUSD.png (6849 bytes)
+[2026-05-23 18:51:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\tester\DaytradePro_EURUSD.set (17976 bytes)
+[2026-05-23 18:51:06]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_EURUSD-holding.png
+[2026-05-23 18:51:06]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_EURUSD-hst.png
+[2026-05-23 18:51:06]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_EURUSD-mfemae.png
+[2026-05-23 18:51:06]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_EURUSD.htm
+[2026-05-23 18:51:06]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_EURUSD.png
+[2026-05-23 18:51:06]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_EURUSD.set
+[2026-05-23 18:51:06] Set file preparado: DaytradePro_GBPUSD.set
+[2026-05-23 18:51:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\MQL5\Profiles\Tester\DaytradePro_GBPUSD.set
+[2026-05-23 18:51:06]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\tester\DaytradePro_GBPUSD.set
+
+[2026-05-23 18:51:06] Config: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\configs\DaytradePro_GBPUSD.ini
+[2026-05-23 18:51:06] Reporte esperado: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_GBPUSD.*
+[2026-05-23 18:51:06] Comando: "C:\Program Files\Axi MetaTrader 5 Terminal\terminal64.exe" /config:C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\configs\DaytradePro_GBPUSD.ini
+[2026-05-23 18:51:06] Contenido del .ini generado:
+[2026-05-23 18:51:06]   [Tester]
+[2026-05-23 18:51:06]   Expert=Advisors\UBS\Ultimate Breakout System_4.3
+[2026-05-23 18:51:06]   Symbol=GBPUSD.sa
+[2026-05-23 18:51:06]   Period=D1
+[2026-05-23 18:51:06]   Model=1
+[2026-05-23 18:51:06]   FromDate=2025.01.01
+[2026-05-23 18:51:06]   ToDate=2025.12.31
+[2026-05-23 18:51:06]   Deposit=1000
+[2026-05-23 18:51:06]   Currency=EUR
+[2026-05-23 18:51:06]   Leverage=1:500
+[2026-05-23 18:51:06]   Optimization=0
+[2026-05-23 18:51:06]   Visual=0
+[2026-05-23 18:51:06]   ReplaceReport=1
+[2026-05-23 18:51:06]   ShutdownTerminal=1
+[2026-05-23 18:51:06]   Report=DaytradePro_GBPUSD
+[2026-05-23 18:51:06]   ExpertParameters=DaytradePro_GBPUSD.set
+[2026-05-23 18:51:06]   
+[2026-05-23 18:51:25] MT5 termino con codigo: 0
+[2026-05-23 18:51:25] Duracion: 19.0 segundos
+[2026-05-23 18:51:27] Reportes encontrados:
+[2026-05-23 18:51:27]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_GBPUSD-holding.png (10491 bytes)
+[2026-05-23 18:51:27]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_GBPUSD-hst.png (25880 bytes)
+[2026-05-23 18:51:27]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_GBPUSD-mfemae.png (22499 bytes)
+[2026-05-23 18:51:27]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_GBPUSD.htm (204038 bytes)
+[2026-05-23 18:51:27]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_GBPUSD.png (7069 bytes)
+[2026-05-23 18:51:27]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\tester\DaytradePro_GBPUSD.set (17942 bytes)
+[2026-05-23 18:51:27]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_GBPUSD-holding.png
+[2026-05-23 18:51:27]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_GBPUSD-hst.png
+[2026-05-23 18:51:27]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_GBPUSD-mfemae.png
+[2026-05-23 18:51:27]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_GBPUSD.htm
+[2026-05-23 18:51:27]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_GBPUSD.png
+[2026-05-23 18:51:27]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_GBPUSD.set
+[2026-05-23 18:51:27] Set file preparado: DaytradePro_XAUUSD.set
+[2026-05-23 18:51:27]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\MQL5\Profiles\Tester\DaytradePro_XAUUSD.set
+[2026-05-23 18:51:27]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\tester\DaytradePro_XAUUSD.set
+
+[2026-05-23 18:51:27] Config: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\configs\DaytradePro_XAUUSD.ini
+[2026-05-23 18:51:27] Reporte esperado: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_XAUUSD.*
+[2026-05-23 18:51:27] Comando: "C:\Program Files\Axi MetaTrader 5 Terminal\terminal64.exe" /config:C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\configs\DaytradePro_XAUUSD.ini
+[2026-05-23 18:51:27] Contenido del .ini generado:
+[2026-05-23 18:51:27]   [Tester]
+[2026-05-23 18:51:27]   Expert=Advisors\UBS\Ultimate Breakout System_4.3
+[2026-05-23 18:51:27]   Symbol=XAUUSD.sa
+[2026-05-23 18:51:27]   Period=D1
+[2026-05-23 18:51:27]   Model=1
+[2026-05-23 18:51:27]   FromDate=2025.01.01
+[2026-05-23 18:51:27]   ToDate=2025.12.31
+[2026-05-23 18:51:27]   Deposit=1000
+[2026-05-23 18:51:27]   Currency=EUR
+[2026-05-23 18:51:27]   Leverage=1:500
+[2026-05-23 18:51:27]   Optimization=0
+[2026-05-23 18:51:27]   Visual=0
+[2026-05-23 18:51:27]   ReplaceReport=1
+[2026-05-23 18:51:27]   ShutdownTerminal=1
+[2026-05-23 18:51:27]   Report=DaytradePro_XAUUSD
+[2026-05-23 18:51:27]   ExpertParameters=DaytradePro_XAUUSD.set
+[2026-05-23 18:51:27]   
+[2026-05-23 18:51:37] MT5 termino con codigo: 0
+[2026-05-23 18:51:37] Duracion: 9.6 segundos
+[2026-05-23 18:51:39] Reportes encontrados:
+[2026-05-23 18:51:39]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_XAUUSD-holding.png (11228 bytes)
+[2026-05-23 18:51:39]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_XAUUSD-hst.png (27897 bytes)
+[2026-05-23 18:51:39]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_XAUUSD-mfemae.png (25084 bytes)
+[2026-05-23 18:51:39]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_XAUUSD.htm (188464 bytes)
+[2026-05-23 18:51:39]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\DaytradePro_XAUUSD.png (7600 bytes)
+[2026-05-23 18:51:39]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\tester\DaytradePro_XAUUSD.set (17898 bytes)
+[2026-05-23 18:51:39]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_XAUUSD-holding.png
+[2026-05-23 18:51:39]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_XAUUSD-hst.png
+[2026-05-23 18:51:39]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_XAUUSD-mfemae.png
+[2026-05-23 18:51:39]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_XAUUSD.htm
+[2026-05-23 18:51:39]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_XAUUSD.png
+[2026-05-23 18:51:39]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\DaytradePro_XAUUSD.set
+[2026-05-23 18:51:39] Set file preparado: XTIUSD_DAILY_a.set
+[2026-05-23 18:51:39]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\MQL5\Profiles\Tester\XTIUSD_DAILY_a.set
+[2026-05-23 18:51:39]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\tester\XTIUSD_DAILY_a.set
+
+[2026-05-23 18:51:39] Config: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\configs\XTIUSD_DAILY_a.ini
+[2026-05-23 18:51:39] Reporte esperado: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a.*
+[2026-05-23 18:51:39] Comando: "C:\Program Files\Axi MetaTrader 5 Terminal\terminal64.exe" /config:C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\configs\XTIUSD_DAILY_a.ini
+[2026-05-23 18:51:39] Contenido del .ini generado:
+[2026-05-23 18:51:39]   [Tester]
+[2026-05-23 18:51:39]   Expert=Advisors\UBS\Ultimate Breakout System_4.3
+[2026-05-23 18:51:39]   Symbol=USOIL.sa
+[2026-05-23 18:51:39]   Period=D1
+[2026-05-23 18:51:39]   Model=1
+[2026-05-23 18:51:39]   FromDate=2025.01.01
+[2026-05-23 18:51:39]   ToDate=2025.12.31
+[2026-05-23 18:51:39]   Deposit=1000
+[2026-05-23 18:51:39]   Currency=EUR
+[2026-05-23 18:51:39]   Leverage=1:500
+[2026-05-23 18:51:39]   Optimization=0
+[2026-05-23 18:51:39]   Visual=0
+[2026-05-23 18:51:39]   ReplaceReport=1
+[2026-05-23 18:51:39]   ShutdownTerminal=1
+[2026-05-23 18:51:39]   Report=XTIUSD_DAILY_a
+[2026-05-23 18:51:39]   ExpertParameters=XTIUSD_DAILY_a.set
+[2026-05-23 18:51:39]   
+[2026-05-23 18:51:49] MT5 termino con codigo: 0
+[2026-05-23 18:51:49] Duracion: 10.4 segundos
+[2026-05-23 18:51:51] Reportes encontrados:
+[2026-05-23 18:51:51]   C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a-holding.png (10011 bytes)
+[2026-05-23 18:51:51]   C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a-hst.png (21583 bytes)
+[2026-05-23 18:51:51]   C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a-mfemae.png (19889 bytes)
+[2026-05-23 18:51:51]   C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a.htm (227858 bytes)
+[2026-05-23 18:51:51]   C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a.png (7981 bytes)
+[2026-05-23 18:51:51]   C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a.set (15108 bytes)
+[2026-05-23 18:51:51]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\tester\XTIUSD_DAILY_a.set (15108 bytes)
+[2026-05-23 18:51:51]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\XTIUSD_DAILY_a-holding.png (10011 bytes)
+[2026-05-23 18:51:51]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\XTIUSD_DAILY_a-hst.png (21583 bytes)
+[2026-05-23 18:51:51]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\XTIUSD_DAILY_a-mfemae.png (19889 bytes)
+[2026-05-23 18:51:51]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\XTIUSD_DAILY_a.htm (227858 bytes)
+[2026-05-23 18:51:51]   C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\6FBEE76C719DC78AB2AE839B5A0C7442\XTIUSD_DAILY_a.png (7981 bytes)
+[2026-05-23 18:51:51]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a.set
+[2026-05-23 18:51:51]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a-holding.png
+[2026-05-23 18:51:51]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a-hst.png
+[2026-05-23 18:51:51]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a-mfemae.png
+[2026-05-23 18:51:51]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a.htm
+[2026-05-23 18:51:51]   Copiado a reports: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\reports\XTIUSD_DAILY_a.png
+
+[2026-05-23 18:51:51] Todos los backtests han terminado.
+[2026-05-23 18:51:51] Log guardado en: C:\Users\Adrian\Adrian\TRADING\MT5_Autotester\logs\run_20260523_185030.log

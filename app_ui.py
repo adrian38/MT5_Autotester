@@ -452,10 +452,14 @@ class MT5AutotesterUI(tk.Tk):
         self.experts_root = tk.StringVar(value=saved_paths.get("experts_root", str(load_experts_root() or "")))
         self.ubs_ex5_file = tk.StringVar(value=saved_paths.get("ubs_ex5_file", ""))
         self.set_files_root = tk.StringVar(value=saved_paths.get("set_files_root", ""))
+        self.ubs_set_file = tk.StringVar(value=saved_paths.get("ubs_set_file", ""))
         self.template_path = tk.StringVar(value=saved_paths.get("template_path", str(TEMPLATE_FILE)))
         self.recursive = tk.BooleanVar(value=saved_general.get("recursive", "0") in {"1", "true", "yes", "on"})
         self.delay = tk.IntVar(value=self._saved_int(saved_general.get("delay"), 5))
+        self.symbol_suffix_enabled = tk.BooleanVar(value=saved_general.get("symbol_suffix_enabled", "0") in {"1", "true", "yes", "on"})
         self.symbol_suffix = tk.StringVar(value=saved_general.get("symbol_suffix", ""))
+        self.symbol_map_enabled = tk.BooleanVar(value=saved_general.get("symbol_map_enabled", "0") in {"1", "true", "yes", "on"})
+        self.symbol_map = tk.StringVar(value=saved_general.get("symbol_map", ""))
         _tg_default = "1" if (env_value("TELEGRAM_BOT_TOKEN") and env_value("TELEGRAM_CHAT_ID")) else "0"
         self.telegram_enabled = tk.BooleanVar(value=saved_general.get("telegram_enabled", _tg_default) in {"1", "true", "yes", "on"})
 
@@ -831,12 +835,26 @@ class MT5AutotesterUI(tk.Tk):
 
         suffix_lbl = tk.Frame(config_card, bg=COLORS["panel"])
         suffix_lbl.grid(row=4, column=0, sticky="ew", padx=20, pady=(18, 6))
-        tk.Label(suffix_lbl, text="Sufijo simbolos", bg=COLORS["panel"], fg=COLORS["text"], font=("Segoe UI", 10, "bold")).grid(row=0, column=0, sticky="w")
-        tk.Label(suffix_lbl, text="Ejemplo: .a convierte XAUUSD en XAUUSD.a", bg=COLORS["panel"], fg=COLORS["muted"], font=("Segoe UI", 9)).grid(row=1, column=0, sticky="w")
+        suffix_lbl.columnconfigure(0, weight=1)
+        suffix_text = tk.Frame(suffix_lbl, bg=COLORS["panel"])
+        suffix_text.grid(row=0, column=0, sticky="w")
+        tk.Label(suffix_text, text="Sufijo simbolos", bg=COLORS["panel"], fg=COLORS["text"], font=("Segoe UI", 10, "bold")).grid(row=0, column=0, sticky="w")
+        tk.Label(suffix_text, text="Ejemplo: .a convierte XAUUSD en XAUUSD.a", bg=COLORS["panel"], fg=COLORS["muted"], font=("Segoe UI", 9)).grid(row=1, column=0, sticky="w")
+        ToggleSwitch(suffix_lbl, variable=self.symbol_suffix_enabled, bg=COLORS["panel"], width=34, height=18).grid(row=0, column=1, sticky="ne", pady=(4, 0))
         ttk.Entry(config_card, textvariable=self.symbol_suffix).grid(row=5, column=0, sticky="ew", padx=20)
 
+        map_lbl = tk.Frame(config_card, bg=COLORS["panel"])
+        map_lbl.grid(row=6, column=0, sticky="ew", padx=20, pady=(18, 6))
+        map_lbl.columnconfigure(0, weight=1)
+        map_text = tk.Frame(map_lbl, bg=COLORS["panel"])
+        map_text.grid(row=0, column=0, sticky="w")
+        tk.Label(map_text, text="Correspondencia simbolos", bg=COLORS["panel"], fg=COLORS["text"], font=("Segoe UI", 10, "bold")).grid(row=0, column=0, sticky="w")
+        tk.Label(map_text, text="Ejemplo: XTIUSD=USOIL, GER40=DAX", bg=COLORS["panel"], fg=COLORS["muted"], font=("Segoe UI", 9)).grid(row=1, column=0, sticky="w")
+        ToggleSwitch(map_lbl, variable=self.symbol_map_enabled, bg=COLORS["panel"], width=34, height=18).grid(row=0, column=1, sticky="ne", pady=(4, 0))
+        ttk.Entry(config_card, textvariable=self.symbol_map).grid(row=7, column=0, sticky="ew", padx=20)
+
         tg_row = tk.Frame(config_card, bg=COLORS["panel"])
-        tg_row.grid(row=6, column=0, sticky="ew", padx=20, pady=(18, 0))
+        tg_row.grid(row=8, column=0, sticky="ew", padx=20, pady=(18, 0))
         tg_row.columnconfigure(0, weight=1)
         tg_text = tk.Frame(tg_row, bg=COLORS["panel"])
         tg_text.grid(row=0, column=0, sticky="w")
@@ -853,7 +871,7 @@ class MT5AutotesterUI(tk.Tk):
             parent_bg=COLORS["panel"],
             command=self._save_config_clicked,
         )
-        save_cfg.grid(row=7, column=0, sticky="ew", padx=20, pady=(20, 10))
+        save_cfg.grid(row=9, column=0, sticky="ew", padx=20, pady=(20, 10))
 
         del_btn = RoundedButton(
             config_card, text="🗑  Eliminar datos historicos",
@@ -865,7 +883,7 @@ class MT5AutotesterUI(tk.Tk):
             parent_bg=COLORS["panel"],
             command=self._delete_historical_data,
         )
-        del_btn.grid(row=8, column=0, sticky="ew", padx=20, pady=(0, 22))
+        del_btn.grid(row=10, column=0, sticky="ew", padx=20, pady=(0, 22))
 
 
     def _build_settings(self, parent: ttk.Frame) -> None:
@@ -918,7 +936,8 @@ class MT5AutotesterUI(tk.Tk):
         self._path_row(paths, "Carpeta .ex5", self.experts_root, 6, self._browse_dir)
         self._path_row(paths, "Archivo .ex5 UBS", self.ubs_ex5_file, 7, self._browse_ex5_file)
         self._path_row(paths, "Carpeta .set", self.set_files_root, 8, self._browse_dir)
-        self._path_row(paths, "Template tester", self.template_path, 9, self._browse_template_file)
+        self._path_row(paths, "Archivo .set UBS", self.ubs_set_file, 9, self._browse_set_file)
+        self._path_row(paths, "Template tester", self.template_path, 10, self._browse_template_file)
         RoundedButton(
             paths, text="Guardar rutas",
             bg=COLORS["accent"], hover_bg=COLORS["accent_hover"],
@@ -926,7 +945,7 @@ class MT5AutotesterUI(tk.Tk):
             radius=12, padx=18, pady=14,
             parent_bg=COLORS["panel"],
             command=self._save_paths_clicked,
-        ).grid(row=10, column=0, columnspan=3, sticky="ew", padx=20, pady=(16, 22))
+        ).grid(row=11, column=0, columnspan=3, sticky="ew", padx=20, pady=(16, 22))
 
         tester = self._card(content, "Tester")
         tester.grid(row=1, column=0, sticky="ew")
@@ -1173,6 +1192,20 @@ class MT5AutotesterUI(tk.Tk):
                     pass
             variable.set(str(selected))
 
+    def _browse_set_file(self, variable: tk.StringVar) -> None:
+        current = Path(variable.get()).expanduser() if variable.get().strip() else None
+        initial_dir = (
+            str(current.parent)
+            if current and current.parent.exists()
+            else (self.set_files_root.get().strip() or str(BASE_DIR))
+        )
+        path = filedialog.askopenfilename(
+            initialdir=initial_dir,
+            filetypes=(("Set files", "*.set"), ("Todos", "*.*")),
+        )
+        if path:
+            variable.set(path)
+
     def _load_template(self) -> None:
         template_text = self.template_path.get().strip()
         if not template_text:
@@ -1298,12 +1331,16 @@ class MT5AutotesterUI(tk.Tk):
             "experts_root": self.experts_root.get().strip(),
             "ubs_ex5_file": self.ubs_ex5_file.get().strip(),
             "set_files_root": self.set_files_root.get().strip(),
+            "ubs_set_file": self.ubs_set_file.get().strip(),
             "template_path": self.template_path.get().strip(),
         }
         parser["General"] = {
             "recursive": "1" if self.recursive.get() else "0",
             "delay": str(self.delay.get()),
+            "symbol_suffix_enabled": "1" if self.symbol_suffix_enabled.get() else "0",
             "symbol_suffix": self.symbol_suffix.get().strip(),
+            "symbol_map_enabled": "1" if self.symbol_map_enabled.get() else "0",
+            "symbol_map": self.symbol_map.get().strip(),
             "telegram_enabled": "1" if self.telegram_enabled.get() else "0",
         }
         with UI_SETTINGS_FILE.open("w", encoding="utf-8", newline="\n") as file:
@@ -1503,8 +1540,10 @@ class MT5AutotesterUI(tk.Tk):
 
     def _backtest_args(self) -> list[str]:
         args = ["--template", self.template_path.get(), "--delay", str(self.delay.get())]
-        if self.symbol_suffix.get().strip():
+        if self.symbol_suffix_enabled.get() and self.symbol_suffix.get().strip():
             args.extend(["--symbol-suffix", self.symbol_suffix.get().strip()])
+        if self.symbol_map_enabled.get() and self.symbol_map.get().strip():
+            args.extend(["--symbol-map", self.symbol_map.get().strip()])
         if not self.recursive.get():
             source_dir, source_file = self._compile_source_selection()
             args.extend(["--experts-dir", self._experts_dir_for_single_file(source_dir)])
@@ -1535,26 +1574,32 @@ class MT5AutotesterUI(tk.Tk):
         return str(source_path)
 
     def _ubs_tester_args(self) -> list[str]:
-        set_dir = self.set_files_root.get().strip()
-        if not set_dir:
-            raise ValueError("Indica la carpeta .set antes de ejecutar Tester UBS.")
         expert = self._required_ubs_ex5_file()
         args = [
             "--template", self.template_path.get(),
             "--delay", str(self.delay.get()),
-            "--set-dir", set_dir,
             "--expert", expert,
+            "--infer-tester-from-set",
         ]
-        if self.symbol_suffix.get().strip():
+        if self.recursive.get():
+            set_dir = self.set_files_root.get().strip()
+            if not set_dir:
+                raise ValueError("Indica la carpeta .set antes de ejecutar Tester UBS en modo recursivo.")
+            args.extend(["--set-dir", set_dir])
+            args.append("--recursive")
+        else:
+            set_file = self._required_ubs_set_file()
+            args.extend(["--set-file", set_file])
+        if self.symbol_suffix_enabled.get() and self.symbol_suffix.get().strip():
             args.extend(["--symbol-suffix", self.symbol_suffix.get().strip()])
+        if self.symbol_map_enabled.get() and self.symbol_map.get().strip():
+            args.extend(["--symbol-map", self.symbol_map.get().strip()])
         if self.experts_root.get().strip():
             args.extend(["--experts-dir", self.experts_root.get()])
         if self.mt5_path.get().strip():
             args.extend(["--mt5-path", self.mt5_path.get()])
         if self.mt5_data_root.get().strip():
             args.extend(["--data-dir", self.mt5_data_root.get()])
-        if self.recursive.get():
-            args.append("--recursive")
         return args
 
     def _run_ubs_tester(self) -> None:
@@ -1573,6 +1618,14 @@ class MT5AutotesterUI(tk.Tk):
             raise ValueError("Archivo .ex5 UBS debe ser un archivo .ex5.")
         return ex5_file
 
+    def _required_ubs_set_file(self) -> str:
+        set_file = self.ubs_set_file.get().strip()
+        if not set_file:
+            raise ValueError("Archivo .set UBS es obligatorio cuando Recursivo esta apagado.")
+        if Path(set_file).suffix.lower() != ".set":
+            raise ValueError("Archivo .set UBS debe ser un archivo .set.")
+        return set_file
+
     def _full_flow_args(self) -> list[str]:
         source_dir, source_file = self._compile_source_selection()
         args = ["--source-dir", source_dir]
@@ -1586,8 +1639,10 @@ class MT5AutotesterUI(tk.Tk):
             args.extend(["--data-dir", self.mt5_data_root.get()])
         if self.template_path.get().strip():
             args.extend(["--template", self.template_path.get()])
-        if self.symbol_suffix.get().strip():
+        if self.symbol_suffix_enabled.get() and self.symbol_suffix.get().strip():
             args.extend(["--symbol-suffix", self.symbol_suffix.get().strip()])
+        if self.symbol_map_enabled.get() and self.symbol_map.get().strip():
+            args.extend(["--symbol-map", self.symbol_map.get().strip()])
         args.extend(["--delay", str(self.delay.get())])
         if self.recursive.get():
             args.append("--recursive")

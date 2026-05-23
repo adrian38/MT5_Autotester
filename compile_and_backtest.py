@@ -20,6 +20,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--source-file", help="Nombre o ruta de un .mq5 concreto dentro de --source-dir.")
     parser.add_argument("--template", help="Archivo .ini general para backtest.")
     parser.add_argument("--symbol-suffix", default="", help="Sufijo a agregar al simbolo del template.")
+    parser.add_argument("--symbol-map", default="", help="Correspondencias de simbolos, por ejemplo XTIUSD=USOIL.")
     parser.add_argument("--delay", type=int, default=5, help="Pausa en segundos entre tests.")
     parser.add_argument("--recursive", action="store_true", help="Compilar .mq5 en subcarpetas.")
     parser.add_argument("--skip-running-check", action="store_true", help="No comprobar si MT5 ya esta abierto.")
@@ -125,6 +126,8 @@ def main() -> int:
         backtest_command.extend(["--template", args.template])
     if args.symbol_suffix:
         backtest_command.extend(["--symbol-suffix", args.symbol_suffix])
+    if args.symbol_map:
+        backtest_command.extend(["--symbol-map", args.symbol_map])
     if args.skip_running_check:
         backtest_command.append("--skip-running-check")
     if args.recursive:

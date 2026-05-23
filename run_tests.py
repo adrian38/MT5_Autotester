@@ -1,5 +1,6 @@
 import argparse
 import configparser
+import re
 import shutil
 import subprocess
 import sys
@@ -69,6 +70,11 @@ def parse_args() -> argparse.Namespace:
         help="Sufijo a agregar al Symbol del template, por ejemplo .a. Vacio no modifica el simbolo.",
     )
     parser.add_argument(
+        "--symbol-map",
+        default="",
+        help="Correspondencias de simbolos del broker, por ejemplo XTIUSD=USOIL,GER40=DAX.",
+    )
+    parser.add_argument(
         "--experts-dir",
         help="Carpeta donde buscar .ex5. Si se usa, no lee experts_list.txt.",
     )
@@ -81,6 +87,11 @@ def parse_args() -> argparse.Namespace:
         "--set-file",
         action="append",
         help="Archivo .set concreto. Puede repetirse; requiere --expert.",
+    )
+    parser.add_argument(
+        "--infer-tester-from-set",
+        action="store_true",
+        help="Rellena Symbol y Period del tester desde cada .set cuando sea posible.",
     )
     parser.add_argument("--delay", type=int, default=5, help="Pausa en segundos entre tests.")
     parser.add_argument("--recursive", action="store_true", help="Buscar .ex5 tambien en subcarpetas.")
@@ -418,16 +429,201 @@ def apply_symbol_suffix(symbol: str, suffix: str) -> str:
     return f"{symbol}{suffix}"
 
 
+def parse_symbol_map(value: str) -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    for item in re.split(r"[\n,;]+", value):
+        item = item.strip()
+        if not item:
+            continue
+        if "=" not in item:
+            raise ValueError(f"Correspondencia de simbolo invalida: {item}. Usa formato ORIGEN=DESTINO.")
+        source, target = item.split("=", 1)
+        source = normalize_set_symbol(source)
+        target = target.strip()
+        if not source or not target.strip():
+            raise ValueError(f"Correspondencia de simbolo invalida: {item}. Usa formato ORIGEN=DESTINO.")
+        mapping[source] = normalize_set_symbol(target)
+    return mapping
+
+
+def apply_symbol_map(symbol: str, symbol_map: dict[str, str]) -> str:
+    base_symbol = normalize_set_symbol(symbol)
+    return symbol_map.get(base_symbol, symbol.strip())
+
+
+FOREX_SYMBOLS = {
+    a + b
+    for a in ("AUD", "CAD", "CHF", "EUR", "GBP", "JPY", "NZD", "USD")
+    for b in ("AUD", "CAD", "CHF", "EUR", "GBP", "JPY", "NZD", "USD")
+    if a != b
+}
+
+SYMBOL_ALIASES = (
+    ("XAUUSD", re.compile(r"XAUUSD|GOLD|GOLDTRADE|GOLDREAPER|GOLDBOT|PHANTOM", re.IGNORECASE)),
+    ("XTIUSD", re.compile(r"XTIUSD", re.IGNORECASE)),
+    ("BTCUSD", re.compile(r"BTCUSD|BTC|BITCOIN", re.IGNORECASE)),
+    ("US100", re.compile(r"US100|USTEC|NAS100|NASDAQ|NAS_", re.IGNORECASE)),
+    ("US30", re.compile(r"US30|DOW", re.IGNORECASE)),
+    ("US500", re.compile(r"US500|SP500|SPX", re.IGNORECASE)),
+    ("DAX", re.compile(r"(?:^|[^A-Z0-9])DAX(?:[^A-Z0-9]|$)|GER40|GER30", re.IGNORECASE)),
+    ("CRUDEOIL", re.compile(r"CRUDEOIL|CRUDE|USOIL|WTI|OIL", re.IGNORECASE)),
+)
+
+TIMEFRAME_PATTERNS = (
+    ("M1", re.compile(r"(?:^|[^A-Z0-9])M1(?:[^A-Z0-9]|$)", re.IGNORECASE)),
+    ("M5", re.compile(r"(?:^|[^A-Z0-9])M5(?:[^A-Z0-9]|$)", re.IGNORECASE)),
+    ("M15", re.compile(r"(?:^|[^A-Z0-9])M15(?:[^A-Z0-9]|$)", re.IGNORECASE)),
+    ("M30", re.compile(r"(?:^|[^A-Z0-9])M30(?:[^A-Z0-9]|$)", re.IGNORECASE)),
+    ("H1", re.compile(r"(?:^|[^A-Z0-9])H1(?:[^A-Z0-9]|$)|SCALPH1", re.IGNORECASE)),
+    ("H4", re.compile(r"(?:^|[^A-Z0-9])H4(?:[^A-Z0-9]|$)", re.IGNORECASE)),
+    ("D1", re.compile(r"(?:^|[^A-Z0-9])D1(?:[^A-Z0-9]|$)|\(D\)|\(DAILY\)|DAILY|DAYTRADE|LONGTERM", re.IGNORECASE)),
+    ("W1", re.compile(r"(?:^|[^A-Z0-9])W1(?:[^A-Z0-9]|$)|WEEKLY", re.IGNORECASE)),
+)
+
+TIMEFRAME_ENUM = {
+    "1": "M1",
+    "5": "M5",
+    "15": "M15",
+    "30": "M30",
+    "16385": "H1",
+    "16388": "H4",
+    "16408": "D1",
+    "32769": "W1",
+}
+
+
+def read_set_text(path: Path) -> str:
+    raw = path.read_bytes()
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16", errors="replace")
+    for encoding in ("utf-8-sig", "cp1252"):
+        try:
+            return raw.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace")
+
+
+def load_set_params(path: Path) -> dict[str, str]:
+    params: dict[str, str] = {}
+    for line in read_set_text(path).splitlines():
+        line = line.strip().lstrip("\ufeff")
+        if not line or line.startswith(";") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        params[key.strip()] = value.split("||", 1)[0].strip()
+    return params
+
+
+def normalize_set_symbol(symbol: str) -> str:
+    return re.sub(r"\.[A-Za-z0-9]+$", "", symbol.strip()).upper()
+
+
+def infer_symbol_from_set(set_file: Path, params: dict[str, str]) -> str:
+    force_symbol = params.get("ForceSymbol", "").strip()
+    if force_symbol:
+        return normalize_set_symbol(force_symbol)
+
+    haystack = str(set_file).upper().replace("+", "_")
+    for token in re.split(r"[^A-Z0-9]+", haystack):
+        if token in FOREX_SYMBOLS:
+            return token
+        match = re.search(r"(?:AUD|CAD|CHF|EUR|GBP|JPY|NZD|USD){2}", token)
+        if match and match.group(0) in FOREX_SYMBOLS:
+            return match.group(0)
+
+    for symbol, pattern in SYMBOL_ALIASES:
+        if pattern.search(str(set_file)):
+            return symbol
+    return ""
+
+
+def infer_period_from_set(set_file: Path, params: dict[str, str]) -> str:
+    text = str(set_file)
+    for period, pattern in TIMEFRAME_PATTERNS:
+        if pattern.search(text):
+            return period
+
+    comment = params.get("EA_Comment", "")
+    for period, pattern in TIMEFRAME_PATTERNS:
+        if comment and pattern.search(comment):
+            return period
+
+    # Low-confidence fallback, used only when names/comments give no clue.
+    for key in ("ST1_Timeframe", "Entry_Timing", "ATR_Timeframe", "VolTimeframe"):
+        value = params.get(key, "")
+        period = TIMEFRAME_ENUM.get(value)
+        if period:
+            return period
+    return ""
+
+
+def infer_tester_fields_from_set(set_file: Path | None) -> dict[str, str]:
+    if not set_file:
+        return {}
+    params = load_set_params(set_file)
+    inferred: dict[str, str] = {}
+    symbol = infer_symbol_from_set(set_file, params)
+    period = infer_period_from_set(set_file, params)
+    if symbol:
+        inferred["Symbol"] = symbol
+    if period:
+        inferred["Period"] = period
+    return inferred
+
+
+def delete_test_artifacts(ini_path: Path, report_path: Path, logger: RunLogger) -> None:
+    candidates = [ini_path]
+    candidates.extend(REPORT_DIR.glob(f"{report_path.name}*"))
+    for path in sorted(set(candidates)):
+        try:
+            if path.exists() and path.is_file():
+                path.unlink()
+                logger.write(f"  Borrado por validacion: {path}")
+        except OSError as exc:
+            logger.write(f"  Aviso: no pude borrar {path}: {exc}")
+
+
+def validate_set_symbol(
+    config: configparser.ConfigParser,
+    set_file: Path | None,
+    inferred_fields: dict[str, str],
+    symbol_map: dict[str, str],
+    symbol_suffix: str,
+) -> None:
+    if not set_file:
+        return
+
+    inferred_symbol = inferred_fields.get("Symbol", "").strip()
+    if not inferred_symbol:
+        raise ValueError(
+            f"No pude inferir el Symbol desde el set {set_file.name}. "
+            "No se ejecuta el backtest para evitar usar el simbolo del template."
+        )
+
+    expected_symbol = apply_symbol_suffix(apply_symbol_map(inferred_symbol, symbol_map), symbol_suffix)
+    actual_symbol = config["Tester"].get("Symbol", "").strip()
+    if actual_symbol.upper() != expected_symbol.upper():
+        raise ValueError(
+            f"Symbol no coincide para {set_file.name}: esperado {expected_symbol}, "
+            f"pero el tester.ini quedo con {actual_symbol or '(vacio)'}."
+        )
+
+
 def create_ini(
     expert_path: str,
     index: int,
     template: configparser.ConfigParser,
     set_file: Path | None = None,
     symbol_suffix: str = "",
+    symbol_map: dict[str, str] | None = None,
+    infer_tester_from_set: bool = False,
+    logger: RunLogger | None = None,
 ) -> tuple[Path, Path]:
+    symbol_map = symbol_map or {}
     ea_name = safe_name(expert_path)
     if set_file:
-        report_name = f"{index:03d}_{ea_name}_{safe_name(set_file.stem)}"
+        report_name = safe_name(set_file.stem)
     else:
         report_name = f"{index:03d}_{ea_name}"
     report_path = REPORT_DIR / report_name
@@ -437,11 +633,25 @@ def create_ini(
     config.optionxform = str
     config.read_dict({section: dict(template[section]) for section in template.sections()})
     config["Tester"]["Expert"] = normalize_expert_for_tester(expert_path)
+    inferred_fields = infer_tester_fields_from_set(set_file) if infer_tester_from_set else {}
+    for field, value in inferred_fields.items():
+        config["Tester"][field] = value
     if "Symbol" in config["Tester"]:
-        config["Tester"]["Symbol"] = apply_symbol_suffix(config["Tester"]["Symbol"], symbol_suffix)
+        config["Tester"]["Symbol"] = apply_symbol_suffix(
+            apply_symbol_map(config["Tester"]["Symbol"], symbol_map),
+            symbol_suffix,
+        )
     if set_file:
         config["Tester"]["ExpertParameters"] = set_file.name
     config["Tester"]["Report"] = report_name
+
+    if infer_tester_from_set:
+        try:
+            validate_set_symbol(config, set_file, inferred_fields, symbol_map, symbol_suffix)
+        except ValueError:
+            if logger:
+                delete_test_artifacts(ini_path, report_path, logger)
+            raise
 
     with ini_path.open("w", encoding="utf-8", newline="\n") as file:
         config.write(file, space_around_delimiters=False)
@@ -565,6 +775,11 @@ def main() -> int:
     except (FileNotFoundError, NotADirectoryError) as exc:
         print(f"ERROR: {exc}")
         return 1
+    try:
+        symbol_map = parse_symbol_map(args.symbol_map)
+    except ValueError as exc:
+        print(f"ERROR: {exc}")
+        return 1
     data_dir = explicit_data_dir or (portable_terminal_data_dir(mt5_path) if portable else terminal_data_dir_from_origin(mt5_path))
     settings = TesterSettings(
         mt5_path=mt5_path,
@@ -684,16 +899,34 @@ def main() -> int:
     )
     logger.write(f"Backtests en cola: {len(jobs)}")
     for index, (expert, set_file) in enumerate(jobs, start=1):
+        try:
+            ini_path, report_path = create_ini(
+                expert,
+                index,
+            template,
+            set_file,
+            args.symbol_suffix,
+            symbol_map,
+            args.infer_tester_from_set,
+            logger,
+        )
+        except ValueError as exc:
+            logger.write("")
+            logger.write(f"ERROR: {exc}")
+            failures += 1
+            continue
         if set_file and not args.dry_run:
             copy_set_file_to_tester_profiles(set_file, terminal_data_dirs, logger)
-        ini_path, report_path = create_ini(expert, index, template, set_file, args.symbol_suffix)
         exit_code = run_test(ini_path, report_path, settings, args.dry_run, logger, terminal_data_dirs)
         if exit_code != 0:
             failures += 1
 
     if args.dry_run:
         logger.write("")
-        logger.write("Dry-run terminado. Se generaron los .ini, no se abrio MT5.")
+        if failures:
+            logger.write(f"Dry-run terminado con {failures} test(s) fallido(s). No se abrio MT5.")
+        else:
+            logger.write("Dry-run terminado. Se generaron los .ini, no se abrio MT5.")
     elif failures:
         logger.write("")
         logger.write(f"Terminado con {failures} test(s) fallido(s).")
