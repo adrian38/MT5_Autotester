@@ -30,6 +30,12 @@ reports/
 dist_installer/
 build_installer/
 
+# Local MT5 autotester generated/user files
+ui_settings.ini
+tester_template.ini
+configs/
+sets/
+
 # Test / coverage
 .pytest_cache/
 .coverage

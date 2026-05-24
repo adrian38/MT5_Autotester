@@ -32,7 +32,7 @@ UI_SETTINGS_FILE = BASE_DIR / "ui_settings.ini"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
-COLORS = {
+LIGHT_COLORS = {
     "bg": "#f8f9ff",
     "sidebar_bg": "#ffffff",
     "topbar_bg": "#ffffff",
@@ -44,7 +44,9 @@ COLORS = {
     "muted": "#45474c",
     "border": "#c5c6cd",
     "primary": "#091426",
+    "primary_text": "#ffffff",
     "primary_container": "#1e293b",
+    "primary_hover_text": "#ffffff",
     "on_primary_container": "#8590a6",
     "accent": "#006c49",
     "accent_hover": "#005236",
@@ -62,7 +64,51 @@ COLORS = {
     "nav_active_text": "#00714d",
     "nav_inactive_text": "#45474c",
     "nav_hover_bg": "#dce9ff",
+    "entry_bg": "#ffffff",
+    "tree_bg": "#ffffff",
+    "tree_odd": "#f8fafc",
+    "tree_even": "#ffffff",
 }
+
+DARK_COLORS = {
+    "bg": "#111827",
+    "sidebar_bg": "#0f172a",
+    "topbar_bg": "#111827",
+    "panel": "#1f2937",
+    "panel_alt": "#273449",
+    "panel_high": "#334155",
+    "panel_highest": "#40506a",
+    "text": "#e5e7eb",
+    "muted": "#aeb7c7",
+    "border": "#41516a",
+    "primary": "#e5e7eb",
+    "primary_text": "#0b1120",
+    "primary_container": "#0b1120",
+    "primary_hover_text": "#ffffff",
+    "on_primary_container": "#cbd5e1",
+    "accent": "#22c55e",
+    "accent_hover": "#16a34a",
+    "accent_soft": "#14532d",
+    "accent_soft_text": "#86efac",
+    "danger": "#ef4444",
+    "danger_soft": "#451a1a",
+    "log_bg": "#0b1120",
+    "log_text": "#dbeafe",
+    "log_info": "#86efac",
+    "log_error": "#fca5a5",
+    "log_debug": "#dbeafe",
+    "log_muted": "#94a3b8",
+    "nav_active_bg": "#14532d",
+    "nav_active_text": "#bbf7d0",
+    "nav_inactive_text": "#cbd5e1",
+    "nav_hover_bg": "#1e293b",
+    "entry_bg": "#111827",
+    "tree_bg": "#111827",
+    "tree_odd": "#162033",
+    "tree_even": "#111827",
+}
+
+COLORS = LIGHT_COLORS.copy()
 
 
 def _widget_bg(widget) -> str:
@@ -441,6 +487,9 @@ class MT5AutotesterUI(tk.Tk):
         ui_settings = self._read_ui_settings()
         saved_paths = ui_settings["Paths"] if ui_settings.has_section("Paths") else {}
         saved_general = ui_settings["General"] if ui_settings.has_section("General") else {}
+        saved_theme = saved_general.get("theme", "light").strip().lower()
+        self.theme_mode = tk.StringVar(value="dark" if saved_theme == "dark" else "light")
+        self._apply_theme_palette()
 
         self.mt5_path = tk.StringVar(value=saved_paths.get("mt5_path", str(terminal_path_from_env() or find_mt5_path(None))))
         self.mt5_data_root = tk.StringVar(value=saved_paths.get("mt5_data_root", ""))
@@ -473,6 +522,11 @@ class MT5AutotesterUI(tk.Tk):
         self.active_task_text = tk.StringVar(value="Sin tarea activa")
         self.active_task_detail = tk.StringVar(value="Pulsa una accion para empezar")
         self.engine_status_text = tk.StringVar(value="Engine Ready")
+        self.progress_var = tk.DoubleVar(value=0)
+        self._progress_total = 0
+        self._progress_done = 0
+        self._progress_target = 0.0
+        self._progress_running = False
         self.nav_buttons: dict[str, tk.Button] = {}
         self.section_frames: dict[str, ttk.Frame] = {}
         self.current_section = "panel"
@@ -484,7 +538,12 @@ class MT5AutotesterUI(tk.Tk):
         except Exception:
             self.status_text.set("Template tester no cargado")
         self._refresh_all()
+        self.after(60, self._animate_progress)
         self.after(120, self._drain_output_queue)
+
+    def _apply_theme_palette(self) -> None:
+        COLORS.clear()
+        COLORS.update(DARK_COLORS if self.theme_mode.get() == "dark" else LIGHT_COLORS)
 
     def _apply_window_icon(self) -> None:
         # Busca el icono junto al ejecutable (instalación) o junto al fuente (dev) o en assets/
@@ -577,8 +636,10 @@ class MT5AutotesterUI(tk.Tk):
         style.map("TButton", background=[("active", COLORS["panel_high"])])
         style.configure("Primary.TButton", background=COLORS["accent"], foreground="#ffffff", padding=(14, 9), font=bold_font)
         style.map("Primary.TButton", background=[("active", COLORS["accent_hover"]), ("disabled", "#8ba59c")])
-        style.configure("PrimaryDark.TButton", background=COLORS["primary"], foreground="#ffffff", padding=(14, 9), font=bold_font)
-        style.map("PrimaryDark.TButton", background=[("active", COLORS["primary_container"]), ("disabled", "#5e6b7e")])
+        style.configure("PrimaryDark.TButton", background=COLORS["primary"], foreground=COLORS["primary_text"], padding=(14, 9), font=bold_font)
+        style.map("PrimaryDark.TButton",
+                  background=[("active", COLORS["primary_container"]), ("disabled", "#5e6b7e")],
+                  foreground=[("active", COLORS["primary_hover_text"]), ("disabled", COLORS["primary_text"])])
         style.configure("Danger.TButton", background=COLORS["danger"], foreground="#ffffff", padding=(14, 9), font=bold_font)
         style.map("Danger.TButton", background=[("active", "#8a0d0d")])
         style.configure("DangerOutline.TButton", background=COLORS["topbar_bg"], foreground=COLORS["danger"], padding=(14, 6), font=bold_font)
@@ -587,9 +648,14 @@ class MT5AutotesterUI(tk.Tk):
         style.configure("Action.TButton", background=COLORS["panel"], foreground=COLORS["text"], padding=(12, 10), borderwidth=1, font=bold_font, anchor="w")
         style.map("Action.TButton", background=[("active", COLORS["panel_alt"])])
 
-        style.configure("TEntry", fieldbackground="#ffffff", bordercolor=COLORS["border"], lightcolor=COLORS["border"], padding=7)
-        style.configure("TSpinbox", fieldbackground="#ffffff", bordercolor=COLORS["border"], padding=7)
-        style.configure("Treeview", background="#ffffff", fieldbackground="#ffffff", foreground=COLORS["text"], rowheight=26, borderwidth=0)
+        style.configure("TEntry", fieldbackground=COLORS["entry_bg"], foreground=COLORS["text"],
+                        insertcolor=COLORS["text"], bordercolor=COLORS["border"],
+                        lightcolor=COLORS["border"], padding=7)
+        style.configure("TSpinbox", fieldbackground=COLORS["entry_bg"], foreground=COLORS["text"],
+                        insertcolor=COLORS["text"], bordercolor=COLORS["border"], padding=7)
+        style.configure("Treeview", background=COLORS["tree_bg"], fieldbackground=COLORS["tree_bg"],
+                        foreground=COLORS["text"], rowheight=26, borderwidth=0)
+        style.map("Treeview", background=[("selected", COLORS["accent"])], foreground=[("selected", "#ffffff")])
         style.configure("Treeview.Heading", background=COLORS["panel_alt"], foreground=COLORS["muted"], font=("Segoe UI", 8, "bold"), padding=(6, 4))
         style.configure("TCheckbutton", background=COLORS["panel"], foreground=COLORS["text"])
         style.configure("Panel.TCheckbutton", background=COLORS["panel"], foreground=COLORS["text"])
@@ -669,10 +735,44 @@ class MT5AutotesterUI(tk.Tk):
             style="PrimaryDark.TButton",
             command=lambda: self._run_script("compile_and_backtest.py", self._full_flow_args()),
         ).grid(row=0, column=0, sticky="ew", pady=(8, 12))
+        self.theme_button = ttk.Button(
+            bottom,
+            text=self._theme_button_text(),
+            style="TButton",
+            command=self._toggle_theme,
+        )
+        self.theme_button.grid(row=1, column=0, sticky="ew", pady=(0, 12))
         ttk.Label(bottom, text="ESTADO DEL SISTEMA", background=COLORS["sidebar_bg"], foreground=COLORS["muted"],
-                  font=("Segoe UI", 8, "bold")).grid(row=1, column=0, sticky="w", pady=(8, 4))
+                  font=("Segoe UI", 8, "bold")).grid(row=2, column=0, sticky="w", pady=(8, 4))
         ttk.Label(bottom, text="● Engine Ready", background=COLORS["sidebar_bg"], foreground=COLORS["accent"],
-                  font=("Segoe UI", 9)).grid(row=2, column=0, sticky="w")
+                  font=("Segoe UI", 9)).grid(row=3, column=0, sticky="w")
+
+    def _theme_button_text(self) -> str:
+        return "Modo light" if self.theme_mode.get() == "dark" else "Modo dark"
+
+    def _toggle_theme(self) -> None:
+        if self.process and self.process.poll() is None:
+            messagebox.showwarning("Proceso activo", "Espera a que termine el proceso antes de cambiar el tema.")
+            return
+        section = self.current_section
+        self.theme_mode.set("light" if self.theme_mode.get() == "dark" else "dark")
+        self._apply_theme_palette()
+        _CornerImageCache._store.clear()
+        _ButtonImageCache._store.clear()
+        self.configure(bg=COLORS["bg"])
+        for child in self.winfo_children():
+            child.destroy()
+        self.nav_buttons.clear()
+        self.section_frames.clear()
+        self._configure_style()
+        self._build_ui()
+        self._refresh_all()
+        self._show_section(section)
+        try:
+            self._write_ui_settings()
+        except Exception:
+            pass
+        self.status_text.set(f"Tema {self.theme_mode.get()} aplicado")
 
     def _show_section(self, key: str) -> None:
         self.current_section = key
@@ -751,15 +851,9 @@ class MT5AutotesterUI(tk.Tk):
         task_row.columnconfigure(0, weight=1)
         ttk.Label(task_row, textvariable=self.active_task_text, style="CardTitle.TLabel").grid(row=0, column=0, sticky="w")
         ttk.Label(task_row, textvariable=self.active_task_detail, style="CardDesc.TLabel").grid(row=0, column=1, sticky="e")
-        self.progress_var = tk.DoubleVar(value=0)
         self.progress_bar = ttk.Progressbar(active_task, mode="determinate", maximum=100,
                                              variable=self.progress_var, style="Horizontal.TProgressbar")
         self.progress_bar.grid(row=2, column=0, sticky="ew", padx=20, pady=(4, 18))
-        self._progress_total = 0
-        self._progress_done = 0
-        self._progress_target = 0.0
-        self._progress_running = False
-        self.after(60, self._animate_progress)
 
         body = ttk.Frame(parent)
         body.grid(row=2, column=0, sticky="nsew")
@@ -976,7 +1070,8 @@ class MT5AutotesterUI(tk.Tk):
             ttk.Entry(tester, textvariable=self.tester_vars[key]).grid(row=row, column=col + 1, sticky="ew", padx=(0, right_pad), pady=7)
         RoundedButton(
             tester, text="Cargar template.ini",
-            bg=COLORS["primary"], hover_bg=COLORS["primary_container"],
+            bg=COLORS["primary"], fg=COLORS["primary_text"],
+            hover_bg=COLORS["primary_container"], hover_fg=COLORS["primary_hover_text"],
             font=("Segoe UI", 10, "bold"),
             radius=12, padx=18, pady=12,
             parent_bg=COLORS["panel"],
@@ -1000,7 +1095,7 @@ class MT5AutotesterUI(tk.Tk):
         experts_panel.columnconfigure(0, weight=1)
         self.experts_tree = ttk.Treeview(experts_panel, columns=("name",), show="headings", height=6)
         self.experts_tree.heading("name", text="ARCHIVO")
-        self.experts_tree.tag_configure("odd", background="#f8fafc")
+        self.experts_tree.tag_configure("odd", background=COLORS["tree_odd"])
         self.experts_tree.grid(row=1, column=0, sticky="ew", padx=20, pady=(0, 18))
 
         reports_panel = self._card(parent, "Generated Reports")
@@ -1020,7 +1115,11 @@ class MT5AutotesterUI(tk.Tk):
         tk.Button(actions_bar, text="🗘  Actualizar", bg=COLORS["panel"], fg=COLORS["muted"],
                   relief="solid", borderwidth=1, padx=10, pady=4, font=("Segoe UI", 9), cursor="hand2",
                   command=self._refresh_reports
-                  ).grid(row=0, column=2, sticky="e", padx=(0, 10), pady=4)
+                  ).grid(row=0, column=2, sticky="e", padx=(0, 6), pady=4)
+        tk.Button(actions_bar, text="Borrar antiguos", bg=COLORS["danger"], fg="#ffffff",
+                  relief="solid", borderwidth=1, padx=10, pady=4, font=("Segoe UI", 9, "bold"), cursor="hand2",
+                  command=self._delete_old_reports
+                  ).grid(row=0, column=3, sticky="e", padx=(0, 10), pady=4)
 
         self.reports_tree = ttk.Treeview(reports_panel, columns=("name", "date", "size"), show="headings")
         self.reports_tree.heading("name", text="REPORT NAME")
@@ -1028,8 +1127,8 @@ class MT5AutotesterUI(tk.Tk):
         self.reports_tree.heading("size", text="SIZE (KB)")
         self.reports_tree.column("date", width=160, anchor="w")
         self.reports_tree.column("size", width=100, anchor="e")
-        self.reports_tree.tag_configure("odd", background="#f8fafc")
-        self.reports_tree.tag_configure("even", background="#ffffff")
+        self.reports_tree.tag_configure("odd", background=COLORS["tree_odd"])
+        self.reports_tree.tag_configure("even", background=COLORS["tree_even"])
         self.reports_tree.grid(row=2, column=0, sticky="nsew", padx=20, pady=(0, 18))
 
     def _build_logs(self, parent: ttk.Frame) -> None:
@@ -1319,6 +1418,35 @@ class MT5AutotesterUI(tk.Tk):
         self.status_text.set("Configuracion guardada")
         messagebox.showinfo("Configuracion guardada", "La configuracion se guardo correctamente.")
 
+    def _delete_old_reports(self) -> None:
+        files = [path for path in REPORT_DIR.glob("*.htm") if path.is_file()]
+        if not files:
+            messagebox.showinfo("Sin reportes", "No hay reportes .htm para borrar.")
+            return
+        if not messagebox.askyesno(
+            "Borrar reportes antiguos",
+            f"Se borraran {len(files)} reporte(s) .htm de la carpeta {REPORT_DIR}.\n\nContinuar?"
+        ):
+            return
+
+        deleted = 0
+        failures: list[str] = []
+        for path in files:
+            try:
+                path.unlink()
+                deleted += 1
+            except OSError as exc:
+                failures.append(f"{path.name}: {exc}")
+
+        self._refresh_reports()
+        self.status_text.set(f"Reportes borrados: {deleted}")
+        self._append_console(f"\nReportes borrados: {deleted}\n", tag="warn")
+        if failures:
+            details = "\n".join(failures[:12])
+            self._show_error("No se pudieron borrar todos los reportes", details)
+        else:
+            messagebox.showinfo("Reportes borrados", f"Se borraron {deleted} reporte(s).")
+
     def _write_ui_settings(self) -> None:
         parser = configparser.ConfigParser(interpolation=None)
         parser.optionxform = str
@@ -1342,6 +1470,7 @@ class MT5AutotesterUI(tk.Tk):
             "symbol_map_enabled": "1" if self.symbol_map_enabled.get() else "0",
             "symbol_map": self.symbol_map.get().strip(),
             "telegram_enabled": "1" if self.telegram_enabled.get() else "0",
+            "theme": self.theme_mode.get(),
         }
         with UI_SETTINGS_FILE.open("w", encoding="utf-8", newline="\n") as file:
             parser.write(file, space_around_delimiters=False)
