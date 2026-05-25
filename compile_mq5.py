@@ -47,7 +47,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--mt5-path", help="Ruta a terminal64.exe; se usa para deducir MetaEditor64.exe.")
     parser.add_argument("--source-dir", help="Carpeta raiz donde buscar .mq5. Si no se indica, lee compile_root.txt.")
     parser.add_argument("--source-file", help="Nombre o ruta de un .mq5 concreto dentro de --source-dir.")
-    parser.add_argument("--recursive", action="store_true", help="Buscar .mq5 tambien en subcarpetas.")
+    parser.add_argument("--recursive", action="store_true", help="Procesar todos los .mq5 de la carpeta indicada.")
     parser.add_argument("--dry-run", action="store_true", help="Muestra comandos, pero no compila.")
     return parser.parse_args()
 
@@ -109,8 +109,6 @@ def find_sources(source_dir: Path, recursive: bool, source_file: str | None = No
             raise FileNotFoundError(f"No es un archivo .mq5: {candidate}")
         return [candidate]
 
-    if recursive:
-        return sorted(source_dir.rglob("*.mq5"))
     return sorted(source_dir.glob("*.mq5"))
 
 

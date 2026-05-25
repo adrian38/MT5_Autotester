@@ -69,7 +69,7 @@ Tambien puedes saltarte `experts_list.txt` y coger todos los `.ex5` de la raiz d
 python .\run_tests.py --experts-dir "C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts"
 ```
 
-Para incluir tambien subcarpetas, usa `--recursive`:
+Para procesar todos los `.ex5` de esa misma carpeta, usa `--recursive`:
 
 ```powershell
 python .\run_tests.py --experts-dir "C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts" --recursive
@@ -111,7 +111,7 @@ python .\app_ui.py
 
 Tambien puedes hacer doble clic en `run_ui.bat`. La UI usa los mismos scripts del proyecto y ejecuta en modo real; si quieres validar sin abrir MT5, usa las opciones `--dry-run` desde consola.
 
-En la pestaña `Configuracion`, `Archivo .mq5` es obligatorio cuando `Recursivo` esta apagado. Si escribes un nombre como `Strategy 1.4.14.mq5`, la UI compila solo ese archivo y el flujo completo usa su `.ex5` para el backtest. Si activas `Recursivo`, se usan los `.mq5` y `.ex5` encontrados desde `Carpeta .mq5`, incluyendo subcarpetas.
+En la pestana `Configuracion`, `Archivo .mq5` es obligatorio cuando `Recursivo` esta apagado. Si escribes un nombre como `Strategy 1.4.14.mq5`, la UI compila solo ese archivo y el flujo completo usa su `.ex5` para el backtest. Si activas `Recursivo`, se usan solo los `.mq5` y `.ex5` encontrados directamente en `Carpeta .mq5`; no se entra en subcarpetas.
 
 ## Generar instalador
 
@@ -169,7 +169,7 @@ Tambien puedes pasar la carpeta directamente:
 python .\compile_mq5.py --source-dir "C:\Users\Adrian\AppData\Roaming\MetaQuotes\Terminal\2BA1EC2B1F7155D72C3AAB96B4870673\MQL5\Experts"
 ```
 
-Por defecto solo compila `.mq5` de la raiz. Para incluir subcarpetas:
+Por defecto solo compila el archivo indicado. Para compilar todos los `.mq5` de la raiz de la carpeta:
 
 ```powershell
 python .\compile_mq5.py --recursive
@@ -209,7 +209,7 @@ Para validar el flujo completo sin compilar ni abrir MT5:
 python .\compile_and_backtest.py --dry-run
 ```
 
-Para compilar y backtestear tambien los EAs de subcarpetas:
+Para compilar y backtestear todos los EAs de la raiz de la carpeta:
 
 ```powershell
 python .\compile_and_backtest.py --recursive

@@ -22,7 +22,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--symbol-suffix", default="", help="Sufijo a agregar al simbolo del template.")
     parser.add_argument("--symbol-map", default="", help="Correspondencias de simbolos, por ejemplo XTIUSD=USOIL.")
     parser.add_argument("--delay", type=int, default=5, help="Pausa en segundos entre tests.")
-    parser.add_argument("--recursive", action="store_true", help="Compilar .mq5 en subcarpetas.")
+    parser.add_argument("--recursive", action="store_true", help="Procesar todos los .mq5/.ex5 de la carpeta indicada.")
     parser.add_argument("--skip-running-check", action="store_true", help="No comprobar si MT5 ya esta abierto.")
     parser.add_argument("--dry-run", action="store_true", help="Muestra comandos y genera .ini, pero no compila ni ejecuta MT5.")
     return parser.parse_args()
@@ -65,8 +65,6 @@ def run_step(name: str, command: list[str]) -> int:
 
 
 def count_ex5(source_dir: Path, recursive: bool) -> int:
-    if recursive:
-        return len(list(source_dir.rglob("*.ex5")))
     return len(list(source_dir.glob("*.ex5")))
 
 

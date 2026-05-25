@@ -94,7 +94,7 @@ def parse_args() -> argparse.Namespace:
         help="Rellena Symbol y Period del tester desde cada .set cuando sea posible.",
     )
     parser.add_argument("--delay", type=int, default=5, help="Pausa en segundos entre tests.")
-    parser.add_argument("--recursive", action="store_true", help="Buscar .ex5 tambien en subcarpetas.")
+    parser.add_argument("--recursive", action="store_true", help="Procesar todos los .ex5 de la carpeta indicada.")
     parser.add_argument(
         "--skip-running-check",
         action="store_true",
@@ -279,14 +279,14 @@ def load_experts_from_dir(experts_dir: Path, recursive: bool = False, allow_sour
     data_dir = terminal_data_dir_from_experts_dir(experts_dir)
     experts_root = data_dir / "MQL5" / "Experts" if data_dir else experts_dir
     experts = []
-    ex5_iter = experts_dir.rglob("*.ex5") if recursive else experts_dir.glob("*.ex5")
+    ex5_iter = experts_dir.glob("*.ex5")
     for file_path in sorted(ex5_iter):
         try:
             experts.append(str(file_path.relative_to(experts_root)))
         except ValueError:
             experts.append(file_path.name)
     if allow_sources and not experts:
-        mq5_iter = experts_dir.rglob("*.mq5") if recursive else experts_dir.glob("*.mq5")
+        mq5_iter = experts_dir.glob("*.mq5")
         for file_path in sorted(mq5_iter):
             expert_path = file_path.with_suffix(".ex5")
             try:
@@ -364,7 +364,7 @@ def load_set_files(set_dir: Path | None, set_files: list[str] | None, recursive:
             raise FileNotFoundError(f"No existe la carpeta de set files: {set_dir}")
         if not set_dir.is_dir():
             raise NotADirectoryError(f"No es una carpeta: {set_dir}")
-        iterator = set_dir.rglob("*.set") if recursive else set_dir.glob("*.set")
+        iterator = set_dir.glob("*.set")
         files.extend(sorted(path for path in iterator if path.is_file()))
 
     for value in set_files or []:
@@ -442,7 +442,7 @@ def parse_symbol_map(value: str) -> dict[str, str]:
         target = target.strip()
         if not source or not target.strip():
             raise ValueError(f"Correspondencia de simbolo invalida: {item}. Usa formato ORIGEN=DESTINO.")
-        mapping[source] = normalize_set_symbol(target)
+        mapping[source] = target
     return mapping
 
 
@@ -516,7 +516,7 @@ def load_set_params(path: Path) -> dict[str, str]:
 
 
 def normalize_set_symbol(symbol: str) -> str:
-    return re.sub(r"\.[A-Za-z0-9]+$", "", symbol.strip()).upper()
+    return re.sub(r"(?<=[A-Za-z0-9])\.[A-Za-z0-9]+$", "", symbol.strip()).upper()
 
 
 def infer_symbol_from_set(set_file: Path, params: dict[str, str]) -> str:

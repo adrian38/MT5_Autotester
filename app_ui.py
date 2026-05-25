@@ -733,7 +733,7 @@ class MT5AutotesterUI(tk.Tk):
             bottom,
             text="Compilar y backtest",
             style="PrimaryDark.TButton",
-            command=lambda: self._run_script("compile_and_backtest.py", self._full_flow_args()),
+            command=self._run_full_flow,
         ).grid(row=0, column=0, sticky="ew", pady=(8, 12))
         self.theme_button = ttk.Button(
             bottom,
@@ -870,7 +870,7 @@ class MT5AutotesterUI(tk.Tk):
             icon="< >",
             title="Compilar .mq5",
             description="Regenera los .ex5 a partir de los .mq5 del directorio fuente.",
-            command=lambda: self._run_script("compile_mq5.py", self._compile_args()),
+            command=self._run_compile,
         )
         self._action_card(
             actions_card, 1, 1,
@@ -894,7 +894,7 @@ class MT5AutotesterUI(tk.Tk):
             font=("Segoe UI", 11, "bold"),
             radius=14, padx=20, pady=18, anchor="w",
             parent_bg=COLORS["panel"],
-            command=lambda: self._run_script("compile_and_backtest.py", self._full_flow_args()),
+            command=self._run_full_flow,
         )
         compile_and.grid(row=3, column=0, columnspan=2, sticky="ew", padx=20, pady=(8, 8))
 
@@ -919,7 +919,7 @@ class MT5AutotesterUI(tk.Tk):
         rec_text = tk.Frame(rec_row, bg=COLORS["panel"])
         rec_text.grid(row=0, column=0, sticky="w")
         tk.Label(rec_text, text="Recursivo", bg=COLORS["panel"], fg=COLORS["text"], font=("Segoe UI", 10, "bold")).grid(row=0, column=0, sticky="w")
-        tk.Label(rec_text, text="Buscar subcarpetas para .mq5/.ex5", bg=COLORS["panel"], fg=COLORS["muted"], font=("Segoe UI", 9)).grid(row=1, column=0, sticky="w")
+        tk.Label(rec_text, text="Procesar todos los archivos de la carpeta raiz", bg=COLORS["panel"], fg=COLORS["muted"], font=("Segoe UI", 9)).grid(row=1, column=0, sticky="w")
         ToggleSwitch(rec_row, variable=self.recursive, bg=COLORS["panel"], width=34, height=18).grid(row=0, column=1, sticky="ne", pady=(4, 0))
 
         delay_lbl = tk.Frame(config_card, bg=COLORS["panel"])
@@ -1419,13 +1419,17 @@ class MT5AutotesterUI(tk.Tk):
         messagebox.showinfo("Configuracion guardada", "La configuracion se guardo correctamente.")
 
     def _delete_old_reports(self) -> None:
-        files = [path for path in REPORT_DIR.glob("*.htm") if path.is_file()]
+        report_suffixes = {".htm", ".html", ".png", ".set"}
+        files = [
+            path for path in REPORT_DIR.iterdir()
+            if path.is_file() and path.suffix.lower() in report_suffixes
+        ]
         if not files:
-            messagebox.showinfo("Sin reportes", "No hay reportes .htm para borrar.")
+            messagebox.showinfo("Sin reportes", "No hay reportes generados para borrar.")
             return
         if not messagebox.askyesno(
             "Borrar reportes antiguos",
-            f"Se borraran {len(files)} reporte(s) .htm de la carpeta {REPORT_DIR}.\n\nContinuar?"
+            f"Se borraran {len(files)} archivo(s) de reportes de la carpeta {REPORT_DIR}.\n\nContinuar?"
         ):
             return
 
@@ -1687,6 +1691,110 @@ class MT5AutotesterUI(tk.Tk):
             args.append("--recursive")
         return args
 
+    def _count_compile_sources(self) -> tuple[int, str]:
+        source_dir, source_file = self._compile_source_selection()
+        if self.recursive.get():
+            files = sorted(Path(source_dir).expanduser().glob("*.mq5"))
+            return len([path for path in files if path.is_file()]), source_dir
+        return 1, source_file
+
+    def _count_ubs_tests(self) -> tuple[int, str]:
+        if self.recursive.get():
+            set_dir = self.set_files_root.get().strip()
+            if not set_dir:
+                raise ValueError("Indica la carpeta .set antes de ejecutar Tester UBS en modo recursivo.")
+            files = sorted(Path(set_dir).expanduser().glob("*.set"))
+            return len([path for path in files if path.is_file()]), set_dir
+        return 1, self._required_ubs_set_file()
+
+    def _confirm_execution_start(self, title: str, total: int, details: list[str]) -> bool:
+        if total <= 0:
+            messagebox.showwarning(title, "No hay elementos para ejecutar.")
+            return False
+
+        dialog = tk.Toplevel(self)
+        dialog.title(title)
+        dialog.transient(self)
+        dialog.grab_set()
+        dialog.resizable(False, False)
+        dialog.configure(bg=COLORS["panel"])
+
+        result = {"start": False}
+        body = tk.Frame(dialog, bg=COLORS["panel"], padx=22, pady=18)
+        body.grid(row=0, column=0, sticky="nsew")
+        tk.Label(
+            body,
+            text=f"Se van a ejecutar {total} elemento(s) en total.",
+            bg=COLORS["panel"], fg=COLORS["text"],
+            font=("Segoe UI", 11, "bold"),
+            anchor="w", justify="left",
+        ).grid(row=0, column=0, sticky="ew")
+        detail_text = "\n".join(details)
+        tk.Label(
+            body,
+            text=detail_text,
+            bg=COLORS["panel"], fg=COLORS["muted"],
+            font=("Segoe UI", 9),
+            anchor="w", justify="left",
+            wraplength=520,
+        ).grid(row=1, column=0, sticky="ew", pady=(10, 16))
+
+        buttons = tk.Frame(body, bg=COLORS["panel"])
+        buttons.grid(row=2, column=0, sticky="e")
+
+        def start() -> None:
+            result["start"] = True
+            dialog.destroy()
+
+        def cancel() -> None:
+            dialog.destroy()
+
+        ttk.Button(buttons, text="Cancelar", command=cancel).grid(row=0, column=0, padx=(0, 8))
+        ttk.Button(buttons, text="Empezar", style="Primary.TButton", command=start).grid(row=0, column=1)
+        dialog.bind("<Escape>", lambda _event: cancel())
+        dialog.bind("<Return>", lambda _event: start())
+        dialog.protocol("WM_DELETE_WINDOW", cancel)
+        dialog.update_idletasks()
+        x = self.winfo_rootx() + max(0, (self.winfo_width() - dialog.winfo_width()) // 2)
+        y = self.winfo_rooty() + max(0, (self.winfo_height() - dialog.winfo_height()) // 2)
+        dialog.geometry(f"+{x}+{y}")
+        dialog.wait_window()
+        return result["start"]
+
+    def _run_compile(self) -> None:
+        try:
+            args = self._compile_args()
+            total, target = self._count_compile_sources()
+        except Exception as exc:
+            self._show_error("No se pudo preparar la compilacion", str(exc))
+            return
+        details = [
+            f"Accion: Compilar .mq5",
+            f"Modo: {'recursivo' if self.recursive.get() else 'archivo unico'}",
+            f"Origen: {target}",
+            f"Total compilaciones: {total}",
+        ]
+        if self._confirm_execution_start("Confirmar compilacion", total, details):
+            self._run_script("compile_mq5.py", args)
+
+    def _run_full_flow(self) -> None:
+        try:
+            args = self._full_flow_args()
+            compile_total, target = self._count_compile_sources()
+            total = compile_total * 2
+        except Exception as exc:
+            self._show_error("No se pudo preparar el flujo completo", str(exc))
+            return
+        details = [
+            "Accion: Compilar y backtest",
+            f"Modo: {'recursivo' if self.recursive.get() else 'archivo unico'}",
+            f"Origen: {target}",
+            f"Compilaciones previstas: {compile_total}",
+            f"Backtests previstos: {compile_total}",
+        ]
+        if self._confirm_execution_start("Confirmar flujo completo", total, details):
+            self._run_script("compile_and_backtest.py", args)
+
     def _experts_dir_for_single_file(self, source_dir: str) -> str:
         source_path = Path(source_dir).expanduser()
         parts = [part.lower() for part in source_path.parts]
@@ -1734,10 +1842,18 @@ class MT5AutotesterUI(tk.Tk):
     def _run_ubs_tester(self) -> None:
         try:
             args = self._ubs_tester_args()
+            total, target = self._count_ubs_tests()
         except Exception as exc:
             self._show_error("No se pudo iniciar Tester UBS", str(exc))
             return
-        self._run_script("run_tests.py", args)
+        details = [
+            "Accion: Tester UBS",
+            f"Modo: {'recursivo' if self.recursive.get() else 'set unico'}",
+            f"Set(s): {target}",
+            f"Total backtests: {total}",
+        ]
+        if self._confirm_execution_start("Confirmar Tester UBS", total, details):
+            self._run_script("run_tests.py", args)
 
     def _required_ubs_ex5_file(self) -> str:
         ex5_file = self.ubs_ex5_file.get().strip()
