@@ -539,6 +539,18 @@ def infer_symbol_from_set(set_file: Path, params: dict[str, str]) -> str:
 
 
 def infer_period_from_set(set_file: Path, params: dict[str, str]) -> str:
+    run_strategy = params.get("Run_Strategy", "").strip()
+    strategy_timeframe_key = ""
+    if run_strategy == "1":
+        strategy_timeframe_key = "ST1_Timeframe"
+    elif run_strategy == "2":
+        strategy_timeframe_key = "VolTimeframe"
+
+    if strategy_timeframe_key:
+        period = TIMEFRAME_ENUM.get(params.get(strategy_timeframe_key, ""))
+        if period:
+            return period
+
     text = str(set_file)
     for period, pattern in TIMEFRAME_PATTERNS:
         if pattern.search(text):
@@ -550,7 +562,7 @@ def infer_period_from_set(set_file: Path, params: dict[str, str]) -> str:
             return period
 
     # Low-confidence fallback, used only when names/comments give no clue.
-    for key in ("ST1_Timeframe", "Entry_Timing", "ATR_Timeframe", "VolTimeframe"):
+    for key in ("ST1_Timeframe", "VolTimeframe", "Entry_Timing", "ATR_Timeframe"):
         value = params.get(key, "")
         period = TIMEFRAME_ENUM.get(value)
         if period:
