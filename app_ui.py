@@ -23,6 +23,25 @@ from run_tests import (
     load_experts_root,
 )
 
+try:
+    from portfolio_manager.generator import (
+        find_report_files as portfolio_find_report_files,
+        generate_dd_threshold_workbook,
+        generate_drawdown_workbook,
+        generate_portfolio_drawdown_workbook,
+        generate_portfolio_valley_drawdown_workbook,
+        generate_top_portfolio_valleys_workbook,
+        generate_workbook as generate_portfolio_workbook,
+    )
+except Exception:
+    portfolio_find_report_files = None
+    generate_dd_threshold_workbook = None
+    generate_drawdown_workbook = None
+    generate_portfolio_drawdown_workbook = None
+    generate_portfolio_valley_drawdown_workbook = None
+    generate_top_portfolio_valleys_workbook = None
+    generate_portfolio_workbook = None
+
 
 BASE_DIR = Path(__file__).resolve().parent
 if getattr(sys, "frozen", False):
@@ -503,6 +522,11 @@ class MT5AutotesterUI(tk.Tk):
         self.set_files_root = tk.StringVar(value=saved_paths.get("set_files_root", ""))
         self.ubs_set_file = tk.StringVar(value=saved_paths.get("ubs_set_file", ""))
         self.template_path = tk.StringVar(value=saved_paths.get("template_path", str(TEMPLATE_FILE)))
+        self.portfolio_input = tk.StringVar(value=saved_paths.get("portfolio_input", str(REPORT_DIR)))
+        self.portfolio_output = tk.StringVar(
+            value=saved_paths.get("portfolio_output", str(BASE_DIR / "outputs" / "ALL_STRATEGIES.xlsx"))
+        )
+        self.portfolio_threshold = tk.StringVar(value=saved_general.get("portfolio_threshold", "50"))
         self.recursive = tk.BooleanVar(value=saved_general.get("recursive", "0") in {"1", "true", "yes", "on"})
         self.delay = tk.IntVar(value=self._saved_int(saved_general.get("delay"), 5))
         self.symbol_suffix_enabled = tk.BooleanVar(value=saved_general.get("symbol_suffix_enabled", "0") in {"1", "true", "yes", "on"})
@@ -517,6 +541,8 @@ class MT5AutotesterUI(tk.Tk):
         self.running_text = tk.StringVar(value="Sin proceso activo")
         self.experts_count = tk.StringVar(value="0")
         self.reports_count = tk.StringVar(value="0")
+        self.portfolio_count = tk.StringVar(value="Reports encontrados: 0")
+        self.portfolio_status = tk.StringVar(value="Selecciona una carpeta de reportes y genera el Excel.")
         self.mode_text = tk.StringVar(value="Real")
         self.last_log_text = tk.StringVar(value="Sin log reciente")
         self.active_task_text = tk.StringVar(value="Sin tarea activa")
@@ -527,6 +553,8 @@ class MT5AutotesterUI(tk.Tk):
         self._progress_done = 0
         self._progress_target = 0.0
         self._progress_running = False
+        self.portfolio_running = False
+        self.portfolio_buttons: list[ttk.Button] = []
         self.nav_buttons: dict[str, tk.Button] = {}
         self.section_frames: dict[str, ttk.Frame] = {}
         self.current_section = "panel"
@@ -672,12 +700,13 @@ class MT5AutotesterUI(tk.Tk):
         content_holder.columnconfigure(0, weight=1)
         content_holder.rowconfigure(0, weight=1)
 
-        for key in ("panel", "configuracion", "archivos", "logs"):
+        for key in ("panel", "portfolio", "configuracion", "archivos", "logs"):
             frame = ttk.Frame(content_holder, padding=0)
             frame.grid(row=0, column=0, sticky="nsew")
             self.section_frames[key] = frame
 
         self._build_dashboard(self.section_frames["panel"])
+        self._build_portfolio(self.section_frames["portfolio"])
         self._build_settings(self.section_frames["configuracion"])
         self._build_files(self.section_frames["archivos"])
         self._build_logs(self.section_frames["logs"])
@@ -709,6 +738,7 @@ class MT5AutotesterUI(tk.Tk):
         nav.columnconfigure(0, weight=1)
         items = [
             ("panel", "▦  Panel"),
+            ("portfolio", "▤  Portfolio"),
             ("configuracion", "⚙  Configuracion"),
             ("archivos", "▤  Archivos"),
             ("logs", "≣  Logs"),
@@ -978,6 +1008,61 @@ class MT5AutotesterUI(tk.Tk):
             command=self._delete_historical_data,
         )
         del_btn.grid(row=10, column=0, sticky="ew", padx=20, pady=(0, 22))
+
+
+    def _build_portfolio(self, parent: ttk.Frame) -> None:
+        parent.columnconfigure(0, weight=1)
+        parent.rowconfigure(1, weight=1)
+
+        panel = self._card(parent, "Portfolio Manager")
+        panel.grid(row=0, column=0, sticky="ew", pady=(0, 16))
+        panel.columnconfigure(1, weight=1)
+
+        ttk.Label(panel, text="Carpeta de reportes", style="Panel.TLabel").grid(row=1, column=0, sticky="w", padx=(20, 10), pady=7)
+        ttk.Entry(panel, textvariable=self.portfolio_input).grid(row=1, column=1, sticky="ew", pady=7)
+        ttk.Button(panel, text="Elegir", style="Tool.TButton", command=self._browse_portfolio_input).grid(row=1, column=2, padx=(8, 20), pady=7)
+
+        ttk.Label(panel, textvariable=self.portfolio_count, style="Muted.TLabel").grid(row=2, column=1, sticky="w", pady=(0, 10))
+        ttk.Button(panel, text="Recontar", style="Tool.TButton", command=self._refresh_portfolio_count).grid(row=2, column=2, sticky="e", padx=(8, 20), pady=(0, 10))
+
+        ttk.Label(panel, text="Excel de salida", style="Panel.TLabel").grid(row=3, column=0, sticky="w", padx=(20, 10), pady=7)
+        ttk.Entry(panel, textvariable=self.portfolio_output).grid(row=3, column=1, sticky="ew", pady=7)
+        ttk.Button(panel, text="Guardar como", style="Tool.TButton", command=self._browse_portfolio_output).grid(row=3, column=2, padx=(8, 20), pady=7)
+
+        ttk.Label(panel, text="Umbral DD diario", style="Panel.TLabel").grid(row=4, column=0, sticky="w", padx=(20, 10), pady=7)
+        ttk.Entry(panel, textvariable=self.portfolio_threshold, width=12).grid(row=4, column=1, sticky="w", pady=7)
+        ttk.Label(panel, text="Ejemplo: 50 para filtrar <= -50", style="Muted.TLabel").grid(row=4, column=1, sticky="w", padx=(110, 0), pady=7)
+
+        actions = self._card(parent, "Generadores Excel")
+        actions.grid(row=1, column=0, sticky="nsew")
+        for column in range(3):
+            actions.columnconfigure(column, weight=1)
+
+        self.portfolio_buttons = []
+        specs = [
+            ("ALL_STRATEGIES", "Genera el workbook base de estrategias.", "all"),
+            ("ALL_STRATEGIES_DD", "Genera hojas de drawdown por estrategia.", "dd"),
+            ("PORTFOLIO_DD", "Genera desglose de drawdown del portfolio.", "portfolio_dd"),
+            ("DD_VALLE_TOTAL", "Calcula drawdown de valles del portfolio.", "portfolio_valley"),
+            ("5 PEORES VALLES", "Exporta los peores valles del portfolio.", "top_valleys"),
+            ("FILTRAR DD", "Filtra estrategias por umbral de DD diario.", "threshold"),
+        ]
+        for index, (title, desc, action) in enumerate(specs):
+            row = 1 + index // 3
+            column = index % 3
+            card = tk.Frame(actions, bg=COLORS["panel_alt"], highlightthickness=1, highlightbackground=COLORS["border"])
+            card.grid(row=row, column=column, sticky="nsew", padx=(20 if column == 0 else 8, 20 if column == 2 else 8), pady=(0, 14))
+            card.columnconfigure(0, weight=1)
+            tk.Label(card, text=title, bg=COLORS["panel_alt"], fg=COLORS["text"], font=("Segoe UI", 10, "bold")).grid(row=0, column=0, sticky="w", padx=12, pady=(12, 2))
+            tk.Label(card, text=desc, bg=COLORS["panel_alt"], fg=COLORS["muted"], font=("Segoe UI", 9), wraplength=250, justify="left").grid(row=1, column=0, sticky="w", padx=12, pady=(0, 10))
+            btn = ttk.Button(card, text="Generar", style="Primary.TButton", command=lambda a=action: self._run_portfolio_action(a))
+            btn.grid(row=2, column=0, sticky="ew", padx=12, pady=(0, 12))
+            self.portfolio_buttons.append(btn)
+
+        self.portfolio_progress = ttk.Progressbar(actions, mode="indeterminate")
+        self.portfolio_progress.grid(row=3, column=0, columnspan=3, sticky="ew", padx=20, pady=(4, 12))
+        status = ttk.Label(actions, textvariable=self.portfolio_status, style="CardDesc.TLabel", wraplength=900, justify="left")
+        status.grid(row=4, column=0, columnspan=3, sticky="ew", padx=20, pady=(0, 18))
 
 
     def _build_settings(self, parent: ttk.Frame) -> None:
@@ -1305,6 +1390,135 @@ class MT5AutotesterUI(tk.Tk):
         if path:
             variable.set(path)
 
+    def _browse_portfolio_input(self) -> None:
+        path = filedialog.askdirectory(initialdir=self.portfolio_input.get().strip() or str(REPORT_DIR))
+        if path:
+            self.portfolio_input.set(path)
+            output = Path(path) / "ALL_STRATEGIES.xlsx"
+            if not self.portfolio_output.get().strip():
+                self.portfolio_output.set(str(output))
+            self._write_ui_settings()
+            self._refresh_portfolio_count()
+
+    def _browse_portfolio_output(self) -> None:
+        current = Path(self.portfolio_output.get()).expanduser() if self.portfolio_output.get().strip() else BASE_DIR / "outputs" / "ALL_STRATEGIES.xlsx"
+        path = filedialog.asksaveasfilename(
+            initialdir=str(current.parent if current.parent.exists() else BASE_DIR),
+            initialfile=current.name,
+            defaultextension=".xlsx",
+            filetypes=(("Excel workbook", "*.xlsx"), ("Todos", "*.*")),
+        )
+        if path:
+            self.portfolio_output.set(path)
+            self._write_ui_settings()
+
+    def _refresh_portfolio_count(self) -> None:
+        if portfolio_find_report_files is None:
+            self.portfolio_count.set("Portfolio Manager no disponible.")
+            return
+        try:
+            input_dir = Path(self.portfolio_input.get()).expanduser()
+            if not input_dir.exists() or not input_dir.is_dir():
+                self.portfolio_count.set("La carpeta no existe.")
+                return
+            count = len(portfolio_find_report_files(input_dir))
+            self.portfolio_count.set(f"Reports encontrados: {count}")
+        except Exception as exc:
+            self.portfolio_count.set(f"No se pudo leer la carpeta: {exc}")
+
+    def _portfolio_output_path(self, filename: str) -> Path:
+        output = Path(self.portfolio_output.get()).expanduser()
+        if output.suffix.lower() != ".xlsx":
+            output = output.with_suffix(".xlsx")
+        return output.with_name(filename)
+
+    def _set_portfolio_running(self, running: bool) -> None:
+        self.portfolio_running = running
+        state = "disabled" if running else "normal"
+        for button in self.portfolio_buttons:
+            button.configure(state=state)
+        if hasattr(self, "portfolio_progress"):
+            if running:
+                self.portfolio_progress.start(12)
+            else:
+                self.portfolio_progress.stop()
+
+    def _run_portfolio_action(self, action: str) -> None:
+        if self.portfolio_running:
+            messagebox.showwarning("Portfolio en ejecucion", "Ya hay un proceso de Portfolio Manager en marcha.")
+            return
+        if portfolio_find_report_files is None:
+            messagebox.showerror("Portfolio Manager no disponible", "No pude cargar el modulo local portfolio_manager.")
+            return
+
+        input_dir = Path(self.portfolio_input.get()).expanduser()
+        if not input_dir.exists() or not input_dir.is_dir():
+            messagebox.showerror("Carpeta invalida", f"No existe la carpeta de reportes:\n{input_dir}")
+            return
+
+        try:
+            count = len(portfolio_find_report_files(input_dir))
+        except Exception as exc:
+            messagebox.showerror("No se pudo leer reports", str(exc))
+            return
+        if count <= 0:
+            messagebox.showwarning("Sin reports", f"No hay .htm/.html en:\n{input_dir}")
+            return
+
+        try:
+            threshold = abs(float(self.portfolio_threshold.get().replace(",", ".")))
+        except ValueError:
+            messagebox.showerror("Umbral invalido", "Umbral DD diario debe ser un numero. Ejemplo: 50")
+            return
+
+        actions = {
+            "all": ("ALL_STRATEGIES", generate_portfolio_workbook, self._portfolio_output_path("ALL_STRATEGIES.xlsx"), ()),
+            "dd": ("ALL_STRATEGIES_DD", generate_drawdown_workbook, self._portfolio_output_path("ALL_STRATEGIES_DD.xlsx"), ()),
+            "portfolio_dd": ("PORTFOLIO_DD", generate_portfolio_drawdown_workbook, self._portfolio_output_path("PORTFOLIO_DD.xlsx"), ()),
+            "portfolio_valley": ("DD_VALLE_TOTAL", generate_portfolio_valley_drawdown_workbook, self._portfolio_output_path("PORTFOLIO_VALLEY_DD.xlsx"), ()),
+            "top_valleys": ("5 PEORES VALLES", generate_top_portfolio_valleys_workbook, self._portfolio_output_path("PORTFOLIO_TOP5_VALLEYS.xlsx"), ()),
+            "threshold": ("FILTRAR DD", generate_dd_threshold_workbook, self._portfolio_output_path("DD_THRESHOLD.xlsx"), (threshold,)),
+        }
+        title, func, output, extra_args = actions[action]
+        if func is None:
+            messagebox.showerror("Portfolio Manager no disponible", "No pude cargar el generador seleccionado.")
+            return
+
+        if not messagebox.askyesno(
+            f"Generar {title}",
+            f"Se procesaran {count} reporte(s) desde:\n{input_dir}\n\nSalida:\n{output}\n\nEmpezar?",
+        ):
+            return
+
+        self._write_ui_settings()
+        self._set_portfolio_running(True)
+        self.portfolio_status.set(f"Iniciando {title}...")
+        thread = threading.Thread(
+            target=self._portfolio_worker,
+            args=(title, func, input_dir, output, extra_args),
+            daemon=True,
+        )
+        thread.start()
+
+    def _portfolio_worker(self, title: str, func, input_dir: Path, output: Path, extra_args: tuple) -> None:
+        try:
+            reports = func(input_dir, output, *extra_args, progress=lambda msg: self.after(0, self.portfolio_status.set, msg))
+        except Exception as exc:
+            self.after(0, self._portfolio_finished, False, title, str(exc), None, 0)
+            return
+        self.after(0, self._portfolio_finished, True, title, "", output, len(reports))
+
+    def _portfolio_finished(self, ok: bool, title: str, error: str, output: Path | None, count: int) -> None:
+        self._set_portfolio_running(False)
+        self._refresh_portfolio_count()
+        if ok:
+            message = f"{title} creado: {output}\nEstrategias procesadas: {count}"
+            self.portfolio_status.set(message)
+            messagebox.showinfo("Portfolio terminado", message)
+        else:
+            self.portfolio_status.set(error)
+            messagebox.showerror(f"Error generando {title}", error)
+
     def _load_template(self) -> None:
         template_text = self.template_path.get().strip()
         if not template_text:
@@ -1465,6 +1679,8 @@ class MT5AutotesterUI(tk.Tk):
             "set_files_root": self.set_files_root.get().strip(),
             "ubs_set_file": self.ubs_set_file.get().strip(),
             "template_path": self.template_path.get().strip(),
+            "portfolio_input": self.portfolio_input.get().strip(),
+            "portfolio_output": self.portfolio_output.get().strip(),
         }
         parser["General"] = {
             "recursive": "1" if self.recursive.get() else "0",
@@ -1474,6 +1690,7 @@ class MT5AutotesterUI(tk.Tk):
             "symbol_map_enabled": "1" if self.symbol_map_enabled.get() else "0",
             "symbol_map": self.symbol_map.get().strip(),
             "telegram_enabled": "1" if self.telegram_enabled.get() else "0",
+            "portfolio_threshold": self.portfolio_threshold.get().strip(),
             "theme": self.theme_mode.get(),
         }
         with UI_SETTINGS_FILE.open("w", encoding="utf-8", newline="\n") as file:
@@ -1617,6 +1834,7 @@ class MT5AutotesterUI(tk.Tk):
     def _refresh_all(self) -> None:
         self._refresh_experts()
         self._refresh_reports()
+        self._refresh_portfolio_count()
         self._refresh_last_log()
 
     def _refresh_experts(self) -> None:
