@@ -19,6 +19,8 @@ from run_tests import (
     TEMPLATE_FILE,
     find_matching_running_terminals,
     find_mt5_path,
+    infer_tester_fields_from_set,
+    load_set_files,
     load_experts_from_dir,
     load_experts_root,
 )
@@ -2061,6 +2063,7 @@ class MT5AutotesterUI(tk.Tk):
         try:
             args = self._ubs_tester_args()
             total, target = self._count_ubs_tests()
+            missing_symbol_sets = self._ubs_sets_without_inferred_symbol()
         except Exception as exc:
             self._show_error("No se pudo iniciar Tester UBS", str(exc))
             return
@@ -2070,8 +2073,45 @@ class MT5AutotesterUI(tk.Tk):
             f"Set(s): {target}",
             f"Total backtests: {total}",
         ]
+        if missing_symbol_sets:
+            self._warn_ubs_template_symbol_fallback(missing_symbol_sets)
         if self._confirm_execution_start("Confirmar Tester UBS", total, details):
             self._run_script("run_tests.py", args)
+
+    def _ubs_set_paths(self) -> list[Path]:
+        if self.recursive.get():
+            set_dir = self.set_files_root.get().strip()
+            if not set_dir:
+                raise ValueError("Indica la carpeta .set antes de ejecutar Tester UBS en modo recursivo.")
+            return load_set_files(Path(set_dir).expanduser(), None, recursive=True)
+
+        set_file = Path(self._required_ubs_set_file()).expanduser()
+        if not set_file.exists():
+            raise FileNotFoundError(f"No existe el set file: {set_file}")
+        return [set_file]
+
+    def _ubs_sets_without_inferred_symbol(self) -> list[Path]:
+        missing: list[Path] = []
+        for set_file in self._ubs_set_paths():
+            inferred = infer_tester_fields_from_set(set_file)
+            if not inferred.get("Symbol", "").strip():
+                missing.append(set_file)
+        return missing
+
+    def _warn_ubs_template_symbol_fallback(self, set_files: list[Path]) -> None:
+        symbol_var = self.tester_vars.get("Symbol")
+        template_symbol = symbol_var.get().strip() if symbol_var else ""
+        template_symbol = template_symbol or "(vacio)"
+        shown = "\n".join(f"- {path.name}" for path in set_files[:12])
+        if len(set_files) > 12:
+            shown += f"\n- ... y {len(set_files) - 12} mas"
+        messagebox.showwarning(
+            "Symbol no inferido",
+            "No pude inferir el Symbol desde uno o mas .set.\n\n"
+            "Se usara el template como esta para esos tests.\n"
+            f"Symbol actual del template: {template_symbol}\n\n"
+            f"Sets afectados:\n{shown}",
+        )
 
     def _required_ubs_ex5_file(self) -> str:
         ex5_file = self.ubs_ex5_file.get().strip()

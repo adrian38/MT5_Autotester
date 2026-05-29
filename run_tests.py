@@ -608,9 +608,11 @@ def validate_set_symbol(
 
     inferred_symbol = inferred_fields.get("Symbol", "").strip()
     if not inferred_symbol:
+        if config["Tester"].get("Symbol", "").strip():
+            return
         raise ValueError(
-            f"No pude inferir el Symbol desde el set {set_file.name}. "
-            "No se ejecuta el backtest para evitar usar el simbolo del template."
+            f"No pude inferir el Symbol desde el set {set_file.name} "
+            "y el template no tiene Symbol."
         )
 
     expected_symbol = apply_symbol_suffix(apply_symbol_map(inferred_symbol, symbol_map), symbol_suffix)
@@ -646,6 +648,9 @@ def create_ini(
     config.read_dict({section: dict(template[section]) for section in template.sections()})
     config["Tester"]["Expert"] = normalize_expert_for_tester(expert_path)
     inferred_fields = infer_tester_fields_from_set(set_file) if infer_tester_from_set else {}
+    use_template_tester_fields = bool(set_file and infer_tester_from_set and "Symbol" not in inferred_fields)
+    if use_template_tester_fields:
+        inferred_fields = {}
     for field, value in inferred_fields.items():
         config["Tester"][field] = value
     if "Symbol" in config["Tester"]:
@@ -658,6 +663,13 @@ def create_ini(
     config["Tester"]["Report"] = report_name
 
     if infer_tester_from_set:
+        if use_template_tester_fields and logger:
+            template_symbol = config["Tester"].get("Symbol", "").strip() or "(vacio)"
+            logger.write(
+                f"AVISO: No pude inferir el Symbol desde {set_file.name}. "
+                f"Se usara el template como esta: Symbol={template_symbol}, "
+                f"Period={config['Tester'].get('Period', '').strip() or '(vacio)'}"
+            )
         try:
             validate_set_symbol(config, set_file, inferred_fields, symbol_map, symbol_suffix)
         except ValueError:
